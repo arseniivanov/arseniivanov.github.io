@@ -8,6 +8,7 @@ export default defineConfig({
         index: 'index.html',
         cv: 'cv.html',
         blog: 'blog.html',
+        gpuNotes: 'gpu-notes.html',
         books: 'books.html',
         games: 'games.html'
       }
