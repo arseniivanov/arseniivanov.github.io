@@ -31,16 +31,16 @@
     "link": "https://hardcover.app/books/axiomatic",
     "author": "Greg Egan",
     "rating": 5,
-    "coverUrl": "https://assets.hardcover.app/external_data/35466317/685e73d04d05cff4d914b2752ef3b75c0b270af7.jpeg",
+    "coverUrl": "https://assets.hardcover.app/external_data/4662737/6bd4f67f74d8f5087dfeca2fc1b896befcdf1b1f.jpeg",
     "dateRead": 1782086400000,
     "dateAdded": 1734307200000
   },
   {
     "title": "Nexus",
     "link": "https://hardcover.app/books/nexus",
-    "author": "Ramez Naam",
+    "author": "Ramez Naam, ARGH! Oxford",
     "rating": 3,
-    "coverUrl": "https://assets.hardcover.app/edition/30573290/8b96c504-3441-45f7-a4e1-4cf4e2374e66.jpg",
+    "coverUrl": "https://assets.hardcover.app/external_data/4235147/2e058ae81109d99592d5cbd73d4ecce559bbc3a3.jpeg",
     "dateRead": 1726099200000,
     "dateAdded": 1703203200000
   },
@@ -196,6 +196,15 @@
     "coverUrl": "https://assets.hardcover.app/edition/30546509/2412775-L.jpg",
     "dateRead": 0,
     "dateAdded": 1753315200000
+  },
+  {
+    "title": "The Age of Surveillance Capitalism",
+    "link": "https://hardcover.app/books/the-age-of-surveillance-capitalism",
+    "author": "Shoshana Zuboff",
+    "rating": 4,
+    "coverUrl": "https://assets.hardcover.app/edition/30401050/65c8b7cba8171ccc631c34103703345fdfc7f406.jpeg",
+    "dateRead": 1796515200000,
+    "dateAdded": 1748736000000
   },
   {
     "title": "Mating in Captivity: Unlocking Erotic Intelligence",
@@ -434,9 +443,9 @@
   {
     "title": "Of Mice and Men",
     "link": "https://hardcover.app/books/of-mice-and-men",
-    "author": "John Steinbeck",
+    "author": "Susan Shillinglaw, John Steinbeck",
     "rating": 0,
-    "coverUrl": "https://assets.hardcover.app/editions/30399637/208697025088793-Of_Mice_and_Men_(1937_1st_ed_dust_jacket).jpg",
+    "coverUrl": "https://assets.hardcover.app/edition/27634375/af33235703feb40de3d74a630a4430c8ee1e344d.jpeg",
     "dateRead": 0,
     "dateAdded": 1727395200000
   },
