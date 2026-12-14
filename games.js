@@ -1,3 +1,6 @@
+import './library.js';
+import { escapeHtml, ratingStars } from './books-format.js';
+
 document.addEventListener('DOMContentLoaded', () => {
   fetch('games.json')
     .then(response => response.json())
@@ -42,89 +45,28 @@ function renderLibrary() {
   const container = document.getElementById('games-container');
   container.innerHTML = '';
 
-  // Define section order
-  const sections = [
-    //{ key: 'playing', title: 'Currently Playing', icon: '🎮' },
-    { key: 'completed', title: 'Played', icon: '🏆' },
-    //{ key: 'backlog', title: 'Backlog / To Play', icon: '⏳' },
-    //{ key: 'dropped', title: 'Dropped', icon: '🛑' }
-  ];
-
-  sections.forEach(section => {
-    const games = fullLibrary[section.key];
-    if (games && games.length > 0) {
-      // Create Section Header
-      const header = document.createElement('h2');
-      header.className = 'section-title';
-      header.innerHTML = `${section.icon} ${section.title} <span style="font-size:0.6em; opacity:0.6">(${games.length})</span>`;
-      container.appendChild(header);
-
-      // Create Grid
-      const grid = document.createElement('div');
-      grid.className = 'books-grid'; // Reusing the grid class from books
-
-      const sortedGames = getSortedGames(games);
-
-      sortedGames.forEach(game => {
-        grid.appendChild(createGameCard(game));
-      });
-
-      container.appendChild(grid);
+  for (const game of getSortedGames(fullLibrary.completed)) {
+    const card = document.createElement(game.slug ? 'a' : 'div');
+    card.className = 'game-card';
+    if (game.slug) {
+      card.href = 'https://rawg.io/games/' + encodeURIComponent(game.slug);
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
     }
-  });
-}
-
-function createGameCard(game) {
-  const card = document.createElement('div');
-  card.className = 'game-card';
-
-  // Fallback image if RAWG doesn't provide one
-  const bgImage = game.image || 'https://via.placeholder.com/640x360?text=No+Cover';
-
-  // Stars generation
-  let starsHtml = '';
-  if (game.user_rating > 0) {
-    const filledStars = Math.floor(game.user_rating);
-    for (let i = 0; i < 5; i++) {
-      starsHtml += i < filledStars 
-        ? '<span class="star-filled">★</span>' 
-        : '<span class="star-empty">★</span>';
-    }
-  } else {
-    // If no user rating, maybe show release year
-    const year = game.released ? game.released.split('-')[0] : '';
-    starsHtml = `<span style="font-size: 0.85rem; color: var(--text-color-light)">${year}</span>`;
-  }
-
-  card.innerHTML = `
-    <div class="game-cover-container">
-      <img src="${bgImage}" alt="${game.title}" class="game-cover" loading="lazy">
-    </div>
-    <div class="game-info">
-      <div class="game-meta">
-        ${game.genres ? `<span>${game.genres.join(', ')}</span>` : '<span>Game</span>'}
+    const title = escapeHtml(game.title);
+    const rating = game.user_rating;
+    card.innerHTML = `
+      <div class="game-cover-container">
+        ${game.image ? `<img src="${escapeHtml(game.image)}" alt="" class="game-cover" loading="lazy">` : ''}
       </div>
-      <h3 class="book-title">${game.title}</h3>
-      <div class="book-rating">${starsHtml}</div>
-    </div>
-  `;
-  
-  // Make the whole card clickable to the rawg page (optional, requires slug)
-  if (game.slug) {
-    const link = document.createElement('a');
-    link.href = `https://rawg.io/games/${game.slug}`;
-    link.target = "_blank";
-    link.className = "book-title-link"; 
-    link.style.textDecoration = "none";
-    link.style.height = "100%";
-    
-    // Move innerHTML to link
-    link.innerHTML = card.innerHTML;
-    card.innerHTML = '';
-    card.appendChild(link);
+      <div class="game-meta">${escapeHtml(game.genres?.join(', ') || '')}</div>
+      <h3 class="book-title">${title}</h3>
+      ${rating > 0
+        ? `<div class="book-rating" aria-label="${rating} out of 5 stars">${ratingStars(rating)}</div>`
+        : `<div class="game-meta">${escapeHtml(game.released?.slice(0, 4) || '')}</div>`}
+    `;
+    container.appendChild(card);
   }
-
-  return card;
 }
 
 function updateStats() {
@@ -136,23 +78,22 @@ function updateStats() {
   const total = countPlaying + countBeaten + countBacklog + countDropped;
 
   statsContainer.innerHTML = `
-    <ul style="list-style: none; padding: 0;">
-      <li style="margin-bottom: 0.5rem"><strong>Played:</strong> ${countBeaten}</li>
-      <li style="margin-bottom: 0.5rem"><strong>Dropped:</strong> ${countDropped}</li>
-      <li style="margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 0.5rem"><strong>Total Tracked:</strong> ${total}</li>
-    </ul>
+    <p>Played <span>${countBeaten}</span></p>
+    <p>Dropped <span>${countDropped}</span></p>
+    <p>Total tracked <span>${total}</span></p>
   `;
 }
 
 function setupSorting() {
   const buttons = document.querySelectorAll('.sort-btn');
   buttons.forEach(btn => {
+    btn.setAttribute('aria-pressed', btn.classList.contains('active'));
     btn.addEventListener('click', (e) => {
-      // Remove active class from all
-      buttons.forEach(b => b.classList.remove('active'));
-      // Add to clicked
-      e.target.classList.add('active');
-      
+      buttons.forEach(button => {
+        button.classList.toggle('active', button === btn);
+        button.setAttribute('aria-pressed', button === btn);
+      });
+
       // Update sort state
       if (e.target.id === 'sort-rating') currentSort = 'rating';
       else if (e.target.id === 'sort-released') currentSort = 'released';

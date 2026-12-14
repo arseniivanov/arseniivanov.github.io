@@ -1,3 +1,4 @@
+import './library.js';
 import { escapeHtml, ratingStars } from './books-format.js';
 
 const DATA_SOURCE = 'books.json';
@@ -43,6 +44,8 @@ function handleSort(criteria) {
     btnDate.classList.add('active');
     libraryData.sort((a, b) => (b.dateRead || b.dateAdded || 0) - (a.dateRead || a.dateAdded || 0));
   }
+  btnRating.setAttribute('aria-pressed', criteria === 'rating');
+  btnDate.setAttribute('aria-pressed', criteria === 'date');
   renderBooks(libraryData);
 }
 
@@ -89,8 +92,8 @@ function renderStats(books) {
   const avg = ratedCount > 0 ? (totalRating / ratedCount).toFixed(2) : 0;
 
   statsContainer.innerHTML = `
-    <p><strong>Total Read:</strong> ${count}</p>
-    <p><strong>Avg Rating:</strong> ${avg} / 5</p>
+    <p>Books read <span>${count}</span></p>
+    <p>Average rating <span>${avg} / 5</span></p>
   `;
 }
 

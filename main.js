@@ -1,623 +1,364 @@
-import './style.css';
-import { Vector3, Clock, Scene, PerspectiveCamera, WebGLRenderer, PointLight, AmbientLight, BufferGeometry, Float32BufferAttribute, Int32BufferAttribute ,PointsMaterial, AdditiveBlending, Color, Points} from 'three';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
-import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
+import { Vector3 } from 'three';
+import synapse from './synapse.svg?raw';
 
-// Setup
-
-let composer, walkmixer, clock;
-
-const ENTIRE_SCENE = 0;
-clock = new Clock();
-
-const scene = new Scene();  
-const camera = new PerspectiveCamera(40, window.innerWidth / window.innerHeight, 1, 100);
-
-const renderer = new WebGLRenderer({
-  canvas: document.querySelector('#bg'),
-  antialias: false
+const toggle = document.querySelector('#toggle');
+const nav = document.querySelector('nav');
+function showMenu(open) {
+  toggle.setAttribute('aria-expanded', open);
+  toggle.textContent = open ? 'Close' : 'Menu';
+}
+toggle.addEventListener('click', () => showMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', event => {
+  if (!toggle.contains(event.target)) showMenu(false);
+});
+nav.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    showMenu(false);
+    toggle.focus();
+  }
+});
+nav.addEventListener('focusout', event => {
+  if (event.relatedTarget && !nav.contains(event.relatedTarget)) showMenu(false);
 });
 
-renderer.setPixelRatio(window.devicePixelRatio);
-renderer.setSize(window.innerWidth, window.innerHeight);
+const canvas = document.querySelector('#bg');
+const ctx = canvas.getContext('2d');
+const sky = document.createElement('canvas');
+const ink = sky.getContext('2d');
+const tau = 2 * Math.PI;
+const mint = '#a0ffeb';
+const amber = '#ffa56b';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const motion = document.querySelector('#motion');
+const chapters = [...document.querySelectorAll('main > [id]')];
+const links = [...nav.querySelectorAll('a[href^="#"]')];
+let width, height, scale, centerX, centerY, pixelRatio;
+let time = 0, lastFrame = 0, frame, paused, chapter;
+let bookMix = 0, targetMix = 0;
 
-camera.position.setZ(30);
-camera.position.setX(0);
-
-// Lights
-
-const pointLight = new PointLight(0xffffff);
-pointLight.position.set(5, 5, 5);
-pointLight.layers.enable(ENTIRE_SCENE);
-
-const ambientLight = new AmbientLight(0xffffff);
-ambientLight.layers.enable(ENTIRE_SCENE);
-scene.add(pointLight, ambientLight);
-
-let gu = {
-  time: {value: 0},
-  breakawayThreshold: {value: 0.7}, // break away from initial orbit
-  orbitalRadii: { value: new Vector3(10, 15, 20) },
-  isBook: { value: 0 }, // 0 for main cloud, 1 for book cloud
+// Keep the grain and stars fixed across repaints and resizes.
+let seed = 1;
+function random() {
+  seed = seed * 16807 % 2147483647;
+  return seed / 2147483647;
 }
 
-let sizes = [];
-let breakawayStates = [] // denotes if target breakawayprob
-let initRadii = [];      // New array for transition targets
-let direction = [];      // New array for transition targets
+function glow(c, x, y, radius, color) {
+  const light = c.createRadialGradient(x, y, 0, x, y, radius);
+  light.addColorStop(0, color);
+  light.addColorStop(.3, color + '50');
+  light.addColorStop(1, color + '00');
+  c.fillStyle = light;
+  c.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+}
 
-let radii = [10, 10, 10, 15, 15, 20];
-let dirs = [1, -1]
+function position(c) {
+  c.translate(centerX, centerY);
+  c.scale(scale, scale);
+  c.rotate(-.32);
+}
 
-let pts = new Array(300).fill().map(() => {
-  sizes.push(Math.random() * 1.5 + 0.5); // Assuming you have initialized 'sizes' array somewhere else
-  breakawayStates.push(Math.random()); 
+// Project every orbit through the same inclination. Paint the far semicircle
+// before the central body and the near semicircle over it.
+const inclination = .29;
+const core = 162;
+const inner = 198;
+const outer = 348;
+const satellites = [[224, .25, amber], [291, 2.4, mint], [371, 4.1, mint]];
+const orbitalSpeed = radius => .46 * (170 / radius) ** 1.5;
 
-  let radius = radii[Math.floor(Math.random() * radii.length)]; // Randomly select one of the three radii
-  const angle = Math.random() * 2 * Math.PI; // Random angle in radians
+function paintDisk(far) {
+  const start = far ? Math.PI : 0;
+  ink.save();
+  for (let i = 0; i < 55000; i++) {
+    const radius = inner + random() ** 1.45 * (outer - inner);
+    const angle = start + random() * Math.PI;
+    const x = radius * Math.cos(angle);
+    const spread = (random() - .5) * random() ** 2 * 38;
+    const y = radius * Math.sin(angle) * inclination + spread;
+    ink.fillStyle = x < -45 + random() * 100 ? amber : mint;
+    ink.globalAlpha = random() * .72 * (1 - (radius - inner) / (outer - inner));
+    const s = .38 + random() ** 4 * 1.55;
+    ink.fillRect(x, y, s * 1.6, s);
+  }
+  ink.globalAlpha = 1;
+  for (let i = 0; i < 76; i++) {
+    const r = inner + (i / 76) ** 1.65 * (outer - inner);
+    ink.beginPath();
+    ink.ellipse(0, 0, r, r * inclination, 0, start, start + Math.PI);
+    ink.strokeStyle = i % 3 ? '#91e6d421' : '#ffb58132';
+    ink.lineWidth = .5 + .4 * Math.sin(i);
+    ink.stroke();
+  }
+  for (const [radius, , color] of satellites) {
+    ink.beginPath();
+    ink.ellipse(0, 0, radius, radius * inclination, 0, start, start + Math.PI);
+    ink.strokeStyle = color + '95';
+    ink.lineWidth = 1;
+    ink.stroke();
+  }
+  ink.restore();
+}
 
-  let dir = dirs[Math.floor(Math.random() * dirs.length)];
-  direction.push(dir);  // Initially, target = current
+// Cache the fine dust separately so only the bright moving particles need
+// to be projected each frame.
+function paintSky() {
+  seed = 71;
+  ink.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  ink.fillStyle = '#080f11';
+  ink.fillRect(0, 0, width, height);
+  for (let i = 0; i < width * height / 610; i++) {
+    const x = random() * width, y = random() * height;
+    const s = .45 + random() ** 5 * 1.5;
+    ink.fillStyle = random() < .15 ? amber : '#d8fff9';
+    ink.globalAlpha = random() * (x < width * .44 ? .24 : .68);
+    ink.fillRect(x, y, s, s);
+  }
+  ink.globalAlpha = 1;
+  ink.save();
+  position(ink);
+  ink.globalCompositeOperation = 'lighter';
+  ink.globalAlpha = .48;
+  glow(ink, 0, -40, 500, '#126f70');
+  glow(ink, -145, 24, 245, '#ad5632');
+  ink.globalAlpha = 1;
+  paintDisk(true);
 
-  initRadii.push(radius);  // Initially, target = current
+  // Luminous rim with a sparse, uneven corona.
+  for (let i = 0; i < 78000; i++) {
+    const a = random() * tau;
+    const r = core + random() ** 3 * (26 + random() ** 2 * 128);
+    const x = Math.cos(a), y = Math.sin(a);
+    ink.fillStyle = x < -.72 + random() * .4 && y > -.62 ? amber : mint;
+    ink.globalAlpha = (.12 + random() * .65) * (1 - (r - core) / 158) * (.64 - .36 * y);
+    const size = .42 + random() ** 3 * 1.65;
+    ink.fillRect(x * r, y * r, size, size);
+  }
+  ink.globalAlpha = 1;
+  ink.globalCompositeOperation = 'source-over';
+  ink.fillStyle = '#04090c';
+  ink.beginPath();
+  ink.arc(0, 0, core, 0, tau);
+  ink.fill();
+  ink.strokeStyle = '#ddfff6';
+  ink.lineWidth = 1.4;
+  ink.stroke();
+  ink.globalCompositeOperation = 'lighter';
+  paintDisk(false);
+  glow(ink, -inner, 0, 50, '#ff9955');
+  glow(ink, inner, 0, 50, '#59fce2');
+  ink.restore();
+}
 
-  let x = radius * Math.cos(angle); // Convert polar to Cartesian coordinates
-  let y = radius * Math.sin(angle); // Convert polar to Cartesian coordinates
-  let z = -30; // Set z to -30 as per your requirement
+const particles = Array.from({length: 720}, (_, i) => ({
+  radius: inner + random() ** 2 * (outer - inner),
+  angle: random() * tau,
+  size: .5 + random() * 1.5,
+  offset: (random() - .5) * 19,
+  u: (i % 2 ? -1 : 1) * random() * 202,
+  v: random() * 266 - 133
+}));
 
-  return new Vector3(x, y, z);
-});
+// Both the wireframe and particles follow the same curved pages.
+const vertex = new Vector3();
+const vertical = new Vector3(0, 1, 0);
+function pagePoint(u, v, layer, turn) {
+  const arch = Math.sin(Math.abs(u) / 90);
+  vertex.set(u, v, 69 * arch + layer * Math.abs(u) / 202);
+  vertex.applyAxisAngle(vertical, turn);
+  const perspective = 900 / (900 - vertex.z);
+  vertex.x *= perspective;
+  vertex.y = (vertex.y - vertex.z * .72) * perspective;
+  return vertex;
+}
 
-scene.background = new Color(0x160016);
-
-let g = new BufferGeometry().setFromPoints(pts);
-g.setAttribute('sizes', new Float32BufferAttribute(sizes, 1));
-g.setAttribute('breakaway', new Float32BufferAttribute(breakawayStates, 1));
-g.setAttribute('initRadius', new Float32BufferAttribute(initRadii, 1));
-g.setAttribute('direction', new Int32BufferAttribute(direction, 1));
-
-let m = new PointsMaterial({
-  size: 0.5,
-  transparent: true,
-  depthTest: true,
-  blending: AdditiveBlending,
-  onBeforeCompile: shader => {
-    shader.uniforms.time = gu.time; // Ensure time uniform is properly defined if needed
-    shader.uniforms.isBook = gu.isBook;
-    shader.uniforms.breakawayThreshold = gu.breakawayThreshold;
-shader.vertexShader = `
-      uniform float time;
-      uniform float isBook;
-      uniform float breakawayThreshold;
-      uniform vec3 orbitalRadii;
-
-      attribute float initRadius;
-      attribute float sizes;
-      attribute float breakaway;
-      attribute int direction;
-      varying vec3 vColor;
-      ${shader.vertexShader}
-    `.replace(
-      `gl_PointSize = size;`,
-      `gl_PointSize = size * sizes;`
-    ).replace(
-      `#include <color_vertex>`,
-      `#include <color_vertex>
-        float d = abs(position.y) / 30.0;
-        d = pow(d, 0.5);
-        d = clamp(d, 0., 1.);
-        vColor = mix(vec3(227., 155., 0.), vec3(100., 50., 255.), d) / 255.;
-      `
-    ).replace(
-      `#include <begin_vertex>`,
-      `#include <begin_vertex>
-      if (isBook < 0.5){
-        float radius = length(position.xy);
-        float shouldBreakaway = breakaway < breakawayThreshold ? 1.0 : 0.0;
-        float angle = atan(position.y, position.x) - time * 0.1;
-        float currentRadius = radius;
-        
-        if (shouldBreakaway > 0.5) {
-          float dir = float(direction);
-          float cycleDuration = 25.0;
-          float cycleTime = mod(time, cycleDuration);
-          
-          // First half of cycle: move away, Second half: return
-          float transitionFactor = cycleTime < cycleDuration * 0.5 ? 
-            cycleTime / (cycleDuration * 0.5) : // Going out
-            1.0 - ((cycleTime - cycleDuration * 0.5) / (cycleDuration * 0.5)); // Coming back
-          
-          // Use transitionFactor to smoothly interpolate between original and target radius
-          float targetOrbit = radius + dir * 5.0;
-          currentRadius = mix(radius, targetOrbit, transitionFactor);
-          
-          transformed.x = cos(angle) * currentRadius;
-          transformed.y = sin(angle) * currentRadius;
-        } else {
-          transformed.x = cos(angle) * radius;
-          transformed.y = sin(angle) * radius;
+function drawBook(turn) {
+  ctx.save();
+  ctx.globalAlpha = bookMix;
+  for (const side of [-1, 1]) {
+    for (let layer = -18; layer <= 18; layer += 6) {
+      ctx.beginPath();
+      for (const edge of [-1, 1]) {
+        for (let i = 0; i <= 48; i++) {
+          const u = side * 202 * (edge < 0 ? i : 48 - i) / 48;
+          const point = pagePoint(u, edge * 133, layer, turn);
+          ctx.lineTo(point.x, point.y);
         }
-      } else {
-        float swayAmount = sin(time * 0.5 + position.x) * 0.2;
-        transformed.y += swayAmount;
       }
-      `
-    );
-    shader.fragmentShader = `
-      varying vec3 vColor;
-      ${shader.fragmentShader}
-    `.replace(
-      `#include <clipping_planes_fragment>`,
-      `#include <clipping_planes_fragment>
-        float d = length(gl_PointCoord - vec2(0.5, 0.5));
-        d = smoothstep(0.5, 0.1, d);
-      `
-    ).replace(
-      `vec4 diffuseColor = vec4( diffuse, opacity );`,
-      `vec4 diffuseColor = vec4( vColor, d );` // Updated to use 'd' for alpha to create a fade effect on the edges of the points
-    );
+      ctx.closePath();
+      ctx.strokeStyle = layer === 18 ? mint : '#83dec665';
+      ctx.lineWidth = layer === 18 ? 1.4 : .85;
+      ctx.stroke();
+    }
+    ctx.strokeStyle = '#b7fff657';
+    for (let row = 0; row < 19; row++) {
+      ctx.beginPath();
+      const end = row % 6 === 5 ? 112 : 178;
+      for (let u = 22; u < end; u += 4) {
+        const point = pagePoint(side * u, row * 11 - 99, 18, turn);
+        ctx.lineTo(point.x, point.y);
+      }
+      ctx.stroke();
+    }
   }
-});
-
-let cloud = new Points(g, m);
-cloud.rotation.order = "ZYX";
-cloud.rotation.z = 0.0;
-scene.add(cloud);
-
-const renderScene = new RenderPass( scene, camera );
-composer = new EffectComposer( renderer );
-composer.addPass( renderScene );
-
-
-
-const wavyTVShader = {
-  uniforms: {
-      "tDiffuse": { value: null },
-      "time": { value: 0 },
-      "lineThickness": { value: 1.0 } // Adjust thickness of horizontal lines
-  },
-  vertexShader: `
-      varying vec2 vUv;
-      void main() {
-          vUv = uv;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-  `,
-  fragmentShader: `
-  uniform sampler2D tDiffuse;
-  uniform float time;
-  uniform float lineThickness;
-  varying vec2 vUv;
-
-  void main() {
-      vec2 uv = vUv;
-      // Oscillating effect only for the lines
-      float linePos = mod(uv.y * 800.0 + time * 9.0, 8.0); // Move lines up and down
-      vec4 color = texture2D(tDiffuse, uv);
-
-      // Creating thin black horizontal lines that oscillate
-      if (linePos < lineThickness) color.rgb *= 0.0;
-
-      gl_FragColor = color;
-  }
-  `
-};
-
-const wavyTVPass = new ShaderPass(wavyTVShader);
-//composer.addPass(wavyTVPass);
-
-
-const circularGradientShader = {
-  uniforms: {
-      "tDiffuse": { value: null },
-      "time": { value: 0 },
-      "lineThickness": { value: 0.02 }, // Adjust thickness of horizontal lines
-  },
-  vertexShader: `
-      varying vec2 vUv;
-      void main() {
-          vUv = uv;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-  `,
-  fragmentShader: `
-      uniform sampler2D tDiffuse;
-      uniform float time;
-      uniform float lineThickness;
-      varying vec2 vUv;
-
-      void main() {
-          vec2 uv = vUv;
-          float linePos = mod(uv.y * 800.0 + time * 50.0, 10.0); // Move lines up and down
-          vec4 color = texture2D(tDiffuse, uv);
-
-          // Creating thin black horizontal lines that oscillate
-          if (linePos < lineThickness) color.rgb *= 0.0;
-
-          // Adjusting for circular gradient movement
-          vec2 center1 = vec2(0.5 + sin(time * 0.2) * 0.2, 0.5 + cos(time * 0.3) * 0.2);
-          vec2 center2 = vec2(0.5 - sin(time * 0.3) * 0.2, 0.5 - cos(time * 0.2) * 0.2);
-
-          // Clouds gradient calculations
-          float dist1 = length(uv - center1);
-          float dist2 = length(uv - center2);
-
-          // Create gradients for each cloud based on distance to its center
-          float cloud1 = 1.0 - smoothstep(0.0, 0.5, dist1);
-          float cloud2 = 1.0 - smoothstep(0.0, 0.7, dist2);
-
-          float cloudEffect = smoothstep(0.0, 0.7, dist1) * smoothstep(0.0, 0.5, dist2);
-
-          // Darker purple and orange colors
-          vec3 colorOne = vec3(120, 50, 255) / 255.0; // Darker purple
-          vec3 colorTwo = vec3(0.58, 0.03, 0.30); // Darker orange
-
-          // Create the smooth color gradient between two clouds
-          vec3 gradientColor = mix(colorOne * cloud1, colorTwo * cloud2, 0.5);
-
-          // Apply the clouds gradient over the original color
-          color.rgb = mix(color.rgb, gradientColor, 0.5); // Adjust the blending as needed
-      
-          gl_FragColor = color;
-      }
-  `
-};
-
-const gradientOscillatingPass = new ShaderPass(circularGradientShader);
-composer.addPass(gradientOscillatingPass);
-
-// Scroll Animation
-
-function moveCamera() {
-  const t = document.body.getBoundingClientRect().top;
+  ctx.restore();
 }
 
-document.body.onscroll = moveCamera;
-moveCamera();
-document.querySelector('.menu-toggle').addEventListener('click', () => {
-  document.querySelector('.side-menu').classList.toggle('expanded');
-});
-
-document.querySelector('a[href="#publications"]').addEventListener('click', (e) => {
-  e.preventDefault();
-  moveToPublications();
-});
-
-function moveToPublications() {
-  // Scroll to section
-  const publicationsSection = document.getElementById('publications');
-  publicationsSection.scrollIntoView({ behavior: 'smooth' });
-
-  // Store initial camera position for potential return
-  const initialPosition = camera.position.clone();
-  const initialRotation = camera.rotation.clone();
-  
-  // Timeline for camera movement
-  const duration = 2000; // 2 seconds
-  const startTime = performance.now();
-  const fadeInDuration = 1000; // Duration for fade-in effect
-  // Reset book properties
-  bookCloud.visible = true;
-  bookCloud.material.opacity = 0;
-  bookCloud.scale.set(0.1, 0.1, 0.1); // Start small
-
-  function animateCamera(currentTime) {
-    const elapsed = currentTime - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    
-    // Smooth easing
-    const eased = progress < 0.5 
-      ? 2 * progress * progress 
-      : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-    
-    // Move camera forward
-    camera.position.z = 30 - (eased * 60);
-    
-    if (progress > 0.4) {
-      const fadeProgress = Math.min((progress - 0.4) / 0.6, 1);
-      bookCloud.material.opacity = fadeProgress;
-      const scale = 0.1 + fadeProgress * 0.9; // Grow from 0.1 to 1.0
-      bookCloud.scale.set(scale, scale, scale);
-    }
-    
-    if (progress < 1) {
-      requestAnimationFrame(animateCamera);
-    } else {
-      bookCloud.visible = true;
-    }
-  }
-  
-  requestAnimationFrame(animateCamera);
+// Layer slow and quick variations so the halos shimmer out of sync.
+function haloScale(phase) {
+  return 1 + .18 * Math.sin(time * 3.1 + phase)
+           + .09 * Math.sin(time * 7.3 + phase * 3)
+           + .05 * Math.sin(time * 12.7 + phase * 5);
 }
 
-// Create a separate material for the book
-const bookMaterial = new PointsMaterial({
-  size: 0.5,
-  transparent: true,
-  depthTest: true,
-  blending: AdditiveBlending,
-  onBeforeCompile: shader => {
-    shader.uniforms.time = gu.time;
-    shader.uniforms.isBook = { value: 1.0 }; // Flag to identify book shader
-
-    shader.vertexShader = `
-      uniform float time;
-      attribute float sizes;
-      varying vec3 vColor;
-      
-      // Book-specific gentle floating animation
-      vec3 gentleFloat(vec3 pos, float time) {
-        float yOffset = sin(time * 0.5) * 0.1; // Gentle Y oscillation
-        float xOffset = cos(time * 0.3) * 0.05; // Subtle X movement
-        return vec3(pos.x + xOffset, pos.y + yOffset, pos.z);
-      }
-      
-      ${shader.vertexShader}
-    `.replace(
-      `gl_PointSize = size;`,
-      `gl_PointSize = size * sizes;`
-    ).replace(
-      `#include <color_vertex>`,
-      `#include <color_vertex>
-        float d = abs(position.y) / 20.0; // Adjusted for book height
-        d = pow(d, 0.5);
-        d = clamp(d, 0., 1.);
-        vColor = mix(vec3(227., 155., 0.), vec3(100., 50., 255.), d) / 255.;
-      `
-    ).replace(
-      `#include <begin_vertex>`,
-      `#include <begin_vertex>
-        // Apply gentle floating animation instead of orbital motion
-        transformed = gentleFloat(position, time);
-      `
-    );
-
-    shader.fragmentShader = `
-      varying vec3 vColor;
-      ${shader.fragmentShader}
-    `.replace(
-      `#include <clipping_planes_fragment>`,
-      `#include <clipping_planes_fragment>
-        float d = length(gl_PointCoord - vec2(0.5, 0.5));
-        d = smoothstep(0.5, 0.1, d);
-      `
-    ).replace(
-      `vec4 diffuseColor = vec4( diffuse, opacity );`,
-      `vec4 diffuseColor = vec4( vColor, d );`
-    );
-  }
-});
-
-function createBookGeometry() {
-  const bookPoints = [];
-  const bookSizes = [];
-  
-  // Book dimensions
-  const width = 15;
-  const height = 20;
-  const depth = 4;
-  const numPoints = 400;
-  
-  // Helper function to add points with slight random offset
-  function addPointsWithJitter(basePoint, count, jitterAmount, size) {
-    const [x, y, z] = basePoint;
-    for (let i = 0; i < count; i++) {
-      bookPoints.push(new Vector3(
-        x + (Math.random() - 0.5) * jitterAmount,
-        y + (Math.random() - 0.5) * jitterAmount,
-        z + (Math.random() - 0.5) * jitterAmount
-      ));
-      bookSizes.push(size);
+function animateDisk() {
+  ctx.save();
+  position(ctx);
+  ctx.globalCompositeOperation = 'lighter';
+  const turn = Math.sin(time * .34) * .45;
+  if (bookMix > .01) drawBook(turn);
+  for (const p of particles) {
+    const a = p.angle + time * orbitalSpeed(p.radius);
+    const x = Math.cos(a) * p.radius;
+    const y = Math.sin(a) * p.radius * inclination + p.offset;
+    const hidden = y < 0 && x * x + y * y < core * core;
+    if (hidden && bookMix < .01) continue;
+    let px = x, py = y;
+    if (bookMix > .01) {
+      const page = pagePoint(p.u, p.v, 18, turn);
+      px += (page.x - x) * bookMix;
+      py += (page.y - y) * bookMix;
+    }
+    ctx.fillStyle = x < -20 ? amber : mint;
+    ctx.globalAlpha = (.57 + .42 * Math.sin(a * 7)) * (hidden ? bookMix : 1);
+    ctx.fillRect(px, py, p.size, p.size);
+    if (p.size > 1.91 && bookMix < .99) {
+      ctx.globalAlpha *= 1 - bookMix;
+      glow(ctx, px, py, 7 * haloScale(p.angle), x < -20 ? amber : mint);
     }
   }
-
-  // Create structured points for the book faces
-  function createFace(xRange, yRange, zPos, pointCount, sizeRange) {
-    const [xMin, xMax] = xRange;
-    const [yMin, yMax] = yRange;
-    
-    for (let i = 0; i < pointCount; i++) {
-      // Use structured positioning instead of pure random
-      const xProgress = Math.floor(i / Math.sqrt(pointCount)) / Math.sqrt(pointCount);
-      const yProgress = (i % Math.sqrt(pointCount)) / Math.sqrt(pointCount);
-      
-      const x = xMin + (xMax - xMin) * xProgress;
-      const y = yMin + (yMax - yMin) * yProgress;
-      
-      // Add slight randomness to prevent perfect grid
-      const jitter = 0.2;
-      bookPoints.push(new Vector3(
-        x + (Math.random() - 0.5) * jitter,
-        y + (Math.random() - 0.5) * jitter,
-        zPos + (Math.random() - 0.5) * jitter
-      ));
-      
-      const [minSize, maxSize] = sizeRange;
-      bookSizes.push(Math.random() * (maxSize - minSize) + minSize);
-    }
+  ctx.globalAlpha = 1 - bookMix;
+  for (const [radius, phase, color] of satellites) {
+    const a = time * orbitalSpeed(radius) + phase;
+    const x = radius * Math.cos(a), y = radius * Math.sin(a) * inclination;
+    if (y < 0 && x * x + y * y < core * core) continue;
+    glow(ctx, x, y, 21 * haloScale(phase), color);
+    ctx.fillStyle = '#fffbe7';
+    ctx.beginPath();
+    ctx.arc(x, y, 3.2, 0, tau);
+    ctx.fill();
   }
-
-  // Create front cover
-  createFace(
-    [-width/2, width/2],  // x range
-    [-height/2, height/2], // y range
-    depth/2,              // z position
-    100,                  // number of points
-    [0.3, 0.8]           // size range
-  );
-
-  // Create back cover
-  createFace(
-    [-width/2, width/2],
-    [-height/2, height/2],
-    -depth/2,
-    100,
-    [0.3, 0.8]
-  );
-
-  // Create spine (with more density)
-  createFace(
-    [-width/2 - 0.5, -width/2 + 0.5],
-    [-height/2, height/2],
-    0,
-    50,
-    [0.2, 0.6]
-  );
-
-  // Create pages (multiple layers)
-  const numLayers = 10;
-  for (let layer = 0; layer < numLayers; layer++) {
-    const zPos = (depth * (layer / numLayers - 0.5)) * 0.8;
-    const pagePoints = 20; // Points per layer
-    
-    for (let i = 0; i < pagePoints; i++) {
-      const xProgress = i / pagePoints;
-      const x = -width/2 + width * xProgress;
-      const y = (Math.random() - 0.5) * height * 0.95;
-      
-      // Create subtle page curve
-      const curve = Math.sin(xProgress * Math.PI) * (depth/8);
-      const z = zPos + curve;
-      
-      bookPoints.push(new Vector3(x, y, z));
-      bookSizes.push(Math.random() * 0.3 + 0.2); // Smaller points for pages
-    }
-  }
-
-  // Add reinforced edges
-  const edges = [
-    // Spine edges
-    [[-width/2, -height/2, 0], 10, 0.3, 1.2],
-    [[-width/2, height/2, 0], 10, 0.3, 1.2],
-    // Front edges
-    [[width/2, -height/2, depth/2], 10, 0.3, 1.2],
-    [[width/2, height/2, depth/2], 10, 0.3, 1.2],
-    // Back edges
-    [[width/2, -height/2, -depth/2], 10, 0.3, 1.2],
-    [[width/2, height/2, -depth/2], 10, 0.3, 1.2]
-  ];
-
-  edges.forEach(([point, count, jitter, size]) => {
-    addPointsWithJitter(point, count, jitter, size);
-  });
-
-  const geometry = new BufferGeometry().setFromPoints(bookPoints);
-  geometry.setAttribute('sizes', new Float32BufferAttribute(bookSizes, 1));
-  
-  return geometry;
-}
-// Create and add book cloud with new material
-const bookCloud = new Points(createBookGeometry(), bookMaterial);
-bookCloud.visible = false;
-bookCloud.position.set(0, 0, -100);
-
-bookCloud.rotation.order = 'YXZ';  // Do Y rotation first, then X
-bookCloud.rotation.y = Math.PI * 0.6;
-bookCloud.rotation.x = Math.PI * 0.45;  // 80 degrees ≈ 0.45 * PI
-scene.add(bookCloud);
-
-document.getElementById('home-button').addEventListener('click', (e) => {
-  e.preventDefault();
-  
-  // Scroll to top smoothly
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  });
-  
-  // Reset camera properties
-  camera.position.set(0, 0, 30);
-  camera.rotation.set(0, 0, 0);
-  
-  // Reset book cloud if it exists
-  if (bookCloud) {
-    bookCloud.visible = false;
-    if (bookUniforms && bookUniforms.openAmount) {
-      bookUniforms.openAmount.value = 0;
-    }
-  }
-
-  // Reset the main cloud
-  if (cloud) {
-    cloud.visible = true;
-    cloud.rotation.set(0, 0, 0);
-    gu.breakawayThreshold.value = 0.7; // Reset to initial threshold
-  }
-  
-  // Reset animation time
-  gu.time.value = 0;
-  
-  // Reset any post-processing effects if needed
-  if (gradientOscillatingPass) {
-    gradientOscillatingPass.uniforms['time'].value = 0;
-  }
-  if (wavyTVPass) {
-    wavyTVPass.uniforms['time'].value = 0;
-  }
-
-});
-
-document.addEventListener('DOMContentLoaded', () => {
-  const menu = document.querySelector('.side-menu');
-  
-  // Set initial state based on screen width
-  if (window.innerWidth >= 768) {
-    menu.classList.add('expanded');
-  }
-  
-  // Handle window resize
-  window.addEventListener('resize', () => {
-    if (window.innerWidth >= 768) {
-      menu.classList.add('expanded');
-    } else {
-      menu.classList.remove('expanded');
-    }
-  });
-  
-  // Toggle menu on button click (for mobile)
-  document.querySelector('.menu-toggle').addEventListener('click', () => {
-    menu.classList.toggle('expanded');
-  });
-});
-
-// Update animation loop
-function animate() {
-  requestAnimationFrame(animate);
-  renderer.autoClear = false;
-  renderer.clear();
-  
-  let t = clock.getElapsedTime();
-  
-  // Update uniforms
-  gu.time.value = t * Math.PI;
-  gradientOscillatingPass.uniforms['time'].value += 0.05;
-  wavyTVPass.uniforms['time'].value += 0.05;
-  
-  composer.render();
+  ctx.restore();
 }
 
-// Select the arrow elements
-const arrows = document.querySelectorAll(".arrow");
+// Use the same clock as the orbit so pause and reduced motion apply to both.
+document.querySelector('#home > div').insertAdjacentHTML('afterbegin', synapse);
+const signal = document.querySelector('#signal');
+const soma = signal.querySelector('#soma');
+const fronts = document.querySelectorAll('#wave-front circle');
+const transmission = signal.querySelector('#transmission');
+const lanes = signal.querySelector('#lanes');
+const spur = signal.querySelector('#spur');
+const ends = signal.querySelector('#ends');
 
-// Function to handle scroll event
-function handleScroll() {
-  const scrollThreshold = 300; // Change this value to adjust the scroll threshold
+function pulseNeuron() {
+  const t = time % 8;
+  if (t === 0 || t > 6 || chapter?.id !== 'home') {
+    signal.setAttribute('visibility', 'hidden');
+    return;
+  }
+  signal.setAttribute('visibility', 'visible');
+  soma.setAttribute('opacity', Math.sin(Math.PI * Math.min(1, t / 1.3)) ** 2);
 
-  if (window.scrollY > scrollThreshold) {
-    arrows.forEach((arrow) => {
-      arrow.style.display = "none";
-    });
-  } else {
-    arrows.forEach((arrow) => {
-      arrow.style.display = "block";
-    });
+  // A varying but always positive wave speed along the dendrites.
+  const travel = Math.max(0, t - .5);
+  const radius = 99 * travel - 13 * Math.sin(4 * travel) - 3 * Math.sin(9 * travel);
+  for (const circle of fronts) circle.setAttribute('r', radius);
+
+  // The first trace starts 162 SVG units below the soma. Accelerate from
+  // there, then light every contact at once and let the charge decay.
+  const progress = Math.max(0, (radius - 162) / 95);
+  const distance = Math.min(1, progress ** 4);
+  lanes.setAttribute('stroke-dashoffset', 1 - distance);
+  spur.setAttribute('stroke-dashoffset', Math.min(1, (1 - distance) * 2.5));
+  ends.setAttribute('opacity', distance === 1 ? 1 : 0);
+  transmission.setAttribute('opacity', progress === 0 ? 0 : Math.exp(-4 * Math.max(0, progress - 1)));
+}
+
+function draw() {
+  pulseNeuron();
+  ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  ctx.fillStyle = '#080f11';
+  ctx.fillRect(0, 0, width, height);
+  ctx.save();
+  ctx.translate(width * .05 * bookMix, 0);
+  ctx.globalAlpha = 1 - .985 * bookMix;
+  ctx.drawImage(sky, 0, 0, width, height);
+  ctx.globalAlpha = 1;
+  animateDisk();
+  ctx.restore();
+}
+
+function step(now) {
+  if (now - lastFrame < 1000 / 45) {
+    frame = requestAnimationFrame(step);
+    return;
+  }
+  const dt = Math.min((now - lastFrame) / 1000, .06);
+  lastFrame = now;
+  time += dt;
+  bookMix += (targetMix - bookMix) * dt * 4;
+  draw();
+  frame = requestAnimationFrame(step);
+}
+
+function setPaused(value) {
+  paused = value;
+  motion.classList.toggle('paused', value);
+  motion.setAttribute('aria-label', value ? 'Play animation' : 'Pause animation');
+  cancelAnimationFrame(frame);
+  if (!paused) frame = requestAnimationFrame(step);
+}
+
+function onScroll() {
+  const current = chapters.findLast(item => item.getBoundingClientRect().top <= height * .45) ?? chapters[0];
+  if (current === chapter) return;
+  chapter = current;
+  for (const link of links) {
+    if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  targetMix = current.id === 'publications' ? 1 : 0;
+  document.body.classList.toggle('reading', current.id !== 'home');
+  if (paused || reduced.matches) {
+    bookMix = targetMix;
+    draw();
   }
 }
 
-// Add scroll event listener
-window.addEventListener("scroll", handleScroll);
+function resize() {
+  width = canvas.clientWidth;
+  height = canvas.clientHeight;
+  pixelRatio = Math.min(devicePixelRatio, 2);
+  canvas.width = sky.width = width * pixelRatio;
+  canvas.height = sky.height = height * pixelRatio;
+  const mobile = width <= 700;
+  scale = mobile ? Math.min(width / 750, height / 1170) : Math.min(width / 1300, height / 785);
+  centerX = width * (mobile ? .5 : .71);
+  centerY = mobile ? Math.max(161, height * .29) : height * .51;
+  paintSky();
+  chapter = null;
+  onScroll();
+  draw();
+}
 
-
-animate();
-
+motion.addEventListener('click', () => setPaused(!paused));
+reduced.addEventListener('change', () => setPaused(reduced.matches));
+let resizeFrame;
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(resize);
+});
+window.addEventListener('scroll', onScroll, {passive: true});
+setPaused(reduced.matches);
+resize();

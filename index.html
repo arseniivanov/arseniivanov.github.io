@@ -4,174 +4,145 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/jpeg" href="favicon.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Arseni's Website</title>
+    <title>Arseni Ivanov</title>
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <nav id="side-menu" class="side-menu">
-      <button class="menu-toggle">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <nav aria-label="Main">
+      <a href="#home" class="home" aria-label="Home">
+        <svg viewBox="0 0 44 40" aria-hidden="true">
+          <circle cx="22" cy="20" r="13"/>
+          <ellipse cx="22" cy="20" rx="22" ry="5" transform="rotate(-34 22 20)"/>
+          <path d="M22 0v40M15 20h14"/>
+          <circle cx="22" cy="20" r="2" fill="currentColor"/>
         </svg>
-      </button>
-      <div class="menu-items">
-        <a href="#" class="menu-item" id="home-button">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M3 12l9-9 9 9M5 10v10a2 2 0 002 2h10a2 2 0 002-2V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span>Home</span>
+      </a>
+      <button id="toggle" aria-expanded="false" aria-controls="links">Menu</button>
+      <div id="links">
+        <div class="sections">
+          <a href="#research">Research</a>
+          <a href="#publications">Publications</a>
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+        </div>
+        <div class="pages">
+          <a href="blog.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 19h11M4 16l2-5L18 2l3 4-12 9zM6 11l3 4M13 19h7"/>
+            </svg>Blog
         </a>
-        <a href="#research" class="menu-item">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2a9 9 0 0 1 9 9c0 3.14-1.3 5.97-3.37 8.003L12 24l-5.63-4.997A11.937 11.937 0 0 1 3 11a9 9 0 0 1 9-9z" stroke="currentColor" stroke-width="2"/>
-          </svg>
-          <span>Research</span>
+        <p>
+          <a href="cv.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 2h11l3 3v17H5zM8 7h4M8 12h8M8 16h8"/>
+            </svg>CV
         </a>
-        <a href="#publications" class="menu-item">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" stroke="currentColor" stroke-width="2"/>
-          </svg>
-          <span>Publications</span>
+        <p>
+          <a href="books.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 5h4v15H3zM7 3h4v17H7zM12 6l4-1 5 14-4 1zM4 16h2"/>
+            </svg>Bookshelf
         </a>
-        <a href="#projects" class="menu-item">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-3M12 3v14M8 9l4-4 4 4" stroke="currentColor" stroke-width="2"/>
-          </svg>
-          <span>Projects</span>
-        </a>
-        <a href="#about" class="menu-item">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-13v5m0 3v2" stroke="currentColor" stroke-width="2"/>
-          </svg>
-          <span>About</span>
-        </a>
-
-        <div class="menu-divider"></div>
-
-        <a href="blog.html" class="menu-item">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 0v12m5-8h7m-7 4h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span>Blog</span>
-        </a>
-        <a href="cv.html" class="menu-item">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" stroke="currentColor" stroke-width="2"/>
-            <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-          </svg>
-          <span>CV</span>
-        </a>
-        <a href="books.html" class="menu-item">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span>Bookshelf</span>
-        </a>
-        <a href="games.html" class="menu-item">
-          <svg class="nav-icon-joystick" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
-            <path d="M6 12h4m-2-2v4m9-2h2m-1-1h.01"></path>
-          </svg>
-          <span>Games</span>
-        </a>
+        <p>
+          <a href="games.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>
+              <path d="M7 13v2M16 15v2M18 11v2M11 7h2" stroke-width="2"/>
+            </svg>Games
+          </a>
+        </div>
       </div>
     </nav>
-
-    <canvas id="bg"></canvas>   
-    <a href="https://www.linkedin.com/in/arseniivanov/" target="_blank" class="linkedin-icon">
-      <img src="linkedin.png" alt="LinkedIn Logo" />
-    </a>
-    
     <main>
-
-      <header>
-        <h1 id="word" data-text="Arseni Ivanov">Arseni Ivanov</h1>
-        <p id="futuristic-text">
-          <span class="word">Doctoral Student</span> <br>
-          <span class="glitch-text" data-text="Deep Neural Network Acceleration">Deep Neural Network Acceleration</span> <br>
-          <span class="glitch-text" data-text="Information Theory">Information Theory</span> <br>
-          <span class="glitch-text" data-text="GPGPU">GPGPU</span> <br>
-          <span class="glitch-text" data-text="Compute Optimization">Compute Optimization</span> <br>
-          <span class="glitch-text" data-text="Cognition">Cognition</span>
-        </p>
+      <header id="home">
+        <div>
+          <p class="role">Doctoral Student</p>
+          <h1>Arseni Ivanov</h1>
+          <p class="interests">I study how to make deep neural networks run faster on GPUs. I’m also interested in information theory and cognition.</p>
+        </div>
+        <a class="next" href="#research">
+          <svg viewBox="0 0 18 28" aria-hidden="true"><path d="M9 0v26m-7-8 7 8 7-8"/></svg>
+          Research
+        </a>
       </header>
-      
 
       <section id="research">
-        <h2 id="futuristic-text">Research</h2>
+        <h2>Research</h2>
 
-        <p>
-          <a href="https://portal.research.lu.se/en/persons/arseni-ivanov" class="project-link">
+        <a href="https://portal.research.lu.se/en/persons/arseni-ivanov" class="project-link">
             <h3>Research portal link</h3>
-          </a>
+        </a>
+        <p>
           My research is focused on neural network acceleration for GPGPU. This means making neural networks execute efficiently by exploiting the hardware architecture of various graphics cards using interfaces such as Triton. I am interested in high-level optimizations that affect low-level runtime, such as reordering of compute, JIT compilation for GPU-info incorporation, or data reuse of execution between different kernels.
         </p>
       </section>
 
       <section id="publications">
-        <h2 id="futuristic-text">Publications</h2>
+        <h2>Publications</h2>
 
-        <p>
-          <a href="https://arxiv.org/pdf/2310.00337.pdf" class="project-link">
+        <a href="https://arxiv.org/pdf/2310.00337.pdf" class="project-link">
             <h3>Quantization of Deep Neural Networks to facilitate self-correction of
               weights on Phase Change Memory-based analog hardware</h3>
-          </a>
+        </a>
+        <p>
           My paper on an alternative technique to handle weight drift on analog PCM hardware by binning the weights during training for the least amount of loss. Implemented in python using IBM's aihwkit.
         </p>
 
-        <p>
-          <a href="https://lup.lub.lu.se/student-papers/search/publication/9083637" class="project-link">
+        <a href="https://lup.lub.lu.se/student-papers/search/publication/9083637" class="project-link">
             <h3>Image classification for improving an IR-signal classification in a semi-supervised learning pipeline</h3>
-          </a>
+        </a>
+        <p>
           My masters thesis paper for security survelliance company Verisure on using Image Classification to improve their labelling pipeline for PIR data. Project focus was extracting label and meta-data from images to aid in statistical analysis of signal diversity for PIR model training.
         </p>
 
       </section>
 
       <section id="projects">
-        <h2 id="futuristic-text">Selected Projects</h2>
-        <p>
-          <a href="https://github.com/arseniivanov/AugmentedRealityChessCPP" class="project-link">
+        <h2>Selected Projects</h2>
+        <a href="https://github.com/arseniivanov/AugmentedRealityChessCPP" class="project-link">
             <h3>Peer-to-Peer Augmented Reality Chess</h3>
-          </a>
+        </a>
+        <p>
           Augmented reality chess written in C++ using OpenCV and Aruco library for plane estimation/camera motion, the frame is then ported as a texture into OpenGL for graphics rendering. The communication between the two players runs one each peers machine as a separate thread using a TCP network socket which decouples it from the graphics rendering.
         </p>
 
-        <p>
-          <a href="https://github.com/arseniivanov/emotional_autoencoder" class="project-link">
+        <a href="https://github.com/arseniivanov/emotional_autoencoder" class="project-link">
             <h3>Emotional Autoencoder</h3>
-          </a>
+        </a>
+        <p>
           Emotional autoencoder prototype using open source data. Learn a shared embedding/vocabulary for human emotion in EEG signals, then train personal encoder-decoders for every person into this shared space. Can allow for emotional mapping, and at some point in the future with computer-to-brain-interfaces could allow emotional intelligence by default.
         </p>
-        
-        <p>
-          <a href="https://github.com/arseniivanov/pytorch_forward_forward" class="project-link">
+
+        <a href="https://github.com/arseniivanov/pytorch_forward_forward" class="project-link">
             <h3>Forward-Forward Algorithm</h3>
-          </a>
+        </a>
+        <p>
           Implementation of Hinton's backprop alternative from NeurIPS 2022 in Pytorch. Uses local updates to drive the network weights using contrastative learning.
         </p>
       </section>
 
       <section id="about">
-        <h2 id="futuristic-text">About Me</h2>
+        <h2>About Me</h2>
         <p>My name is Arseni Ivanov, a 28-year-old Doctoral Student with an M.Sc in Computer Engineering from Lund University. My research focuses on GPGPU programming optimizations for neural networks, but I am also passionate about compute, machine learning, cognition and cognitive neuroscience.</p>
-      
+
         <p>Outside of my academic pursuits, I enjoy working on personal projects, such as applying my knowledge to practice and implementing small ML tools to help me in my daily life. My programming knowledge and industry experience have equipped me with the skills to plan and execute machine learning projects from start to finish. I am eager to continue expanding my expertise in cognitive topics surrounding machine learning such as neuroscience, information theory and cognition.</p>
-        
-        <p>When I'm not working on projects, I enjoy cooking intricate meals, learning languages(currently French, Japanese, Mandarin) and dancing(currently Commercial Street, Performance).</p>        
+
+        <p>When I'm not working on projects, I enjoy cooking intricate meals, learning languages(currently French, Japanese, Mandarin) and dancing(currently Commercial Street, Performance).</p>
 
       </section>
     </main>
+    <aside>
+      <a href="https://www.linkedin.com/in/arseniivanov/" target="_blank" rel="noopener">LinkedIn
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg>
+      </a>
+      <button id="motion" aria-label="Pause animation">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path class="pause" d="M7 3v14M13 3v14" stroke-width="2"/>
+          <path class="play" d="M5 3v14l11-7z"/>
+        </svg>
+      </button>
+    </aside>
     <script type="module" src="/main.js"></script>
-
-    <div class="scroll-arrows">
-      <svg class="arrow" viewBox="0 0 50 25">
-        <path d="M1,1 L25,24 L49,1" />
-      </svg>
-      <svg class="arrow" viewBox="0 0 50 25">
-        <path d="M1,1 L25,24 L49,1" />
-      </svg>
-    </div>
-    
-    
   </body>
 </html>

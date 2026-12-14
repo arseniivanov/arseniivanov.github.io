@@ -1,3 +1,4 @@
+import './theme.js';
 import { marked, Marked } from 'marked';
 import markedFootnote from 'marked-footnote';
 
@@ -105,26 +106,6 @@ function renderPost(markdown) {
       </div>
     </details>`;
 }
-
-const themeToggle = document.getElementById('theme-toggle');
-const docElement = document.documentElement;
-
-const applyTheme = (theme) => {
-  docElement.setAttribute('data-theme', theme);
-  themeToggle.setAttribute('aria-pressed', theme === 'dark');
-  themeToggle.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
-  localStorage.setItem('theme', theme);
-};
-
-const savedTheme = localStorage.getItem('theme');
-const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
-applyTheme(initialTheme);
-
-themeToggle.addEventListener('click', () => {
-  const newTheme = docElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-  applyTheme(newTheme);
-});
 
 const archiveContainer = document.getElementById('archive-links');
 const contentContainer = document.querySelector('.blog-content');

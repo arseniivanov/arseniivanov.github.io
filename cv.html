@@ -2,83 +2,39 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+    <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Arseni's CV</title>
+    <title>Arseni Ivanov · CV</title>
     <style>
       body {
         margin: 0;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-        background-color: #160016;
-        color: rgb(199, 219, 86);
-        font-family: 'Orbitron', sans-serif;
+        height: 100vh;
+        height: 100dvh;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        background: #080f11;
+        color: #f2f2df;
+        font: clamp(.8rem, 2vw, 1rem) Georgia, serif;
       }
-
-      .header {
-        padding: 1rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: rgba(22, 0, 22, 0.8);
-      }
-
-      .back-button {
-        color: rgb(199, 219, 86);
-        text-decoration: none;
+      nav {
         display: flex;
         align-items: center;
-        gap: 0.5rem;
-        padding: 0.5rem 1rem;
-        border: 1px solid rgb(199, 219, 86);
-        border-radius: 4px;
-        transition: all 0.3s ease;
+        gap: 5vw;
+        padding: .5rem 5vw;
       }
-
-      .back-button:hover {
-        background: rgba(199, 219, 86, 0.1);
-      }
-
-      .download-button {
-        color: rgb(199, 219, 86);
-        text-decoration: none;
-        padding: 0.5rem 1rem;
-        border: 1px solid rgb(199, 219, 86);
-        border-radius: 4px;
-        transition: all 0.3s ease;
-      }
-
-      .download-button:hover {
-        background: rgba(199, 219, 86, 0.1);
-      }
-
-      .pdf-container {
-        flex: 1;
-        width: 100%;
-        height: calc(100vh - 4rem);
-      }
-
-      #pdf-viewer {
-        width: 100%;
-        height: 100%;
-        border: none;
-      }
+      a { color: inherit; text-decoration: none; line-height: 44px; }
+      a:first-child { margin-right: auto; }
+      a:last-child, a:hover { color: #97e7d2; }
+      a:hover { text-decoration: underline; }
+      iframe { width: 100%; height: 100%; border: 0; }
     </style>
   </head>
   <body>
-    <div class="header">
-      <a href="index.html" class="back-button">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M19 12H5M12 19l-7-7 7-7"/>
-        </svg>
-        Back to Home
-      </a>
-      <a href="cv.pdf" download class="download-button">Download CV</a>
-    </div>
-    <div class="pdf-container">
-      <iframe id="pdf-viewer" src="cv.pdf" type="application/pdf"></iframe>
-    </div>
+    <nav aria-label="CV">
+      <a href="index.html">← Home</a>
+      <a href="/cv.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+      <a href="/cv.pdf" download>Download CV ↓</a>
+    </nav>
+    <iframe title="Arseni Ivanov’s CV" src="/cv.pdf#view=FitH"></iframe>
   </body>
 </html>
