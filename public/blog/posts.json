@@ -117,5 +117,12 @@
     "date": "October 26, 2026",
     "id": "benchmarking-validation",
     "tags": ["Society","Compute","Research"]
+  },
+  {
+    "file": "2026-11-28-how-ml-research-got-goodhearted.md",
+    "title": "How the ML research competitions got Goodheart-ed into inference optimization",
+    "date": "December 6, 2026",
+    "id": "reserach-goodheart",
+    "tags": ["Compute","Research", "Neural Networks"]
   }
 ]

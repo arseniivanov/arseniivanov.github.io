@@ -189,21 +189,25 @@ body {
 
 .blog-dropdown {
   margin-top: 2rem;
-  border: 1px solid var(--border-color-strong);
-  border-radius: 8px;
-  background-color: var(--card-bg-color);
+  border-block: 1px solid var(--border-color-strong);
 }
 
 .blog-dropdown summary {
-  padding: 0.85rem 1rem;
-  color: var(--accent-color-readable);
-  font-weight: 600;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: .8rem 0;
+  color: var(--accent-color);
   cursor: pointer;
 }
 
-.blog-dropdown summary:hover {
-  background-color: var(--link-hover-bg);
+.blog-dropdown summary::-webkit-details-marker { display: none; }
+.blog-dropdown summary::before {
+  content: "+";
+  font: 1rem monospace;
 }
+.blog-dropdown[open] summary::before { content: "−"; }
+.blog-dropdown summary:hover { text-decoration: underline; }
 
 .blog-dropdown-content {
   padding: 0 1rem 1rem;
@@ -272,30 +276,169 @@ body {
   text-decoration: underline;
 }
 
+/* Blog only. Books and games use the shared defaults above. */
+.journal {
+  --bg-color: #f6f5ed;
+  --text-color: #222b29;
+  --text-color-light: #535e59;
+  --accent-color: #116354;
+  --accent-color-readable: var(--accent-color);
+  --border-color: #dedfd5;
+  --border-color-strong: #bdc7bd;
+  --code-bg-color: #ebede4;
+  --link-hover-bg: #e4ebe0;
+  --ink: #315e55;
+  isolation: isolate;
+}
+
+[data-theme="dark"] .journal {
+  --bg-color: #111919;
+  --text-color: #e3e6db;
+  --text-color-light: #aab7af;
+  --accent-color: #9bd8c4;
+  --border-color: #2a3937;
+  --border-color-strong: #415452;
+  --card-bg-color: #172120;
+  --code-bg-color: #1c2928;
+  --link-hover-bg: #233631;
+  --ink: #b2e1d5;
+}
+
+.journal::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  right: 0;
+  top: 8vh;
+  width: min(35vh, max(17vw, 50vw - 415px));
+  aspect-ratio: 300 / 780;
+  background: var(--ink);
+  mask: url('/blog/oracle.svg') center / contain no-repeat,
+    linear-gradient(to left, black max(7vw, 50vw - 570px), transparent max(13vw, 50vw - 500px));
+  mask-composite: intersect;
+  opacity: .48;
+}
+
+.journal .header, .journal .blog-container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 0 5vw;
+  /* Allow the figure its own margin as the viewport narrows. */
+  margin-right: max(8vw, 45vw - 500px);
+}
+
+.journal .header {
+  background: transparent;
+  border: none;
+  padding-block: 1.5rem 2.5rem;
+}
+
+.journal .back-button, .journal .theme-toggle-button {
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: var(--text-color);
+  font: 1rem Georgia, serif;
+  padding: 0;
+  min-height: 44px;
+}
+
+.journal .back-button span { font-size: 1.4rem; }
+.journal .theme-toggle-button { width: 44px; }
+.journal .header :is(a, button):hover { color: var(--accent-color); }
+.journal .shadow { transform: translate(17px, -12px); }
+[data-theme="dark"] .journal .shadow { transform: translate(6px, -4px); }
+.journal .rays { transform-origin: center; }
+[data-theme="dark"] .journal .rays { transform: rotate(45deg) scale(.6); opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .journal :is(.shadow, .rays) {
+    transition: transform .48s ease-in-out, opacity .3s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journal, .journal * { transition: none; }
+}
+
+.journal .blog-container {
+  gap: 6%;
+  padding-bottom: 5rem;
+}
+
+.journal .sidebar { width: 23%; }
+.journal .sidebar h2, .journal .month-section h3 {
+  font: 600 .74rem/1.6 monospace;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--text-color-light);
+  border-bottom: 1px solid var(--border-color-strong);
+  padding-bottom: .55rem;
+  margin: 0 0 .65rem;
+}
+
 #tags-container {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
+  gap: .15rem 1rem;
+  margin-bottom: 1.3rem;
 }
 
 .tag {
-  background-color: var(--code-bg-color);
+  font: 1rem/1.8 Georgia, serif;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
   color: var(--text-color-light);
-  padding: 0.25rem 0.75rem;
-  border-radius: 12px;
-  text-decoration: none;
-  font-size: 0.85rem;
-  transition: all 0.2s ease;
-  border: 1px solid var(--border-color);
 }
 
-.tag:hover, .tag.active {
-  background-color: var(--accent-color);
-  color: white;
-  border-color: var(--accent-color-readable);
+.tag:hover, .tag[aria-pressed="true"] { color: var(--accent-color); }
+.tag[aria-pressed="true"] {
+  box-shadow: inset 0 -1px currentColor;
 }
 
+.journal .month-section { margin-top: 2rem; }
+.journal #archive-links a {
+  padding: .35rem 0;
+  font: 1rem/1.4 Georgia, serif;
+  color: var(--text-color-light);
+  background: none;
+}
+.journal #archive-links a:hover, .journal #archive-links a[aria-current] {
+  color: var(--accent-color);
+}
+.journal .blog-content {
+  font: 1.15rem/1.65 Georgia, "Times New Roman", serif;
+  overflow-wrap: anywhere;
+}
+
+.journal .blog-content h1 {
+  margin: -.12em 0 .75em;
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  font-weight: 400;
+}
+.journal .blog-content a { text-underline-offset: .15em; }
+.journal .katex-display { overflow-x: auto; overflow-y: hidden; }
+
+@media (max-width: 768px) {
+  .journal .sidebar { width: 100%; }
+  .journal .header { padding-block: 1rem; }
+  .journal .blog-container { gap: 2rem; }
+  .journal .header, .journal .blog-container { margin-right: 0; }
+  .journal::before {
+    position: absolute;
+    width: 175px;
+    top: 0;
+    opacity: .14;
+    mask: url('/blog/oracle.svg') center / contain no-repeat;
+  }
+  .journal #archive-links { max-height: 12rem; overflow-y: auto; }
+  .journal .month-section:first-child { margin-top: 0; }
+  .journal .blog-disclaimer { margin-bottom: 1.2rem; }
+}
 
 /* --- Books Grid Layout --- */
 .books-grid {

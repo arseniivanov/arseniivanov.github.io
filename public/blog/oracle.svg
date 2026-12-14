@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 780" fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <radialGradient id="cheek">
+      <stop stop-opacity=".22"/><stop offset="1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop stop-opacity=".85"/><stop offset="1" stop-opacity="0"/>
+    </radialGradient>
+    <g id="star" stroke="none">
+      <circle r="22" fill="url(#halo)"/><circle r="4" fill="black"/>
+    </g>
+    <linearGradient id="wash" x1="0" y1="0" x2=".65" y2=".6">
+      <stop stop-opacity=".54"/><stop offset="1" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grain" width="5" height="7" patternUnits="userSpaceOnUse" stroke="none" fill="black">
+      <circle cx="1" cy="1" r=".55"/><circle cx="3.5" cy="4" r=".8"/>
+    </pattern>
+    <!-- Only the receding edges break into smaller islands of ink. -->
+    <filter id="erode" x="-40%" y="-50%" width="180%" height="200%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".082" numOctaves="3" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <g id="dust" stroke="none" fill="black">
+      <circle r="1.7"/><circle cx="5" cy="-6" r="1"/>
+      <circle cx="8" cy="2" r=".7"/><circle cx="-8" cy="-2" r="1.1"/>
+      <circle cx="2" cy="-12" r=".8"/><circle cx="14" cy="-9" r=".9"/>
+      <circle cx="16" cy="-19" r=".6"/><circle cx="-4" cy="-17" r=".55"/>
+    </g>
+    <path id="face" d="M128 245C127 256 118 263 121 273Q125 284 114 299L92 326Q86 335 97 338L110 340Q114 343 110 351L105 359Q103 362 109 365Q104 373 115 377C125 384 110 395 119 406Q129 421 162 411Q178 406 194 394"/>
+  </defs>
+
+  <g transform="translate(13 0) rotate(12 210 300)">
+    <g transform="translate(-21 -52)" opacity=".38" stroke-width="1.25">
+      <use href="#face" stroke-dasharray="66 11 43 8"/>
+      <path d="M133 286Q152 300 180 281M111 365Q125 366 134 361"/>
+    </g>
+    <g stroke-width="1.8">
+      <use href="#face" fill="url(#wash)"/>
+      <path d="M128 245Q134 217 159 197Q167 191 177 188" />
+      <path d="M128 245Q136 210 172 190C181 212 160 209 169 220Q149 219 154 236L173 250 121 273Z" fill="url(#wash)" stroke="none"/>
+      <g filter="url(#erode)" stroke-width="1.4">
+        <path d="M164 195Q182 179 210 177C197 181 209 191 186 193Q184 206 164 210L174 199ZM221 173Q246 165 270 173L256 176Q251 190 228 189L235 181Z" fill="url(#grain)"/>
+        <path d="M191 223Q210 206 237 207C262 205 254 187 288 191L280 208C255 209 269 225 243 224Q237 239 219 243L226 229Q202 235 191 223Z" fill="url(#wash)"/>
+        <path d="M199 389Q228 363 232 343L243 334 241 352Q231 368 215 374L213 385Z" fill="url(#grain)"/>
+      </g>
+      <use href="#dust" x="191" y="175"/><use href="#dust" x="218" y="158"/>
+      <use href="#dust" x="210" y="211"/><use href="#dust" x="250" y="237"/>
+      <use href="#dust" x="229" y="379"/>
+      <path d="M131 269C146 259 161 260 185 270" stroke-width="1.35"/>
+      <path d="M132 286Q149 301 181 281Q153 305 132 286Z" fill="black"/>
+      <path d="M141 301Q155 304 168 297M114 333Q121 330 128 336M109 365C119 361 126 369 140 359M117 376Q123 379 130 375" stroke-width="1.35"/>
+      <ellipse cx="167" cy="319" rx="42" ry="24" transform="rotate(-18 167 319)" fill="url(#cheek)" stroke="none"/>
+      <path d="M253 294C259 271 289 263 289 288Q288 309 270 328C261 339 253 335 251 328M264 298Q279 276 281 292L275 306Q261 309 263 318"/>
+    </g>
+  </g>
+
+  <g stroke-width="1.65">
+    <path d="M155 406Q172 462 126 499L97 517C61 540 58 597 53 641M266 355Q247 435 309 476"/>
+    <path d="M180 412Q197 457 149 507Q114 533 84 545Q150 496 166 451Z" fill="url(#wash)" stroke="none"/>
+    <path d="M223 387Q202 409 199 449M156 526C94 558 100 639 69 718M129 572Q167 578 195 557Q261 520 309 541" opacity=".72"/>
+    <g filter="url(#erode)" stroke-width="1.25">
+      <path d="M199 444Q198 479 175 502L184 479Q171 473 199 444ZM161 495Q174 507 145 527L120 545 131 525Z" fill="url(#grain)"/>
+      <path d="M176 548Q203 533 215 511L228 510Q212 542 176 548Z" fill="url(#wash)"/>
+    </g>
+    <use href="#dust" x="175" y="526"/><use href="#dust" x="221" y="471"/>
+  </g>
+  <g stroke-width=".85" opacity=".72">
+    <path d="M310 8 117 81 36 251 159 277 117 81 305 188M36 251 318 349M159 277 28 527 245 659 316 434 28 527 152 804"/>
+    <circle cx="222" cy="292" r="162" stroke-dasharray="1 5"/>
+    <path d="M276 119A181 181 0 0 0 56 365M28 527 317 728M117 81 63 8" stroke-dasharray="21 6 2 6"/>
+  </g>
+  <use href="#star" x="117" y="81"/><use href="#star" x="36" y="251"/>
+  <use href="#star" x="159" y="277"/><use href="#star" x="28" y="527"/>
+  <use href="#star" x="245" y="659"/>
+</svg>

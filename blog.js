@@ -111,6 +111,8 @@ const docElement = document.documentElement;
 
 const applyTheme = (theme) => {
   docElement.setAttribute('data-theme', theme);
+  themeToggle.setAttribute('aria-pressed', theme === 'dark');
+  themeToggle.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
   localStorage.setItem('theme', theme);
 };
 
@@ -169,53 +171,42 @@ function generateArchive(posts) {
   for (const month of sortedMonths) {
     archiveHTML += `<div class="month-section"><h3>${month}</h3>`;
     archive[month].forEach(post => {
-      archiveHTML += `<a href="#${post.id}" data-post-file="${post.file}" data-post-id="${post.id}">${post.title}</a>`;
+      archiveHTML += `<a href="#${post.id}" data-post-id="${post.id}">${post.title}</a>`;
     });
     archiveHTML += `</div>`;
   }
   archiveContainer.innerHTML = archiveHTML;
-  addArchiveLinkListeners();
 }
 
 function generateTags(posts) {
-  const allTags = new Set();
-  posts.forEach(post => post.tags.forEach(tag => allTags.add(tag)));
-
-  let tagsHTML = '<a href="#" class="tag" data-tag="all">All Posts</a>';
-  Array.from(allTags).sort().forEach(tag => {
-    tagsHTML += `<a href="#" class="tag" data-tag="${tag}">${tag}</a>`;
-  });
-  tagsContainer.innerHTML = tagsHTML;
-  addTagLinkListeners();
+  const topics = [...new Set(posts.flatMap(post => post.tags))].sort();
+  for (const topic of [null, ...topics]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'tag';
+    button.textContent = topic ?? 'All posts';
+    button.setAttribute('aria-pressed', topic === null);
+    button.addEventListener('click', () => {
+      tagsContainer.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-pressed', 'true');
+      generateArchive(topic === null ? posts : posts.filter(post => post.tags.includes(topic)));
+      highlightPost();
+    });
+    tagsContainer.append(button);
+  }
 }
 
-function addArchiveLinkListeners() {
-  document.querySelectorAll('#archive-links a').forEach(link => {
-    link.addEventListener('click', (e) => {
-      window.location.hash = e.target.getAttribute('data-post-id');
-    });
-  });
+function currentPost() {
+  const postId = window.location.hash.slice(1);
+  return allPosts.find(post => post.id === postId) ?? allPosts[0];
 }
 
-function addTagLinkListeners() {
-  document.querySelectorAll('#tags-container a').forEach(tagLink => {
-    tagLink.addEventListener('click', (e) => {
-      e.preventDefault();
-      const selectedTag = e.target.getAttribute('data-tag');
-      
-      document.querySelectorAll('#tags-container a.active').forEach(t => t.classList.remove('active'));
-      e.target.classList.add('active');
-
-      if (selectedTag === 'all') {
-        generateArchive(allPosts);
-      } else {
-        const filteredPosts = allPosts.filter(post => post.tags.includes(selectedTag));
-        generateArchive(filteredPosts);
-      }
-    });
-  });
-  // Activate "All Posts" tag by default
-  document.querySelector('#tags-container a[data-tag="all"]').classList.add('active');
+function highlightPost() {
+  const current = currentPost();
+  for (const link of archiveContainer.querySelectorAll('a')) {
+    if (link.dataset.postId === current?.id) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
 }
 
 async function loadPost(postFile) {
@@ -237,24 +228,10 @@ async function loadPost(postFile) {
 }
 
 function handleRouting() {
-  const postId = window.location.hash.substring(1);
-  let postToLoad = allPosts[0]; // Default to the latest post
-
-  if (postId) {
-    const foundPost = allPosts.find(p => p.id === postId);
-    if (foundPost) {
-      postToLoad = foundPost;
-    }
-  }
-
+  const postToLoad = currentPost();
   if (postToLoad) {
     loadPost(postToLoad.file);
-    // Update active link in the sidebar
-    document.querySelectorAll('#archive-links a').forEach(l => l.classList.remove('active'));
-    const activeLink = document.querySelector(`#archive-links a[data-post-id="${postToLoad.id}"]`);
-    if (activeLink) {
-      activeLink.classList.add('active');
-    }
+    highlightPost();
   }
 }
 
