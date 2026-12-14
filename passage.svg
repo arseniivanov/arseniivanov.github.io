@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 780" fill="none" stroke="black" stroke-linejoin="round">
+  <defs>
+    <pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path d="M0 0V3" stroke-width="1.25"/>
+    </pattern>
+    <radialGradient id="light"><stop stop-opacity=".85"/><stop offset="1" stop-opacity="0"/></radialGradient>
+    <g id="star" stroke="none" fill="black">
+      <circle r="20" fill="url(#light)"/><circle r="3.7"/>
+    </g>
+    <g id="block" stroke-width="1.65">
+      <path d="M0 0 34-18 68 0 34 18Z M0 0V32L34 50V18"/>
+      <path d="M34 18 68 0V32L34 50Z" fill="url(#hatch)"/>
+    </g>
+    <g id="step">
+      <path d="M0 0 12-6 55 16 43 22Z"/>
+      <path d="M0 0V8L43 30V22Z" fill="url(#hatch)"/>
+    </g>
+    <g id="stairs" stroke-width="1.45">
+      <use href="#step"/><use href="#step" x="12" y="-14"/><use href="#step" x="24" y="-28"/>
+      <use href="#step" x="36" y="-42"/><use href="#step" x="48" y="-56"/><use href="#step" x="60" y="-70"/>
+      <use href="#step" x="72" y="-84"/><use href="#step" x="84" y="-98"/>
+      <path d="M43 30 139-82V-54L43 58Z"/>
+    </g>
+  </defs>
+  <g opacity=".68" stroke-width=".85">
+    <path d="M300 12 108 83 41 296 223 192 108 83 311 150M41 296 45 557 247 684 311 496M45 557 138 797M247 684 81 784"/>
+    <circle cx="190" cy="238" r="156" stroke-dasharray="1 5"/>
+    <path d="M61 305V735M153 0V187M221 270V760M287 651V23" stroke-dasharray="23 8 1 6"/>
+  </g>
+  <!-- Doorway at the upper landing -->
+  <g stroke-width="1.8">
+    <path d="M146 251 239 203 312 241 221 290Z M146 251V276L221 315V290"/>
+    <path d="M221 290 312 241V266L221 315Z" fill="url(#hatch)"/>
+    <path d="M194 254V164C194 115 259 91 259 143V220L245 227V151C245 116 207 135 207 169V247Z" fill="url(#hatch)"/>
+    <path d="M194 254 182 248V159C182 119 222 92 245 110L251 115M245 227 233 221V146M182 248 233 221"/>
+    <path d="M157 255 206 229 221 236 171 262Z" fill="url(#hatch)"/>
+  </g>
+  <use href="#stairs" x="62" y="357"/>
+  <path stroke-width="1.7" d="M62 365 25 384 101 424 138 404 105 387M25 384V413L101 453V424M101 453 138 433V404"/>
+  <use href="#stairs" transform="translate(234 516) scale(-1 1)"/>
+  <use href="#block" x="185" y="551"/>
+  <use href="#block" transform="translate(90 587) scale(.73)"/>
+  <use href="#block" transform="translate(67 205) scale(.56)"/>
+  <use href="#block" transform="translate(250 357) scale(.66)"/>
+  <!-- A small traveller for scale -->
+  <g stroke-width="2" fill="black">
+    <circle cx="75" cy="339" r="6"/>
+    <path d="M75 347Q65 348 65 374L81 378 79 349ZM69 374V390M77 374 81 387M78 352 84 366 89 362"/>
+  </g>
+  <use href="#star" x="108" y="83"/><use href="#star" x="41" y="296"/>
+  <use href="#star" x="223" y="192"/><use href="#star" x="45" y="557"/>
+  <use href="#star" x="247" y="684"/>
+</svg>
