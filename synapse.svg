@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none" stroke="currentColor" aria-hidden="true" class="synapse" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none" stroke="currentColor" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
   <defs>
     <radialGradient id="light">
       <stop stop-color="currentColor" stop-opacity=".92"/><stop offset="1" stop-opacity="0"/>
@@ -21,18 +21,6 @@
       <path d="M54-62 41-74 36-90M110-74 120-98M122-65 143-53M25-16 49-17 75-29" stroke-width=".8"/>
       <use href="#contact" x="137" y="-91"/><use href="#contact" x="63" y="-91"/>
     </g>
-    <radialGradient id="signal-light">
-      <stop stop-color="#fff7d9"/>
-      <stop offset=".28" stop-color="#fed899" stop-opacity=".66"/>
-      <stop offset="1" stop-color="#fed899" stop-opacity="0"/>
-    </radialGradient>
-    <mask id="wave" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="640">
-      <g id="wave-front" stroke="white" fill="none">
-        <circle cx="99" cy="268" r="0" stroke-width="95" opacity=".2"/>
-        <circle cx="99" cy="268" r="0" stroke-width="55" opacity=".45"/>
-        <circle cx="99" cy="268" r="0" stroke-width="24"/>
-      </g>
-    </mask>
   </defs>
   <g class="drawing">
 
@@ -84,14 +72,5 @@
     <use href="#node" x="310" y="58"/><use href="#node" x="402" y="157"/>
     <use href="#node" x="536" y="105"/><use href="#node" x="75" y="534"/>
     <use href="#node" x="485" y="554"/><use href="#node" x="342" y="504"/>
-  </g>
-  <g id="signal" visibility="hidden">
-    <circle id="soma" cx="99" cy="268" r="46" fill="url(#signal-light)" stroke="none"/>
-    <use href="#dendrites" mask="url(#wave)"/>
-    <g id="transmission">
-      <use id="lanes" href="#traces" stroke-dasharray="1 1"/>
-      <use id="spur" href="#fork" stroke-dasharray="1 1"/>
-      <use id="ends" href="#terminals"/>
-    </g>
   </g>
 </svg>

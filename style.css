@@ -80,13 +80,14 @@ header > div {
   transform: translateY(-50%);
   /* Bright gold from the sunlit edge of the disk, softened under the text. */
   color: #fed899;
+}
+.synapse svg {
   mask: radial-gradient(ellipse 54% 32% at 60% 52%, #0003 57%, black 100%);
+  transform: translateZ(0);
 }
+.synapse > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .synapse .drawing { opacity: .48; }
-.synapse #signal {
-  color: #fff4c2;
-  filter: drop-shadow(0 0 4px #ffbb58) drop-shadow(0 0 9px #ffac46);
-}
+.synapse canvas { transform: translateZ(0); }
 .role {
   color: var(--mint);
   font: .84rem var(--mono);
@@ -177,7 +178,7 @@ section p { font: 1.08rem/1.65 system-ui, sans-serif; color: var(--muted); }
     left: calc(-1 * var(--margin) - 8vw);
   }
   .synapse .drawing { opacity: .3; }
-  .synapse #signal { opacity: .72; }
+  .synapse canvas { opacity: .72; }
   h1 { font-size: clamp(2.6rem, 13vw, 4.5rem); }
   .role { font-size: .72rem; }
   .interests { max-width: min(89vw, 22em); font-size: clamp(1.05rem, 4.65vw, 1.3rem); }
