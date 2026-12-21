@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none" stroke="currentColor" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <radialGradient id="light">
+      <stop stop-color="currentColor" stop-opacity=".92"/><stop offset="1" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grain" width="5" height="7" patternUnits="userSpaceOnUse" fill="currentColor" stroke="none">
+      <circle cx="1" cy="1" r=".7"/><circle cx="3" cy="5" r="1"/>
+    </pattern>
+    <filter id="scatter" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".094" numOctaves="3" seed="13" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="13" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <g id="node" fill="currentColor" stroke="none">
+      <circle r="17" fill="url(#light)"/><circle r="3"/>
+    </g>
+    <g id="contact">
+      <circle r="3.5"/><circle r="1" fill="currentColor"/>
+    </g>
+    <g id="branch" stroke-width="1.25">
+      <path d="M0 0Q24-8 49-37T99-67L137-91M47-35Q55-47 54-65L63-91M83-63Q110-58 127-66L155-68"/>
+      <path d="M54-62 41-74 36-90M110-74 120-98M122-65 143-53M25-16 49-17 75-29" stroke-width=".8"/>
+      <use href="#contact" x="137" y="-91"/><use href="#contact" x="63" y="-91"/>
+    </g>
+  </defs>
+  <g class="drawing">
+
+    <!-- A dendritic fan reaching into a constellation. -->
+    <g opacity=".65" stroke-width=".85">
+      <path d="M4 142 124 225 184 99 310 58 402 157 536 105 585 226M124 225 310 58 272 179 536 105"/>
+      <path d="M10 427 75 534 235 599 366 499 485 554 599 469M75 534 366 499 310 585" stroke-dasharray="3 5"/>
+    </g>
+    <g id="dendrites">
+      <g stroke-width="1.6">
+        <path d="M90 305C124 255 82 231 55 198L26 181 0 140M58 201 47 156 21 136 12 103M48 159 60 115 49 87M72 218Q64 175 84 151L98 106 87 71"/>
+        <path d="M107 262C117 192 172 189 204 160Q241 123 278 128C314 135 316 111 359 102L390 79M205 160C226 132 225 105 258 80L273 48M277 128Q289 99 310 92L324 65"/>
+        <path d="M124 225Q139 202 136 165T156 113L166 78M136 167Q124 141 100 130M150 124 141 89 116 61"/>
+        <use href="#branch" transform="translate(322 116) rotate(9) scale(.87)"/>
+        <use href="#branch" transform="translate(263 161) rotate(23) scale(1.25)"/>
+        <use href="#branch" transform="translate(130 174) rotate(-35) scale(.72)"/>
+        <path d="M121 245Q156 212 225 208C272 204 298 174 352 182S441 189 474 161L510 158 544 139M347 182 386 159 411 161M465 167Q501 180 538 166L556 170"/>
+      </g>
+
+      <!-- Cell body and axon. -->
+      <path stroke-width="1.7" fill="url(#grain)" d="M6 289Q64 282 82 266C92 247 88 233 69 210Q101 243 111 237L145 201Q116 244 128 254C150 273 169 272 202 267Q158 282 139 277C112 273 98 307 92 330Q91 288 64 289L39 300Z"/>
+      <g filter="url(#scatter)" fill="url(#grain)">
+        <path d="M43 277Q72 271 88 247L78 222 107 258 83 288 45 302Z M122 224Q140 206 155 202L132 229 128 247 114 254Z"/>
+        <path d="M91 317Q75 370 85 403L66 433 71 403 63 367Z"/>
+      </g>
+      <ellipse cx="99" cy="268" rx="13" ry="17" transform="rotate(36 99 268)" stroke-width="2"/>
+      <path d="M93 301C65 352 80 373 74 404C65 450 96 475 143 493S240 502 279 530M100 297C74 372 107 387 86 424Q79 457 144 488M81 401Q48 431 18 420L0 423M90 457 71 487 42 505 37 548" stroke-width="1.6"/>
+      <use href="#branch" transform="translate(77 361) rotate(196) scale(.69)"/>
+    </g>
+
+    <!-- The fibres straighten into parallel compute traces. -->
+    <g id="traces" stroke-width="1.35">
+      <path pathLength="1" d="M95 430Q115 466 177 466H221L249 494H337L402 429H435"/>
+      <path pathLength="1" d="M103 453Q139 481 189 476H217L245 504H342L371 475H441L478 438H524"/>
+      <path pathLength="1" d="M118 475Q138 485 183 486H213L241 514H346L375 485H444L482 523H531L559 495"/>
+      <path pathLength="1" d="M146 494 209 496 237 524H299L352 577H419L442 554H485"/>
+      <path pathLength="1" d="M172 500 198 506 229 537H269L305 573H321"/>
+    </g>
+    <path id="fork" stroke-width="1.35" pathLength="1" d="M274 520 345 591H400"/>
+    <g id="terminals">
+      <use href="#contact" x="435" y="429"/><use href="#contact" x="524" y="438"/>
+      <use href="#contact" x="559" y="495"/><use href="#contact" x="321" y="573"/>
+      <use href="#contact" x="400" y="591"/>
+    </g>
+    <g stroke-dasharray="1 5" stroke-width="1.5">
+      <path d="M43 473Q174 584 248 558L303 613H387M486 493 536 493 593 436M468 135 499 115 587 115"/>
+    </g>
+    <use href="#node" x="99" y="268"/><use href="#node" x="184" y="99"/>
+    <use href="#node" x="310" y="58"/><use href="#node" x="402" y="157"/>
+    <use href="#node" x="536" y="105"/><use href="#node" x="75" y="534"/>
+    <use href="#node" x="485" y="554"/><use href="#node" x="342" y="504"/>
+  </g>
+</svg>

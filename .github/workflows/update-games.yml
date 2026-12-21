@@ -1,0 +1,40 @@
+name: Update Games Library
+
+on:
+  schedule:
+    # Runs at 00:00 UTC every day
+    - cron: '0 0 * * *'
+  workflow_dispatch: # Allows you to click a button to run it manually
+
+permissions:
+  contents: write
+
+jobs:
+  update-games:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test Fetch Script
+        run: node --test scripts/fetch-games.test.js
+
+      - name: Run Fetch Script
+        env:
+          RAWG_USERNAME: arseniivanov
+          RAWG_API_KEY: ${{ secrets.RAWG_API_KEY }}
+        run: node scripts/fetch-games.js
+
+      - name: Commit and Push changes
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: "🤖 Auto-update games.json"
+          file_pattern: public/games.json

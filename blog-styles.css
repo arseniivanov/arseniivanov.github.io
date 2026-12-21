@@ -1,23 +1,4 @@
 /* --- Theme Variables --- */
-.notebook-draft-link {
-  display: block;
-  margin-bottom: 2rem;
-  padding: 1rem;
-  color: var(--accent-color-readable);
-  background: var(--card-bg-color);
-  border: 1px solid var(--border-color-strong);
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 600;
-}
-.notebook-draft-link small {
-  display: block;
-  margin-top: .25rem;
-  color: var(--text-color-light);
-  font-size: .75rem;
-  font-weight: 400;
-}
-
 :root {
   /* Light Theme (Default) */
   --bg-color: #F5EFFF;
@@ -134,6 +115,13 @@ body {
   margin-top: 0;
 }
 
+.blog-disclaimer {
+  margin: 0 0 2rem;
+  color: var(--text-color-light);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
 #archive-links .year-section h3 {
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
@@ -201,21 +189,25 @@ body {
 
 .blog-dropdown {
   margin-top: 2rem;
-  border: 1px solid var(--border-color-strong);
-  border-radius: 8px;
-  background-color: var(--card-bg-color);
+  border-block: 1px solid var(--border-color-strong);
 }
 
 .blog-dropdown summary {
-  padding: 0.85rem 1rem;
-  color: var(--accent-color-readable);
-  font-weight: 600;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: .8rem 0;
+  color: var(--accent-color);
   cursor: pointer;
 }
 
-.blog-dropdown summary:hover {
-  background-color: var(--link-hover-bg);
+.blog-dropdown summary::-webkit-details-marker { display: none; }
+.blog-dropdown summary::before {
+  content: "+";
+  font: 1rem monospace;
 }
+.blog-dropdown[open] summary::before { content: "−"; }
+.blog-dropdown summary:hover { text-decoration: underline; }
 
 .blog-dropdown-content {
   padding: 0 1rem 1rem;
@@ -284,274 +276,258 @@ body {
   text-decoration: underline;
 }
 
+/* Shared journal theme and margin illustrations */
+.journal {
+  --illustration: url('/blog/oracle.svg');
+  --bg-color: #f6f5ed;
+  --text-color: #222b29;
+  --text-color-light: #535e59;
+  --accent-color: #116354;
+  --accent-color-readable: var(--accent-color);
+  --border-color: #dedfd5;
+  --border-color-strong: #bdc7bd;
+  --code-bg-color: #ebede4;
+  --link-hover-bg: #e4ebe0;
+  --ink: #315e55;
+  isolation: isolate;
+}
+
+[data-theme="dark"] .journal {
+  --bg-color: #111919;
+  --text-color: #e3e6db;
+  --text-color-light: #aab7af;
+  --accent-color: #9bd8c4;
+  --border-color: #2a3937;
+  --border-color-strong: #415452;
+  --card-bg-color: #172120;
+  --code-bg-color: #1c2928;
+  --link-hover-bg: #233631;
+  --ink: #b2e1d5;
+}
+
+.journal::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  right: 0;
+  top: 8vh;
+  width: min(35vh, max(17vw, 50vw - 415px));
+  aspect-ratio: 300 / 780;
+  background: var(--ink);
+  mask: var(--illustration) center / contain no-repeat,
+    linear-gradient(to left, black max(7vw, 50vw - 570px), transparent max(13vw, 50vw - 500px));
+  mask-composite: intersect;
+  opacity: .48;
+}
+
+.journal .header, .journal .blog-container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 0 5vw;
+  /* Allow the figure its own margin as the viewport narrows. */
+  margin-right: max(8vw, 45vw - 500px);
+}
+
+.journal .header {
+  background: transparent;
+  border: none;
+  padding-block: 1.5rem 2.5rem;
+}
+
+.journal .back-button, .journal .theme-toggle-button {
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: var(--text-color);
+  font: 1rem Georgia, serif;
+  padding: 0;
+  min-height: 44px;
+}
+
+.journal .back-button span { font-size: 1.4rem; }
+.journal .theme-toggle-button { width: 44px; }
+.journal .header :is(a, button):hover { color: var(--accent-color); }
+.journal .shadow { transform: translate(17px, -12px); }
+[data-theme="dark"] .journal .shadow { transform: translate(6px, -4px); }
+.journal .rays { transform-origin: center; }
+[data-theme="dark"] .journal .rays { transform: rotate(45deg) scale(.6); opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .journal :is(.shadow, .rays) {
+    transition: transform .48s ease-in-out, opacity .3s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journal, .journal * { transition: none; }
+}
+
+.journal .blog-container {
+  gap: 6%;
+  padding-bottom: 5rem;
+}
+
+.journal .sidebar { width: 23%; }
+.journal .sidebar h2, .journal .month-section h3 {
+  font: 600 .74rem/1.6 monospace;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--text-color-light);
+  border-bottom: 1px solid var(--border-color-strong);
+  padding-bottom: .55rem;
+  margin: 0 0 .65rem;
+}
+
 #tags-container {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
+  gap: .15rem 1rem;
+  margin-bottom: 1.3rem;
 }
 
 .tag {
-  background-color: var(--code-bg-color);
+  font: 1rem/1.8 Georgia, serif;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
   color: var(--text-color-light);
-  padding: 0.25rem 0.75rem;
-  border-radius: 12px;
-  text-decoration: none;
-  font-size: 0.85rem;
-  transition: all 0.2s ease;
-  border: 1px solid var(--border-color);
 }
 
-.tag:hover, .tag.active {
-  background-color: var(--accent-color);
-  color: white;
-  border-color: var(--accent-color-readable);
+.tag:hover, .tag[aria-pressed="true"] { color: var(--accent-color); }
+.tag[aria-pressed="true"] {
+  box-shadow: inset 0 -1px currentColor;
 }
 
-
-/* --- Books Grid Layout --- */
-.books-grid {
-  display: grid;
-  /* Columns are narrower now (min 180px) to fit more books per row */
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 1.5rem;
-  margin-top: 2rem;
+.journal .month-section { margin-top: 2rem; }
+.journal #archive-links a {
+  padding: .35rem 0;
+  font: 1rem/1.4 Georgia, serif;
+  color: var(--text-color-light);
+  background: none;
 }
-
-.book-card {
-  background-color: var(--card-bg-color);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-  height: 100%;
-  position: relative; /* establishes a context for the content */
-}
-
-.book-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent-color-readable);
-  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
-}
-
-.book-cover-container {
-  /* Enforce rigid height to prevent text from overlapping or jumping */
-  height: 240px; 
-  width: 100%;
-  background-color: var(--card-bg-color);
-  padding: 1rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-shrink: 0; /* Prevents the image area from getting squashed */
-  box-sizing: border-box;
-}
-
-.book-cover {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-  transition: transform 0.2s ease;
-}
-
-/* Hover effect on the image when hovering the card */
-.book-card:hover .book-cover {
-  transform: scale(1.03);
-}
-
-.book-info {
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  text-align: center;
-  border-top: 1px solid var(--border-color);
-  background-color: var(--card-bg-color);
-  z-index: 1; /* Ensures text sits 'above' if there was ever a margin issue */
-}
-
-.book-rating {
-  margin-bottom: 0.5rem;
-  font-size: 0.9rem;
-  letter-spacing: 2px;
-  color: #ffb400;
-}
-
-.star-filled { color: #ffb400; }
-.star-empty { color: #e0e0e0; }
-
-.book-title-link {
-  text-decoration: none;
-  color: var(--text-color);
-  display: block; /* Make the link fill the width */
-}
-
-.book-title {
-  font-size: 1rem;
-  font-weight: 600;
-  margin: 0 0 0.5rem 0;
-  line-height: 1.3;
-  
-  /* Prevent extremely long titles from breaking the card layout */
-  display: -webkit-box;
-  -webkit-line-clamp: 3; /* Limit to 3 lines */
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.book-title:hover {
+.journal #archive-links a:hover, .journal #archive-links a[aria-current] {
   color: var(--accent-color);
 }
-
-.book-author {
-  font-size: 0.85rem;
-  color: var(--text-color-light);
-  margin-top: auto; /* Pushes author to bottom if title is short */
-  font-style: italic;
+.journal .blog-content {
+  font: 1.15rem/1.65 Georgia, "Times New Roman", serif;
+  overflow-wrap: anywhere;
 }
 
-.loading-indicator {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 2rem;
-  color: var(--text-color-light);
+.journal .blog-content h1 {
+  margin: -.12em 0 .75em;
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  font-weight: 400;
 }
+.journal .blog-content a { text-underline-offset: .15em; }
+.journal .katex-display { overflow-x: auto; overflow-y: hidden; }
 
-/* --- Mobile Specific Fixes --- */
-@media (max-width: 600px) {
-  .books-grid {
-    /* on very small screens, ensure columns aren't too skinny */
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); 
-    gap: 1rem;
+@media (max-width: 768px) {
+  .journal .sidebar { width: 100%; }
+  .journal .header { padding-block: 1rem; }
+  .journal .blog-container { gap: 2rem; }
+  .journal .header, .journal .blog-container { margin-right: 0; }
+  .journal::before {
+    position: absolute;
+    width: 175px;
+    top: 0;
+    opacity: .14;
+    mask: var(--illustration) center / contain no-repeat;
   }
-  
-  .book-cover-container {
-    /* Slightly smaller covers on mobile to save space */
-    height: 200px;
-    padding: 0.5rem;
-  }
+  .journal #archive-links { max-height: 12rem; overflow-y: auto; }
+  .journal .month-section:first-child { margin-top: 0; }
+  .journal .blog-disclaimer { margin-bottom: 1.2rem; }
 }
 
-/* --- Sort Controls --- */
-.sort-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  align-items: flex-start;
-}
-
+/* Bookshelf and game library */
+.books { --illustration: url('/leaves.svg'); }
+.games { --illustration: url('/passage.svg'); }
+.library::before { width: min(35vh, max(14vw, 50vw - 490px)); }
+.library .sidebar { font-family: Georgia, serif; }
+.stats, .sort-controls { margin-bottom: 2rem; }
+.stats p { display: flex; justify-content: space-between; margin: .35rem 0; }
+.stats span { font: .85rem/1.7rem monospace; color: var(--accent-color); }
+.sidebar-note { font: .85rem/1.6 system-ui, sans-serif; color: var(--text-color-light); }
+.sidebar-note a { color: var(--accent-color); }
+.sort-controls { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; }
 .sort-btn {
-  background: none;
-  border: 1px solid transparent; /* Invisible border to prevent layout shift */
+  font: 1rem/1.8 Georgia, serif;
+  padding: 0;
   color: var(--text-color-light);
   cursor: pointer;
-  padding: 0.25rem 0;
-  font-size: 1rem;
-  font-family: inherit;
-  transition: all 0.2s ease;
-  text-align: left;
+  border: none;
+  background: none;
 }
+.sort-btn:hover, .sort-btn.active { color: var(--accent-color); }
+.sort-btn.active { box-shadow: inset 0 -1px currentColor; }
 
-.sort-btn:hover {
-  color: var(--accent-color);
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.4rem 1.5rem;
 }
-
-.sort-btn.active {
-  color: var(--accent-color);
-  font-weight: bold;
-  border-left: 2px solid var(--accent-color);
-  padding-left: 0.5rem;
-}
-
-/* --- Games Extension (Append to blog-styles.css) --- */
-
-/* Game Cards are similar to books but handle landscape images */
-.game-card {
-  background-color: var(--card-bg-color);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-  height: 100%;
-  position: relative;
-}
-
-.game-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent-color-readable);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-}
-
-.game-cover-container {
-  /* Games are usually 16:9, so we use a shorter fixed height */
-  height: 160px; 
-  background-color: #000; /* Dark bg for letterboxing */
+.book-card { text-align: center; }
+.library .blog-content :is(.book-title-link, .game-card, .cover-link) {
   display: block;
-  position: relative;
-  overflow: hidden;
+  text-decoration: none;
 }
-
-.game-cover {
+.cover-link, .game-cover-container {
+  position: relative;
+  background: var(--code-bg-color);
+}
+.cover-link::before, .game-cover-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  opacity: .45;
+  mask: var(--illustration) center 40% / 48% auto no-repeat;
+}
+.cover-link { width: 78%; aspect-ratio: 2 / 3; margin: auto; }
+.game-cover-container { aspect-ratio: 16 / 10; margin-bottom: .7rem; }
+.library .blog-content img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover; /* This makes the image fill the area */
-  transition: transform 0.3s ease;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  border-radius: 0;
+  border: none;
+  margin: 0;
+  background: var(--code-bg-color);
 }
-
-.game-card:hover .game-cover {
-  transform: scale(1.05);
+.library .blog-content .book-cover { object-fit: contain; background: var(--bg-color); }
+.library .blog-content .book-title {
+  font: 400 1.1rem/1.25 Georgia, serif;
+  margin: .35rem 0;
 }
-
-.game-info {
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  border-top: 1px solid var(--border-color);
+.library .blog-content :is(.game-card, .book-card):hover .book-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .15em;
+  color: var(--accent-color);
 }
-
-.game-meta {
-  font-size: 0.75rem;
+.book-author, .game-meta {
+  font: .78rem/1.4 system-ui, sans-serif;
   color: var(--text-color-light);
-  margin-bottom: 0.25rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
 }
+.book-rating { margin-top: .65rem; font: .9rem/1.2 Georgia, serif; }
+.star-filled { color: var(--accent-color); }
+.star-empty { color: var(--text-color-light); }
+.rating-star { display: inline-block; position: relative; margin-right: 2px; }
+.rating-star .star-filled { position: absolute; inset: 0 auto auto 0; overflow: hidden; }
 
-.status-badge {
-  font-size: 0.7rem;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-weight: bold;
-  text-transform: uppercase;
+@media (max-width: 960px) {
+  .books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
 }
-
-.status-playing { background-color: var(--accent-color); color: #fff; }
-.status-beaten { background-color: #4CAF50; color: #fff; }
-.status-yet { background-color: var(--border-color-strong); color: var(--text-color); }
-.status-dropped { background-color: #e53935; color: #fff; }
-
-.section-title {
-  margin-top: 3rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 2px solid var(--border-color);
-  padding-bottom: 0.5rem;
-  font-size: 1.5rem;
-}
-
-/* Joystick Icon Animation */
-.nav-icon-joystick {
-  transition: transform 0.2s ease;
-}
-.menu-item:hover .nav-icon-joystick {
-  transform: rotate(-10deg);
+@media (max-width: 768px) {
+  .library::before { width: 155px; }
+  .library .blog-container { gap: 1rem; }
+  .stats, .sort-controls { display: flex; flex-flow: row wrap; gap: .25rem 1rem; margin-bottom: .85rem; }
+  .stats p { gap: .4rem; margin: 0; }
+  .sidebar-note { font-size: .78rem; }
+  .sidebar-note p { margin: .35rem 0; }
 }

@@ -3,5 +3,7 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env.*
 
 threejs-triangulation.code-workspace
