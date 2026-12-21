@@ -268,7 +268,8 @@ function start() {
 }
 
 if (study && study !== 'manifold') {
-  import('./drafts/studies.js').then(module => {
+  const studiesPath = './drafts/studies.js';
+  import(/* @vite-ignore */ studiesPath).then(module => {
     if (Object.hasOwn(module.studies, study)) {
       renderStudy = module.render;
       document.title = 'Arseni Ivanov · ' + study;
