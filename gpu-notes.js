@@ -1,3 +1,4 @@
+import './theme.js';
 import { marked } from 'marked';
 
 // Render inline Markdown in article text, including text outside <p> tags.
@@ -45,7 +46,7 @@ function sample(m, n, k) {
 }
 function color(value, maximum) {
   const t = Math.min(1, Math.max(0, value / maximum));
-  return `rgb(${Math.round(233 - 169 * t)}, ${Math.round(226 - 192 * t)}, ${Math.round(248 - 144 * t)})`;
+  return `color-mix(in srgb, var(--accent-color) ${t * 100}%, var(--code-bg-color))`;
 }
 function selectCell(row, col) {
   selected = { row, col };
@@ -75,11 +76,11 @@ function render() {
   const max = type === 'throughput' ? 800 : 1600;
   const unit = type === 'throughput' ? 'TFLOP/s' : 'µs';
   svg.replaceChildren();
-  svg.append(svgNode('text', { x: 20, y: 190, transform: 'rotate(-90 20 190)', 'text-anchor': 'middle' }, 'M dimension'));
+  svg.append(svgNode('text', { x: 13, y: 190, transform: 'rotate(-90 13 190)', 'text-anchor': 'middle' }, 'M dimension'));
   svg.append(svgNode('text', { x: 320, y: 422, 'text-anchor': 'middle' }, 'N dimension'));
   for (let row = 0; row < shapes.length; row++) {
     const y = 22 + (6 - row) * 49;
-    svg.append(svgNode('text', { x: 70, y: y + 29, 'text-anchor': 'end' }, fmt(shapes[row])));
+    svg.append(svgNode('text', { x: 76, y: y + 29, 'text-anchor': 'end' }, fmt(shapes[row])));
     for (let col = 0; col < shapes.length; col++) {
       const value = sample(shapes[row], shapes[col], k)[type];
       const cell = svgNode('rect', { x: 82 + col * 68, y, width: 68, height: 49, rx: 4, fill: color(value, max), class: 'heat-cell', role: 'button', 'data-row': row, 'data-col': col, 'aria-label': `M ${fmt(shapes[row])}, N ${fmt(shapes[col])}: ${value.toFixed(1)} ${unit}` });
@@ -115,29 +116,23 @@ document.querySelector('#reset-plot').addEventListener('click', () => {
 });
 render();
 
-const themeButton = document.querySelector('#theme-toggle');
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  themeButton.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
-}
-let savedTheme;
-try { savedTheme = localStorage.getItem('theme'); } catch { /* Storage can be disabled. */ }
-applyTheme(['light', 'dark'].includes(savedTheme) ? savedTheme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-themeButton.addEventListener('click', () => {
-  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  applyTheme(theme);
-  try { localStorage.setItem('theme', theme); } catch { /* Theme still works without persistence. */ }
-});
 const chapters = [...document.querySelectorAll('.chapter')];
 const links = [...document.querySelectorAll('.contents nav a')];
 let scrollPending = false;
 function updateReading() {
   const available = document.documentElement.scrollHeight - innerHeight;
   document.querySelector('#progress').style.width = `${available > 0 ? Math.min(100, scrollY / available * 100) : 0}%`;
-  const active = chapters.reduce((current, chapter) => chapter.getBoundingClientRect().top <= 150 ? chapter : current, chapters[0]);
+  const active = scrollY >= available - 1 ? chapters.at(-1) : chapters.reduce((current, chapter) => chapter.getBoundingClientRect().top <= 150 ? chapter : current, chapters[0]);
   links.forEach(link => {
-    if (link.hash === `#${active.id}`) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+    if (link.hash !== `#${active.id}`) {
+      link.removeAttribute('aria-current');
+    } else if (!link.hasAttribute('aria-current')) {
+      link.setAttribute('aria-current', 'location');
+      const nav = link.parentElement;
+      if (nav.scrollWidth > nav.clientWidth) {
+        nav.scrollLeft = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+      }
+    }
   });
   scrollPending = false;
 }

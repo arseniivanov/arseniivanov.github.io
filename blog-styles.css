@@ -531,3 +531,12 @@ body {
   .sidebar-note { font-size: .78rem; }
   .sidebar-note p { margin: .35rem 0; }
 }
+
+.notebook-link {
+  display: block;
+  margin-bottom: 2rem;
+  font: 1rem/1.4 Georgia, serif;
+  color: var(--accent-color);
+  text-decoration: none;
+}
+.notebook-link:hover { text-decoration: underline; }

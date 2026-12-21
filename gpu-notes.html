@@ -5,43 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="An interactive notebook on GPU programming: H100, GEMM, hill-climbing, and megakernels." />
   <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
+  <link rel="stylesheet" href="/blog-styles.css" />
   <link rel="stylesheet" href="/gpu-notes.css" />
   <title>PTX GEMM Compilers · Arseni Ivanov</title>
 </head>
-<body>
+<body class="journal">
   <a class="skip-link" href="#intro">Skip to article</a>
   <div class="reading-progress" aria-hidden="true"><span id="progress"></span></div>
-  <header class="site-header">
-    <a class="wordmark" href="/index.html">Arseni Ivanov<span> / PTX GEMM Compilers</span></a>
-    <div class="header-actions"><a href="/blog.html">← All posts</a><button id="theme-toggle" type="button" aria-label="Switch to dark theme">◐</button></div>
+  <header class="header">
+    <a class="back-button" href="/blog.html"><span aria-hidden="true">←</span> All posts</a>
+    <button id="theme-toggle" class="theme-toggle-button" type="button" aria-label="Dark mode" aria-pressed="false"></button>
   </header>
-  <div class="notebook">
-    <aside class="contents" aria-label="Article navigation">
-      <p class="eyebrow">In this notebook</p>
-      <nav>
+  <div class="blog-container">
+    <aside class="sidebar contents">
+      <h2 id="contents-title">GPU field notes</h2>
+      <nav aria-labelledby="contents-title">
         <a href="#intro" aria-current="location"><span>00</span> Intro</a>
         <a href="#target"><span>01</span> Target</a>
         <a href="#theory"><span>02</span> Theory and Design</a>
         <a href="#h100"><span>03</span> H100</a>
         <a href="#gemm"><span>04</span> GEMM</a>
-        <a href="#hill-climbing"><span>05</span> Compilers</a>
+        <a href="#hill-climbing"><span>05</span> Hill-climbing</a>
         <a href="#megakernels"><span>06</span> Megakernels</a>
         <a href="#takeaways"><span>07</span> Takeaways</a>
         <a href="#conclusion"><span>08</span> Conclusion</a>
       </nav>
       <p class="sidebar-note">A writeup and research worklog for my internship with the PyTorch Compiler team at Meta.</p>
     </aside>
-    <main id="article">
+    <main id="article" class="blog-content">
       <section id="intro" class="chapter intro">
-        <p class="eyebrow">GPU programming, Compilers</p>
-        <h1>Building a PTX Megakernel compiler for H100s in 4 months<span>From hardware to<br />megakernels.</span></h1>
+        <p class="eyebrow">Draft · GPU programming &amp; compilers</p>
+        <h1>Building a PTX Megakernel compiler for H100s in 4 months</h1>
         <p class="lead">During my internship at Meta with the PyTorch Compiler team, me and Frederik Gossen built a custom IR which compiles down into PTX for H100 GPUs with a focus on GEMMs. We show that there are still performance improvements available by scheduling GEMMs better for this now 4-year-old hardware. We demonstrate that reordering GEMM workloads using a custom compiler can bring us a 10% geomean perf improvement over 1000 GEMM shapes against cuBLAS. We then move onto intergrating this scheduler into an efficient megakernel compiler.</p>
-        <div class="intro-rule"></div>
-        <div class="prose"><h2>Introduction</h2><p data-markdown> I joined the PyTorch Compiler team as a research intern at a very unclear time for the field. vLLM, one of the largest LLM inference frameworks, had just announced that they were planning to drop pytorch.compile support due to the fact that you can simply generate correct and efficient Triton kernels with existing LLMs, avoiding a dependency and compilation time. <br>
+        <div class="prose"><h2>Introduction</h2><p data-markdown> I joined the PyTorch Compiler team as a research intern at a very unclear time for the field. Libraries started dropping dependencies in favor of generated specific code, or branching the parts of the code that they find meaningful into their own custom branches.<br>
             This, together with the fact that all of the latest GPUMODE kernel development competitions had just been condensed into agentic [hill-climbing](https://en.wikipedia.org/wiki/Hill_climbing), which in short means to optimize a specific verifiable target(in this case GPU kernel runtime) step-by-step to improve it without any human input, made the whole idea of making a new compiler seem stupid and in general be an "unc compiler engineer who does not want to keep up with the times"-type take. <br><br>
             However, at the same time, we were not alone. There had been a LOT of compiler inference teams and startups popping up all-over the place -- Luminal, CloudRift, TODO, (fetch from Frederik chat). 
             There had also been a lot of very fresh research coming out from NVIDIA, CMU and other top universities such as CAKE, TODO(fetch from GPUMODE) that explored agent-compiler-kernel-co-evolution. Which essentially means that an agentic loop is updating the compiler to include good kernel configurations.
-            Clearly, more than just us saw the need for this, and in order to understand this we need to understand what the problem with the GEMMs have.
+
+            Clearly, this does not seem like a complete dead-end, and in order to understand this we need to understand what the problem with the GEMMs have.
         </div>
       </section>
       <section id="target" class="chapter">
@@ -66,7 +67,7 @@
             <br><br>
             Another big theory on the design of our compiler has been to not include warp-specialization. The reason for this is that we thought that warp-specialization is a scheduling and compilation skill-issue. You are putting your warps in predicated busy-waits by default and then hope that it kind of works out (it does, and the code is much simpler, and more robust to different shapes), but you are leaving performance on the table that you could have scheduled better statically.
             <br><br> One inspiration for this theory was [Rohan's blog](https://rohany.github.io/blog/warp-specialization/), who goes academic-paper deep into warp-specialization, to come out with the conclusion that it's a trade-off -- Warp-specialized kernels are often easier for human authors to write, but you can reach same or better perf without warp-specialization.
-            <br> However, the kernel author is no longer human, and not in the Dazai way luckely. So as long as we can make a good static heuristic for different shapes that compiles fast, we should be able to avoid warp-specialization. This is closest to the unlikely path 1) Rohan outlines here:
+            <br> However, the kernel author is no longer human. So as long as we can make a good static heuristic for different shapes that compiles fast, we should be able to avoid warp-specialization. This is closest to the unlikely path 1) Rohan outlines here:
           </p>
           <blockquote class="prose-quote">
             <p>1) GPU hardware may become easier to program and need warp specialization in fewer cases (unlikely),</p>
@@ -88,7 +89,7 @@
       </section>
       <section id="h100" class="chapter">
         <div class="chapter-heading"><span class="chapter-number">03 /</span><div><p class="eyebrow">The machine</p><h2>H100</h2></div></div>
-        <div class="prose"><p class="section-lead">Before optimizing a kernel, understand the machine it runs on.</p><p> A 22-week internship is a limited scope, we can't do everything and H100s are easier to get time on, so we settled for targeting the H100. However, we designed the compiler library to not be hardware-specific. Adding B200 support would mostly mean another memory abstraction and different PTX lowering. <br><br> There are blogs that break down the H100 internals better than here, but we need to do it to understand where the GEMM wins can be found.</p></div>
+        <div class="prose"><p class="section-lead">Before optimizing a kernel, we need to know the machine it runs on</p><p> A 22-week internship is a limited scope, we can't do everything and H100s are easier to get time on, so we settled for targeting the H100. However, we designed the compiler library to not be hardware-specific. We ended up adding experimental vibe-coded B200 support at the end, which practically means another memory abstraction and different PTX lowerings. <br><br> There are blogs that break down the H100 internals better than here, but we need to do it to understand where the GEMM wins can be found.</p></div>
         <figure class="figure architecture-figure">
           <a href="/blog/assets/h100-sm.png" aria-label="Open the H100 streaming multiprocessor diagram at full size">
             <img src="/blog/assets/h100-sm.png" width="625" height="869" loading="lazy" decoding="async" alt="H100 streaming multiprocessor diagram showing four processing partitions with warp schedulers, register files, execution units, and fourth-generation Tensor Cores, above the Tensor Memory Accelerator and shared memory." />
@@ -119,7 +120,7 @@
           <div class="slider-panel"><div class="slider-title"><label for="k-slider">Reduction dimension <strong>K</strong></label><output for="k-slider" id="k-output">1,024</output></div><input id="k-slider" type="range" min="0" max="6" step="1" value="3" aria-valuetext="1024" /><div class="slider-ticks" aria-hidden="true"><span>128</span><span>1,024</span><span>8,192</span></div></div>
           <p class="plot-status" id="plot-status" role="status" aria-live="polite"></p>
           <figcaption><span>FIG. 02</span> Synthetic values for exploring the interface; these are not H100 measurements. All slices share a fixed color scale for the selected metric.</figcaption>
-          <details class="data-table"><summary>View this slice as a data table</summary><div id="slice-table" class="table-scroll"></div></details>
+          <details class="blog-dropdown"><summary>View this slice as a data table</summary><div id="slice-table" class="table-scroll"></div></details>
         </figure>
         <div class="prose"><h3>Read the landscape, not just the peak</h3><p>A benchmark should show where a kernel works well and where it breaks down. This view leaves room for real measurements, comparisons between implementations, and annotations on interesting regions.</p></div>
       </section>
@@ -127,28 +128,27 @@
         <div class="chapter-heading"><span class="chapter-number">05 /</span><div><p class="eyebrow">The search</p><h2>Hill-climbing</h2></div></div>
         <div class="prose"><p class="section-lead">A faster kernel is often a sequence of small, measured decisions.</p><p>Start with a baseline. Change a configuration, measure it, and keep the improvement. This chapter will follow that process through tile shapes, scheduling choices, and the tradeoffs that appear when an improvement for one workload becomes a regression for another.</p></div>
         <div class="experiment-strip"><div><span>03</span><h3>Establish</h3><p>Choose a baseline and a representative set of shapes.</p></div><div><span>04</span><h3>Perturb</h3><p>Change one choice and record the result.</p></div><div><span>05</span><h3>Compare</h3><p>Keep improvements. Investigate regressions.</p></div></div>
-        <details class="chapter-details"><summary>Space for experiment notes and code</summary><p>Use this expandable block for benchmark methodology, configuration tables, or longer implementation details without interrupting the main argument.</p><pre><code>baseline → candidate → measurement → next candidate</code></pre></details>
+        <details class="blog-dropdown"><summary>Space for experiment notes and code</summary><p>Use this expandable block for benchmark methodology, configuration tables, or longer implementation details without interrupting the main argument.</p><pre><code>baseline → candidate → measurement → next candidate</code></pre></details>
       </section>
       <section id="megakernels" class="chapter">
         <div class="chapter-heading"><span class="chapter-number">06 /</span><div><p class="eyebrow">The bigger picture</p><h2>Megakernels</h2></div></div>
         <div class="prose"><p class="section-lead">What changes when we optimize the whole chain of work?</p><p>Individual kernels are only part of the picture. Combining work changes where intermediate values live, how tasks are scheduled, and which costs dominate. This chapter will connect the local decisions from earlier sections to the behavior of a larger program.</p></div>
         <div class="note"><span>Next experiment</span><p>Compare a sequence of separate kernels with a combined implementation. Plot end-to-end latency alongside the cost of each stage.</p></div>
         <div class="prose"><p class="draft-ending">This is the beginning of a longer notebook. The layout is ready for additional subsections, full-width plots, equations, code, and experimental results.</p></div>
-        <a class="next-link" href="#intro">Back to the beginning <span>↑</span></a>
       </section>
 
       <section id="takeaways" class="chapter">
         <div class="chapter-heading"><span class="chapter-number">07 /</span><div><p class="eyebrow">The bigger picture</p><h2>Takeaways</h2></div></div>
         <div class="prose"><p class="section-lead">What have we learned from developing this megakernel compiler?</p>
-            <p>LLM models still suck at understanding the library abstraction hierarchy.</p> Every time we want to implement a new feature, regardless of how the harness and instruction looks, the agents will reach for the last compiler pass -- lower_to_ptx_template.py, essentially hard-coding the solution into the library as an if-statement using all the attributes it needs for this special case.
+            <h3>LLM models still suck at understanding the library abstraction hierarchy.</h3> Every time we want to implement a new feature, regardless of how the harness and instruction looks, the agents will reach for the last compiler pass -- lower_to_ptx_template.py, essentially hard-coding the solution into the library as an if-statement using all the attributes it needs for this special case.
             <br> When you disallow this, it will place it one level higher up, and special-case it in a general compiler pass, which is another no-no. Having Frederik who is a really experienced compiler engineer who can steer the compiler additions was a godsend here. 
             <br><br> This kind of makes me believe that any fully autonomous compiler-kernel-co-evolution with the current LLMs will end up being a massive template library, and essentially the compiler and the gpu-kernel library will merge into a single thing. This will actually get you surprisingly far, but you will have to pay in general expressivity.
 
-            <p>LLM models have massive biases towards certain techniques</p>
+            <h3>LLM models have massive biases towards certain techniques</h3>
             In the GPU kernel dev community, we already saw this happen a year ago, when GPT-4 was dead-set on putting cuda.stream into every single kernel it made. This extends to both GPT Astra and Claude Opus.
             Essentially both LLMs have their ideas of how a library should look like due to their training and RL-data. When asked to optimize, they will go in similar directions time after time. For example, they will almost always reach for warp-specialization, and when asked to not warp-specialize, they will rename this concept into something else and use it anyways. It's really hard to be contrarian when using these tools :')
 
-            <p>Benchmarking is paramount</p>
+            <h3>Benchmarking is paramount</h3>
             This might seem obvious, but it's extremely important that the metric we are optimizing against is meaningful. <br>
             Some of the smartest people in the field, like Pranjal who has the legendary [H100 blog](https://cudaforfun.substack.com/p/outperforming-cublas-on-h100-a-worklog), actually in my opinion messed up the benchmarking in that blog.
             When running the shapes with our benchmark, we found that we couldn't reach the performance he did. After testing with his benchmarking strategy from the blog, we were able to, and we found that it runs for way too few steps. The GPUs do not have time to start thermal throttling, which they will do under real workloads. In his [later blog on NVFP4 for B200](https://cudaforfun.substack.com/p/outperforming-cublas-on-nvfp4), he adds the important section "Benchmarking Methodology", which is much better and actually very close to what we end up doing.
@@ -156,13 +156,12 @@
             It's not fun to build a benchmarking harness, but you need to do it properly, because otherwise the hill-climbers will just see this harness as a separate optimization attribute to configure to their will. You might end up in some really awkward positions where you lose a lot of trust if it turns out that your solution was measuring cache-hot with your workload running first while the GPU is at low temps, and the baseline later when its throttled.
             <br><br>I found during some of our performance exploration runs reward hacks such as partial L2 cache flushing between runs paired with evict_last cache modifier, which improves the geomean on large shapes that do not get all their data flushed, and then the LLM packaged this performance increase under the guise of a library addition, which happened to be warp specialization to gaslight me just a little bit extra :')
 
-            <p>PTXAS hinders full end-to-end perf</p>
+            <h3>PTXAS hinders full end-to-end perf</h3>
             PTX compiles down into SASS using the PTXAS compiler. SASS is hardware-specific assembly code that is different for every NVIDIA GPU. During development, we found that we still ended up accomodating the PTXAS compiler a lot. For example, using LICM(constant hoisting from loops), we were often able to only initialize TMA descriptors once and then re-use them. However this classic compiler optimization trick did this pre-emptively, and did not allow PTXAS to choose if this should be done. For some shapes, PTXAS found that it needed registers more, so recomputing the descriptor each loop was faster than keeping the addresses live in registers. 
             <br>Maybe we will see a SASS backend at some point to be able to control this as well, as unofficial reverse-engineering documentation using LLMs have gotten quite good.
             <br>This kind of made it necessary to have a "PTXAS"-heuristic, which dumbs down our compiler in order to let PTXAS make the trade-off and reach max perf, which is not optimal.
 
           </div>
-        <a class="next-link" href="#intro">Back to the beginning <span>↑</span></a>
       </section>
       <section id="conclusion" class="chapter">
         <div class="chapter-heading"><span class="chapter-number">08 /</span><div><p class="eyebrow">Closing thoughts</p><h2>Conclusion</h2></div></div>
@@ -176,7 +175,7 @@
           </p></div>
         <a class="next-link" href="#intro">Back to the beginning <span>↑</span></a>
       </section>
-      <footer class="article-footer"><span>Arseni Ivanov / GPU field notes</span><a href="/blog.html">More writing ↗</a></footer>
+      <footer class="article-footer"><a href="/index.html">Arseni Ivanov</a><a href="/blog.html">More writing ↗</a></footer>
     </main>
   </div>
   <script type="module" src="/gpu-notes.js"></script>
