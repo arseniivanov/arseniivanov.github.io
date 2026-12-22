@@ -33,6 +33,69 @@
   ],
   "completed": [
     {
+      "id": 2819,
+      "title": "Firewatch",
+      "slug": "firewatch",
+      "image": "https://media.rawg.io/media/games/0be/0bea0a08a4d954337305391b778a7f37.jpg",
+      "released": "2016-02-08",
+      "user_rating": 5,
+      "global_rating": 4.3,
+      "metacritic": 81,
+      "genres": [
+        "Adventure",
+        "Indie"
+      ],
+      "status": "beaten"
+    },
+    {
+      "id": 58764,
+      "title": "Outer Wilds",
+      "slug": "outer-wilds",
+      "image": "https://media.rawg.io/media/games/9f4/9f418898f5415668ca47b5f4ab1ecfeb.jpg",
+      "released": "2019-05-29",
+      "user_rating": 5,
+      "global_rating": 4.36,
+      "metacritic": 84,
+      "genres": [
+        "Adventure",
+        "Indie",
+        "Puzzle"
+      ],
+      "status": "beaten"
+    },
+    {
+      "id": 28172,
+      "title": "Kingdom Come: Deliverance",
+      "slug": "kingdom-come-deliverance",
+      "image": "https://media.rawg.io/media/games/d8f/d8f3b28fc747ed6f92943cdd33fb91b5.jpeg",
+      "released": "2018-02-13",
+      "user_rating": 4,
+      "global_rating": 4.05,
+      "metacritic": 71,
+      "genres": [
+        "Action",
+        "Adventure",
+        "RPG"
+      ],
+      "status": "beaten"
+    },
+    {
+      "id": 41494,
+      "title": "Cyberpunk 2077",
+      "slug": "cyberpunk-2077",
+      "image": "https://media.rawg.io/media/games/26d/26d4437715bee60138dab4a7c8c59c92.jpg",
+      "released": "2020-12-10",
+      "user_rating": 5,
+      "global_rating": 4.24,
+      "metacritic": 73,
+      "genres": [
+        "Action",
+        "Shooter",
+        "RPG"
+      ],
+      "status": "beaten"
+    },
+    {
       "id": 997679,
       "title": "Urban Myth Dissolution Center",
       "slug": "urban-myth-dissolution-center",
@@ -145,22 +208,6 @@
       "status": "beaten"
     },
     {
-      "id": 41494,
-      "title": "Cyberpunk 2077",
-      "slug": "cyberpunk-2077",
-      "image": "https://media.rawg.io/media/games/26d/26d4437715bee60138dab4a7c8c59c92.jpg",
-      "released": "2020-12-10",
-      "user_rating": 5,
-      "global_rating": 4.24,
-      "metacritic": 73,
-      "genres": [
-        "Action",
-        "Shooter",
-        "RPG"
-      ],
-      "status": "beaten"
-    },
-    {
       "id": 977316,
       "title": "Balatro",
       "slug": "balatro",
@@ -242,22 +289,6 @@
       "status": "beaten"
     },
     {
-      "id": 58764,
-      "title": "Outer Wilds",
-      "slug": "outer-wilds",
-      "image": "https://media.rawg.io/media/games/9f4/9f418898f5415668ca47b5f4ab1ecfeb.jpg",
-      "released": "2019-05-29",
-      "user_rating": 5,
-      "global_rating": 4.36,
-      "metacritic": 84,
-      "genres": [
-        "Adventure",
-        "Indie",
-        "Puzzle"
-      ],
-      "status": "beaten"
-    },
-    {
       "id": 1682,
       "title": "The Wolf Among Us",
       "slug": "the-wolf-among-us",
@@ -287,21 +318,6 @@
       "status": "beaten"
     },
     {
-      "id": 2819,
-      "title": "Firewatch",
-      "slug": "firewatch",
-      "image": "https://media.rawg.io/media/games/0be/0bea0a08a4d954337305391b778a7f37.jpg",
-      "released": "2016-02-08",
-      "user_rating": 5,
-      "global_rating": 4.3,
-      "metacritic": 81,
-      "genres": [
-        "Adventure",
-        "Indie"
-      ],
-      "status": "beaten"
-    },
-    {
       "id": 5678,
       "title": "The Elder Scrolls IV: Oblivion",
       "slug": "the-elder-scrolls-iv-oblivion",
@@ -312,22 +328,6 @@
       "metacritic": 94,
       "genres": [
         "Action",
-        "RPG"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 28172,
-      "title": "Kingdom Come: Deliverance",
-      "slug": "kingdom-come-deliverance",
-      "image": "https://media.rawg.io/media/games/d8f/d8f3b28fc747ed6f92943cdd33fb91b5.jpeg",
-      "released": "2018-02-13",
-      "user_rating": 4,
-      "global_rating": 4.05,
-      "metacritic": 71,
-      "genres": [
-        "Action",
-        "Adventure",
         "RPG"
       ],
       "status": "beaten"
@@ -773,6 +773,22 @@
   ],
   "backlog": [
     {
+      "id": 479694,
+      "title": "Inscryption",
+      "slug": "inscryption",
+      "image": "https://media.rawg.io/media/games/73e/73efc5c0ac6f354271dae610276f617c.jpg",
+      "released": "2021-10-19",
+      "user_rating": 0,
+      "global_rating": 4.37,
+      "metacritic": 86,
+      "genres": [
+        "Adventure",
+        "Strategy",
+        "Indie"
+      ],
+      "status": "yet"
+    },
+    {
       "id": 667649,
       "title": "Indika",
       "slug": "indika",
@@ -994,22 +1010,6 @@
       "genres": [
         "Adventure",
         "Casual"
-      ],
-      "status": "yet"
-    },
-    {
-      "id": 479694,
-      "title": "Inscryption",
-      "slug": "inscryption",
-      "image": "https://media.rawg.io/media/games/73e/73efc5c0ac6f354271dae610276f617c.jpg",
-      "released": "2021-10-19",
-      "user_rating": 0,
-      "global_rating": 4.37,
-      "metacritic": 86,
-      "genres": [
-        "Adventure",
-        "Strategy",
-        "Indie"
       ],
       "status": "yet"
     },
@@ -1432,20 +1432,16 @@
   ],
   "dropped": [
     {
-      "id": 2093,
-      "title": "No Man's Sky",
-      "slug": "no-mans-sky",
-      "image": "https://media.rawg.io/media/games/174/1743b3dd185bda4a7be349347d4064df.jpg",
-      "released": "2016-08-09",
+      "id": 42,
+      "title": "What Remains of Edith Finch",
+      "slug": "what-remains-of-edith-finch",
+      "image": "https://media.rawg.io/media/games/34e/34e100b1f648de99f32d477065f04653.jpg",
+      "released": "2017-04-23",
       "user_rating": 0,
-      "global_rating": 3.71,
-      "metacritic": 75,
+      "global_rating": 4.38,
+      "metacritic": 89,
       "genres": [
-        "Action",
         "Adventure",
-        "RPG",
-        "Simulation",
-        "Massively Multiplayer",
         "Indie"
       ],
       "status": "dropped"
@@ -1461,6 +1457,39 @@
       "metacritic": 96,
       "genres": [
         "Action"
+      ],
+      "status": "dropped"
+    },
+    {
+      "id": 3439,
+      "title": "Life is Strange",
+      "slug": "life-is-strange-episode-1-2",
+      "image": "https://media.rawg.io/media/games/562/562553814dd54e001a541e4ee83a591c.jpg",
+      "released": "2015-01-29",
+      "user_rating": 0,
+      "global_rating": 4.12,
+      "metacritic": 83,
+      "genres": [
+        "Adventure"
+      ],
+      "status": "dropped"
+    },
+    {
+      "id": 2093,
+      "title": "No Man's Sky",
+      "slug": "no-mans-sky",
+      "image": "https://media.rawg.io/media/games/174/1743b3dd185bda4a7be349347d4064df.jpg",
+      "released": "2016-08-09",
+      "user_rating": 0,
+      "global_rating": 3.71,
+      "metacritic": 75,
+      "genres": [
+        "Action",
+        "Adventure",
+        "RPG",
+        "Simulation",
+        "Massively Multiplayer",
+        "Indie"
       ],
       "status": "dropped"
     },
@@ -1561,21 +1590,6 @@
       "status": "dropped"
     },
     {
-      "id": 42,
-      "title": "What Remains of Edith Finch",
-      "slug": "what-remains-of-edith-finch",
-      "image": "https://media.rawg.io/media/games/34e/34e100b1f648de99f32d477065f04653.jpg",
-      "released": "2017-04-23",
-      "user_rating": 0,
-      "global_rating": 4.38,
-      "metacritic": 89,
-      "genres": [
-        "Adventure",
-        "Indie"
-      ],
-      "status": "dropped"
-    },
-    {
       "id": 13627,
       "title": "Undertale",
       "slug": "undertale",
@@ -1602,20 +1616,6 @@
       "genres": [
         "Adventure",
         "Indie"
-      ],
-      "status": "dropped"
-    },
-    {
-      "id": 3439,
-      "title": "Life is Strange",
-      "slug": "life-is-strange-episode-1-2",
-      "image": "https://media.rawg.io/media/games/562/562553814dd54e001a541e4ee83a591c.jpg",
-      "released": "2015-01-29",
-      "user_rating": 0,
-      "global_rating": 4.12,
-      "metacritic": 83,
-      "genres": [
-        "Adventure"
       ],
       "status": "dropped"
     },
