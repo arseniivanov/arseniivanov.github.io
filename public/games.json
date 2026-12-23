@@ -33,6 +33,54 @@
   ],
   "completed": [
     {
+      "id": 22509,
+      "title": "Minecraft",
+      "slug": "minecraft",
+      "image": "https://media.rawg.io/media/games/b4e/b4e4c73d5aa4ec66bbf75375c4847a2b.jpg",
+      "released": "2009-05-10",
+      "user_rating": 4,
+      "global_rating": 4.44,
+      "metacritic": 83,
+      "genres": [
+        "Action",
+        "Simulation",
+        "Arcade",
+        "Massively Multiplayer",
+        "Indie"
+      ],
+      "status": "beaten"
+    },
+    {
+      "id": 5679,
+      "title": "The Elder Scrolls V: Skyrim",
+      "slug": "the-elder-scrolls-v-skyrim",
+      "image": "https://media.rawg.io/media/games/7cf/7cfc9220b401b7a300e409e539c9afd5.jpg",
+      "released": "2011-11-11",
+      "user_rating": 5,
+      "global_rating": 4.42,
+      "metacritic": 94,
+      "genres": [
+        "Action",
+        "RPG"
+      ],
+      "status": "beaten"
+    },
+    {
+      "id": 545015,
+      "title": "Disco Elysium: Final Cut",
+      "slug": "disco-elysium-final-cut",
+      "image": "https://media.rawg.io/media/games/0af/0afe9e8ace196123d8c7cf22172cec63.jpg",
+      "released": "2021-03-30",
+      "user_rating": 5,
+      "global_rating": 4.66,
+      "metacritic": 90,
+      "genres": [
+        "Adventure",
+        "RPG"
+      ],
+      "status": "beaten"
+    },
+    {
       "id": 2819,
       "title": "Firewatch",
       "slug": "firewatch",
@@ -240,24 +288,6 @@
       "status": "beaten"
     },
     {
-      "id": 22509,
-      "title": "Minecraft",
-      "slug": "minecraft",
-      "image": "https://media.rawg.io/media/games/b4e/b4e4c73d5aa4ec66bbf75375c4847a2b.jpg",
-      "released": "2009-05-10",
-      "user_rating": 4,
-      "global_rating": 4.44,
-      "metacritic": 83,
-      "genres": [
-        "Action",
-        "Simulation",
-        "Arcade",
-        "Massively Multiplayer",
-        "Indie"
-      ],
-      "status": "beaten"
-    },
-    {
       "id": 248521,
       "title": "Valheim",
       "slug": "valheim",
@@ -270,21 +300,6 @@
         "Action",
         "Adventure",
         "Indie"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 5679,
-      "title": "The Elder Scrolls V: Skyrim",
-      "slug": "the-elder-scrolls-v-skyrim",
-      "image": "https://media.rawg.io/media/games/7cf/7cfc9220b401b7a300e409e539c9afd5.jpg",
-      "released": "2011-11-11",
-      "user_rating": 5,
-      "global_rating": 4.42,
-      "metacritic": 94,
-      "genres": [
-        "Action",
-        "RPG"
       ],
       "status": "beaten"
     },
@@ -426,21 +441,6 @@
         "Indie",
         "Puzzle",
         "Platformer"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 545015,
-      "title": "Disco Elysium: Final Cut",
-      "slug": "disco-elysium-final-cut",
-      "image": "https://media.rawg.io/media/games/0af/0afe9e8ace196123d8c7cf22172cec63.jpg",
-      "released": "2021-03-30",
-      "user_rating": 5,
-      "global_rating": 4.66,
-      "metacritic": 90,
-      "genres": [
-        "Adventure",
-        "RPG"
       ],
       "status": "beaten"
     },
@@ -1432,6 +1432,25 @@
   ],
   "dropped": [
     {
+      "id": 2093,
+      "title": "No Man's Sky",
+      "slug": "no-mans-sky",
+      "image": "https://media.rawg.io/media/games/174/1743b3dd185bda4a7be349347d4064df.jpg",
+      "released": "2016-08-09",
+      "user_rating": 0,
+      "global_rating": 3.71,
+      "metacritic": 75,
+      "genres": [
+        "Action",
+        "Adventure",
+        "RPG",
+        "Simulation",
+        "Massively Multiplayer",
+        "Indie"
+      ],
+      "status": "dropped"
+    },
+    {
       "id": 42,
       "title": "What Remains of Edith Finch",
       "slug": "what-remains-of-edith-finch",
@@ -1471,25 +1490,6 @@
       "metacritic": 83,
       "genres": [
         "Adventure"
-      ],
-      "status": "dropped"
-    },
-    {
-      "id": 2093,
-      "title": "No Man's Sky",
-      "slug": "no-mans-sky",
-      "image": "https://media.rawg.io/media/games/174/1743b3dd185bda4a7be349347d4064df.jpg",
-      "released": "2016-08-09",
-      "user_rating": 0,
-      "global_rating": 3.71,
-      "metacritic": 75,
-      "genres": [
-        "Action",
-        "Adventure",
-        "RPG",
-        "Simulation",
-        "Massively Multiplayer",
-        "Indie"
       ],
       "status": "dropped"
     },
