@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite';
-import { resolve } from 'path';
+import { gpuNotes } from './scripts/gpu-notes.js';
 
 export default defineConfig({
+  plugins: [gpuNotes],
   build: {
     rollupOptions: {
       input: {

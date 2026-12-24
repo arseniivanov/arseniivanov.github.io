@@ -1,83 +1,7 @@
 import './theme.js';
-import { marked, Marked } from 'marked';
-import markedFootnote from 'marked-footnote';
+import { createMarkdown } from './blog-markdown.js';
 
-const obsidianLinkExtension = {
-  name: 'obsidianLink',
-  level: 'inline',
-  // Start checking when we see '[['
-  start(src) { return src.indexOf('[['); },
-  
-  tokenizer(src) {
-    // Regex to capture [[Target]] or [[Target|Alias]]
-    // We check for ^[[ to ensure we don't accidentally capture ![[
-    const rule = /^\[\[([^\]]+)\]\]/;
-    const match = rule.exec(src);
-    
-    // Only match if it's NOT an image (checked by previous extension or simple logic)
-    // But since marked processes tokens in order, and '![[' doesn't match '^[[', we are safe.
-    if (match) {
-      return {
-        type: 'obsidianLink',
-        raw: match[0],
-        text: match[1].trim(), 
-      };
-    }
-  },
-  
-  renderer(token) {
-    // Handle pipes: [[Post Title|Custom Text]]
-    const parts = token.text.split('|');
-    const targetTitle = parts[0].trim();
-    const displayText = parts[1] ? parts[1].trim() : targetTitle;
-
-    // --- THE LOOKUP LOGIC ---
-    // We search the global 'allPosts' array to find the ID corresponding to the Title.
-    // We use toLowerCase() to make it case-insensitive.
-    const foundPost = allPosts.find(post => 
-      post.title.toLowerCase() === targetTitle.toLowerCase()
-    );
-
-    if (foundPost) {
-      // Success: We found the ID (e.g., "attention-softmax") from the title
-      return `<a href="#${foundPost.id}" class="internal-link" data-post-id="${foundPost.id}">${displayText}</a>`;
-    } else {
-      // Fallback: Post not found (or maybe the user typed the ID directly?)
-      // Let's check if they used the ID instead of the title just in case
-      const foundById = allPosts.find(post => post.id === targetTitle);
-      
-      if (foundById) {
-        return `<a href="#${foundById.id}" class="internal-link">${displayText}</a>`;
-      }
-
-      // Broken link style
-      return `<span style="color: red;" title="Post not found: ${targetTitle}">${displayText}</span>`;
-    }
-  }
-};
-
-const obsidianImageExtension = {
-  name: 'obsidianImage',
-  level: 'inline',
-  start(src) { return src.indexOf('![['); },
-  tokenizer(src, tokens) {
-    const rule = /^!\[\[([^\]]+)\]\]/;
-    const match = rule.exec(src);
-    if (match) {
-      return {
-        type: 'obsidianImage',
-        raw: match[0],
-        text: match[1].trim(),
-      };
-    }
-  },
-  renderer(token) {
-    return `<img src="/blog/assets/${token.text}" alt="${token.text}">`;
-  }
-};
-
-const myMarked = new Marked();
-myMarked.use({ extensions: [obsidianImageExtension, obsidianLinkExtension] }, markedFootnote());
+let myMarked;
 
 function renderPost(markdown) {
   const dropdownMarker = '--DROP-DOWN--';
@@ -118,6 +42,7 @@ async function initBlog() {
     const response = await fetch('/blog/posts.json');
     if (!response.ok) throw new Error('Network response was not ok.');
     allPosts = await response.json();
+    myMarked = createMarkdown(allPosts);
     allPosts.sort((a, b) => new Date(b.date) - new Date(a.date));
 
     generateArchive(allPosts);

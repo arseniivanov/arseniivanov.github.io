@@ -1,0 +1,11 @@
+<figure class="figure explorer" id="shape-explorer">
+  <div class="figure-top"><div><p class="eyebrow">Interactive / shape explorer</p><h3>A slice through GEMM</h3></div><span class="figure-badge">Illustrative data</span></div>
+  <p class="figure-description" id="plot-description">Drag K to change the reduction dimension. Select a tile to inspect its M × N shape.</p>
+  <div class="plot-controls"><label for="metric">Color by <select id="metric"><option value="throughput">Throughput</option><option value="latency">Latency</option></select></label><button type="button" class="text-button" id="reset-plot">Reset view ↺</button></div>
+  <div class="plot-layout"><div class="plot-container"><svg id="gemm-plot" viewBox="0 0 600 440" role="group" aria-label="GEMM heatmap: M rows and N columns" aria-describedby="plot-description"></svg></div><div class="plot-inspector"><p class="eyebrow">Selected shape</p><dl><div><dt>M</dt><dd id="selected-m">2,048</dd></div><div><dt>N</dt><dd id="selected-n">2,048</dd></div><div><dt>K</dt><dd id="selected-k">1,024</dd></div></dl><div class="metric-readout"><strong id="selected-value"></strong><span id="selected-unit"></span></div><p>Click or tap a tile.<br />Use arrow keys to explore.</p></div></div>
+  <div class="color-key"><span id="legend-min"></span><span class="color-gradient" aria-hidden="true"></span><span id="legend-max"></span></div>
+  <div class="slider-panel"><div class="slider-title"><label for="k-slider">Reduction dimension <strong>K</strong></label><output for="k-slider" id="k-output">1,024</output></div><input id="k-slider" type="range" min="0" max="6" step="1" value="3" aria-valuetext="1024" /><div class="slider-ticks" aria-hidden="true"><span>128</span><span>1,024</span><span>8,192</span></div></div>
+  <p class="plot-status" id="plot-status" role="status" aria-live="polite"></p>
+  <figcaption><span>FIG. 02</span> Synthetic values for exploring the interface; these are not H100 measurements. All slices share a fixed color scale for the selected metric.</figcaption>
+  <details class="blog-dropdown"><summary>View this slice as a data table</summary><div id="slice-table" class="table-scroll"></div></details>
+</figure>
