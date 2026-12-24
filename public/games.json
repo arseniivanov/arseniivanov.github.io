@@ -33,6 +33,20 @@
   ],
   "completed": [
     {
+      "id": 1682,
+      "title": "The Wolf Among Us",
+      "slug": "the-wolf-among-us",
+      "image": "https://media.rawg.io/media/games/be0/be084b850302abe81675bc4ffc08a0d0.jpg",
+      "released": "2013-10-10",
+      "user_rating": 5,
+      "global_rating": 4.39,
+      "metacritic": 82,
+      "genres": [
+        "Adventure"
+      ],
+      "status": "beaten"
+    },
+    {
       "id": 22509,
       "title": "Minecraft",
       "slug": "minecraft",
@@ -300,20 +314,6 @@
         "Action",
         "Adventure",
         "Indie"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 1682,
-      "title": "The Wolf Among Us",
-      "slug": "the-wolf-among-us",
-      "image": "https://media.rawg.io/media/games/be0/be084b850302abe81675bc4ffc08a0d0.jpg",
-      "released": "2013-10-10",
-      "user_rating": 5,
-      "global_rating": 4.39,
-      "metacritic": 82,
-      "genres": [
-        "Adventure"
       ],
       "status": "beaten"
     },
@@ -773,6 +773,49 @@
   ],
   "backlog": [
     {
+      "id": 29177,
+      "title": "Detroit: Become Human",
+      "slug": "detroit-become-human",
+      "image": "https://media.rawg.io/media/games/951/951572a3dd1e42544bd39a5d5b42d234.jpg",
+      "released": "2018-05-25",
+      "user_rating": 0,
+      "global_rating": 4.34,
+      "metacritic": 79,
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "status": "yet"
+    },
+    {
+      "id": 801122,
+      "title": "The Alters",
+      "slug": "the-alters",
+      "image": "https://media.rawg.io/media/games/18f/18fba094d4ba0dda019131ea9b585446.jpg",
+      "released": "2025-06-13",
+      "user_rating": 0,
+      "global_rating": 4.29,
+      "metacritic": null,
+      "genres": [
+        "Adventure"
+      ],
+      "status": "yet"
+    },
+    {
+      "id": 139102,
+      "title": "Cairn",
+      "slug": "cairn",
+      "image": "https://media.rawg.io/media/games/e13/e1395f34907fdcc9da63e72e24d868f8.jpg",
+      "released": "2026-01-28",
+      "user_rating": 0,
+      "global_rating": 4.09,
+      "metacritic": null,
+      "genres": [
+        "Adventure"
+      ],
+      "status": "yet"
+    },
+    {
       "id": 479694,
       "title": "Inscryption",
       "slug": "inscryption",
@@ -817,20 +860,6 @@
       "status": "yet"
     },
     {
-      "id": 139102,
-      "title": "Cairn",
-      "slug": "cairn",
-      "image": "https://media.rawg.io/media/games/e13/e1395f34907fdcc9da63e72e24d868f8.jpg",
-      "released": "2026-01-28",
-      "user_rating": 0,
-      "global_rating": 4.09,
-      "metacritic": null,
-      "genres": [
-        "Adventure"
-      ],
-      "status": "yet"
-    },
-    {
       "id": 420000,
       "title": "Tiny Bunny",
       "slug": "tiny-bunny",
@@ -863,21 +892,6 @@
       "status": "yet"
     },
     {
-      "id": 29177,
-      "title": "Detroit: Become Human",
-      "slug": "detroit-become-human",
-      "image": "https://media.rawg.io/media/games/951/951572a3dd1e42544bd39a5d5b42d234.jpg",
-      "released": "2018-05-25",
-      "user_rating": 0,
-      "global_rating": 4.34,
-      "metacritic": 79,
-      "genres": [
-        "Action",
-        "Adventure"
-      ],
-      "status": "yet"
-    },
-    {
       "id": 424978,
       "title": "Signalis",
       "slug": "signalis",
@@ -905,20 +919,6 @@
       "genres": [
         "Adventure",
         "Indie"
-      ],
-      "status": "yet"
-    },
-    {
-      "id": 801122,
-      "title": "The Alters",
-      "slug": "the-alters",
-      "image": "https://media.rawg.io/media/games/18f/18fba094d4ba0dda019131ea9b585446.jpg",
-      "released": "2025-06-13",
-      "user_rating": 0,
-      "global_rating": 4.29,
-      "metacritic": null,
-      "genres": [
-        "Adventure"
       ],
       "status": "yet"
     },
@@ -1432,21 +1432,16 @@
   ],
   "dropped": [
     {
-      "id": 2093,
-      "title": "No Man's Sky",
-      "slug": "no-mans-sky",
-      "image": "https://media.rawg.io/media/games/174/1743b3dd185bda4a7be349347d4064df.jpg",
-      "released": "2016-08-09",
+      "id": 28,
+      "title": "Red Dead Redemption 2",
+      "slug": "red-dead-redemption-2",
+      "image": "https://media.rawg.io/media/games/511/5118aff5091cb3efec399c808f8c598f.jpg",
+      "released": "2018-10-26",
       "user_rating": 0,
-      "global_rating": 3.71,
-      "metacritic": 75,
+      "global_rating": 4.59,
+      "metacritic": 96,
       "genres": [
-        "Action",
-        "Adventure",
-        "RPG",
-        "Simulation",
-        "Massively Multiplayer",
-        "Indie"
+        "Action"
       ],
       "status": "dropped"
     },
@@ -1466,20 +1461,6 @@
       "status": "dropped"
     },
     {
-      "id": 28,
-      "title": "Red Dead Redemption 2",
-      "slug": "red-dead-redemption-2",
-      "image": "https://media.rawg.io/media/games/511/5118aff5091cb3efec399c808f8c598f.jpg",
-      "released": "2018-10-26",
-      "user_rating": 0,
-      "global_rating": 4.59,
-      "metacritic": 96,
-      "genres": [
-        "Action"
-      ],
-      "status": "dropped"
-    },
-    {
       "id": 3439,
       "title": "Life is Strange",
       "slug": "life-is-strange-episode-1-2",
@@ -1490,6 +1471,21 @@
       "metacritic": 83,
       "genres": [
         "Adventure"
+      ],
+      "status": "dropped"
+    },
+    {
+      "id": 10419,
+      "title": "Subnautica",
+      "slug": "subnautica",
+      "image": "https://media.rawg.io/media/games/739/73990e3ec9f43a9e8ecafe207fa4f368.jpg",
+      "released": "2018-01-23",
+      "user_rating": 0,
+      "global_rating": 4.24,
+      "metacritic": 83,
+      "genres": [
+        "Adventure",
+        "Indie"
       ],
       "status": "dropped"
     },
@@ -1506,6 +1502,25 @@
         "Action",
         "Adventure",
         "Platformer"
+      ],
+      "status": "dropped"
+    },
+    {
+      "id": 2093,
+      "title": "No Man's Sky",
+      "slug": "no-mans-sky",
+      "image": "https://media.rawg.io/media/games/174/1743b3dd185bda4a7be349347d4064df.jpg",
+      "released": "2016-08-09",
+      "user_rating": 0,
+      "global_rating": 3.71,
+      "metacritic": 75,
+      "genres": [
+        "Action",
+        "Adventure",
+        "RPG",
+        "Simulation",
+        "Massively Multiplayer",
+        "Indie"
       ],
       "status": "dropped"
     },
@@ -1600,21 +1615,6 @@
       "metacritic": 92,
       "genres": [
         "RPG",
-        "Indie"
-      ],
-      "status": "dropped"
-    },
-    {
-      "id": 10419,
-      "title": "Subnautica",
-      "slug": "subnautica",
-      "image": "https://media.rawg.io/media/games/739/73990e3ec9f43a9e8ecafe207fa4f368.jpg",
-      "released": "2018-01-23",
-      "user_rating": 0,
-      "global_rating": 4.24,
-      "metacritic": 83,
-      "genres": [
-        "Adventure",
         "Indie"
       ],
       "status": "dropped"
