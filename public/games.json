@@ -33,6 +33,22 @@
   ],
   "completed": [
     {
+      "id": 422,
+      "title": "Terraria",
+      "slug": "terraria",
+      "image": "https://media.rawg.io/media/games/f46/f466571d536f2e3ea9e815ad17177501.jpg",
+      "released": "2011-05-16",
+      "user_rating": 4,
+      "global_rating": 4.08,
+      "metacritic": 81,
+      "genres": [
+        "Action",
+        "Indie",
+        "Platformer"
+      ],
+      "status": "beaten"
+    },
+    {
       "id": 1682,
       "title": "The Wolf Among Us",
       "slug": "the-wolf-among-us",
@@ -473,22 +489,6 @@
         "RPG",
         "Strategy",
         "Indie"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 422,
-      "title": "Terraria",
-      "slug": "terraria",
-      "image": "https://media.rawg.io/media/games/f46/f466571d536f2e3ea9e815ad17177501.jpg",
-      "released": "2011-05-16",
-      "user_rating": 4,
-      "global_rating": 4.08,
-      "metacritic": 81,
-      "genres": [
-        "Action",
-        "Indie",
-        "Platformer"
       ],
       "status": "beaten"
     },
@@ -1432,6 +1432,42 @@
   ],
   "dropped": [
     {
+      "id": 2093,
+      "title": "No Man's Sky",
+      "slug": "no-mans-sky",
+      "image": "https://media.rawg.io/media/games/174/1743b3dd185bda4a7be349347d4064df.jpg",
+      "released": "2016-08-09",
+      "user_rating": 0,
+      "global_rating": 3.71,
+      "metacritic": 75,
+      "genres": [
+        "Action",
+        "Adventure",
+        "RPG",
+        "Simulation",
+        "Massively Multiplayer",
+        "Indie"
+      ],
+      "status": "dropped"
+    },
+    {
+      "id": 12569,
+      "title": "Starbound",
+      "slug": "starbound",
+      "image": "https://media.rawg.io/media/games/6d9/6d92d50affeebf2eb3894d178eb1117e.jpg",
+      "released": "2016-07-22",
+      "user_rating": 0,
+      "global_rating": 3.82,
+      "metacritic": 81,
+      "genres": [
+        "Action",
+        "RPG",
+        "Casual",
+        "Indie"
+      ],
+      "status": "dropped"
+    },
+    {
       "id": 28,
       "title": "Red Dead Redemption 2",
       "slug": "red-dead-redemption-2",
@@ -1506,25 +1542,6 @@
       "status": "dropped"
     },
     {
-      "id": 2093,
-      "title": "No Man's Sky",
-      "slug": "no-mans-sky",
-      "image": "https://media.rawg.io/media/games/174/1743b3dd185bda4a7be349347d4064df.jpg",
-      "released": "2016-08-09",
-      "user_rating": 0,
-      "global_rating": 3.71,
-      "metacritic": 75,
-      "genres": [
-        "Action",
-        "Adventure",
-        "RPG",
-        "Simulation",
-        "Massively Multiplayer",
-        "Indie"
-      ],
-      "status": "dropped"
-    },
-    {
       "id": 980502,
       "title": "Kingdom Come: Deliverance II",
       "slug": "kingdom-come-deliverance-ii",
@@ -1584,23 +1601,6 @@
         "Action",
         "Shooter",
         "RPG"
-      ],
-      "status": "dropped"
-    },
-    {
-      "id": 12569,
-      "title": "Starbound",
-      "slug": "starbound",
-      "image": "https://media.rawg.io/media/games/6d9/6d92d50affeebf2eb3894d178eb1117e.jpg",
-      "released": "2016-07-22",
-      "user_rating": 0,
-      "global_rating": 3.82,
-      "metacritic": 81,
-      "genres": [
-        "Action",
-        "RPG",
-        "Casual",
-        "Indie"
       ],
       "status": "dropped"
     },
