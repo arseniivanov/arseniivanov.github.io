@@ -33,6 +33,22 @@
   ],
   "completed": [
     {
+      "id": 41494,
+      "title": "Cyberpunk 2077",
+      "slug": "cyberpunk-2077",
+      "image": "https://media.rawg.io/media/games/26d/26d4437715bee60138dab4a7c8c59c92.jpg",
+      "released": "2020-12-10",
+      "user_rating": 5,
+      "global_rating": 4.24,
+      "metacritic": 73,
+      "genres": [
+        "Action",
+        "Shooter",
+        "RPG"
+      ],
+      "status": "beaten"
+    },
+    {
       "id": 422,
       "title": "Terraria",
       "slug": "terraria",
@@ -153,22 +169,6 @@
       "genres": [
         "Action",
         "Adventure",
-        "RPG"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 41494,
-      "title": "Cyberpunk 2077",
-      "slug": "cyberpunk-2077",
-      "image": "https://media.rawg.io/media/games/26d/26d4437715bee60138dab4a7c8c59c92.jpg",
-      "released": "2020-12-10",
-      "user_rating": 5,
-      "global_rating": 4.24,
-      "metacritic": 73,
-      "genres": [
-        "Action",
-        "Shooter",
         "RPG"
       ],
       "status": "beaten"
