@@ -33,6 +33,39 @@
   ],
   "completed": [
     {
+      "id": 5678,
+      "title": "The Elder Scrolls IV: Oblivion",
+      "slug": "the-elder-scrolls-iv-oblivion",
+      "image": "https://media.rawg.io/media/games/615/61503312a95d451198d80d9bae275f79.jpg",
+      "released": "2006-03-20",
+      "user_rating": 5,
+      "global_rating": 4.34,
+      "metacritic": 94,
+      "genres": [
+        "Action",
+        "RPG"
+      ],
+      "status": "beaten"
+    },
+    {
+      "id": 22509,
+      "title": "Minecraft",
+      "slug": "minecraft",
+      "image": "https://media.rawg.io/media/games/b4e/b4e4c73d5aa4ec66bbf75375c4847a2b.jpg",
+      "released": "2009-05-10",
+      "user_rating": 4,
+      "global_rating": 4.44,
+      "metacritic": 83,
+      "genres": [
+        "Action",
+        "Simulation",
+        "Arcade",
+        "Massively Multiplayer",
+        "Indie"
+      ],
+      "status": "beaten"
+    },
+    {
       "id": 41494,
       "title": "Cyberpunk 2077",
       "slug": "cyberpunk-2077",
@@ -75,24 +108,6 @@
       "metacritic": 82,
       "genres": [
         "Adventure"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 22509,
-      "title": "Minecraft",
-      "slug": "minecraft",
-      "image": "https://media.rawg.io/media/games/b4e/b4e4c73d5aa4ec66bbf75375c4847a2b.jpg",
-      "released": "2009-05-10",
-      "user_rating": 4,
-      "global_rating": 4.44,
-      "metacritic": 83,
-      "genres": [
-        "Action",
-        "Simulation",
-        "Arcade",
-        "Massively Multiplayer",
-        "Indie"
       ],
       "status": "beaten"
     },
@@ -344,21 +359,6 @@
       "metacritic": null,
       "genres": [
         "Adventure",
-        "RPG"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 5678,
-      "title": "The Elder Scrolls IV: Oblivion",
-      "slug": "the-elder-scrolls-iv-oblivion",
-      "image": "https://media.rawg.io/media/games/615/61503312a95d451198d80d9bae275f79.jpg",
-      "released": "2006-03-20",
-      "user_rating": 5,
-      "global_rating": 4.33,
-      "metacritic": 94,
-      "genres": [
-        "Action",
         "RPG"
       ],
       "status": "beaten"
@@ -1432,6 +1432,22 @@
   ],
   "dropped": [
     {
+      "id": 455597,
+      "title": "It Takes Two",
+      "slug": "it-takes-two-2",
+      "image": "https://media.rawg.io/media/games/d47/d479582ed0a46496ad34f65c7099d7e5.jpg",
+      "released": "2021-03-26",
+      "user_rating": 0,
+      "global_rating": 4.45,
+      "metacritic": 88,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Platformer"
+      ],
+      "status": "dropped"
+    },
+    {
       "id": 2093,
       "title": "No Man's Sky",
       "slug": "no-mans-sky",
@@ -1522,22 +1538,6 @@
       "genres": [
         "Adventure",
         "Indie"
-      ],
-      "status": "dropped"
-    },
-    {
-      "id": 455597,
-      "title": "It Takes Two",
-      "slug": "it-takes-two-2",
-      "image": "https://media.rawg.io/media/games/d47/d479582ed0a46496ad34f65c7099d7e5.jpg",
-      "released": "2021-03-26",
-      "user_rating": 0,
-      "global_rating": 4.46,
-      "metacritic": 88,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Platformer"
       ],
       "status": "dropped"
     },
