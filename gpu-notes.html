@@ -6,11 +6,11 @@
   <meta name="description" content="An interactive notebook on GPU programming: H100, GEMM, hill-climbing, and megakernels." />
   <link rel="icon" type="image/jpeg" href="/assets/favicon-DP6kERL7.jpg" />
   <title>PTX GEMM Compilers · Arseni Ivanov</title>
-  <script type="module" crossorigin src="/assets/gpuNotes-B6e49lcJ.js"></script>
+  <script type="module" crossorigin src="/assets/gpuNotes-BFiNLr0P.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/theme-D_GDheNb.js">
   <link rel="stylesheet" crossorigin href="/assets/theme-Dd-pzcaZ.css">
-  <link rel="stylesheet" crossorigin href="/assets/gpuNotes-DjbEWual.css">
+  <link rel="stylesheet" crossorigin href="/assets/gpuNotes-BVTd2Da2.css">
 </head>
 <body class="journal">
   <a class="skip-link" href="#intro">Skip to article</a>
@@ -28,6 +28,7 @@
 <a href="#theory">Theory and Design</a>
 <a href="#h100">H100</a>
 <a href="#gemm">GEMM</a>
+<a href="#compiler">Compiler</a>
 <a href="#hill-climbing">Benchmarking &amp; Schedule Search</a>
 <a href="#megakernels">Results</a>
 <a href="#takeaways">Takeaways</a>
@@ -114,6 +115,107 @@ In Python, this simple operation can be expressed as: <code>C = A @ B</code>. Ho
 <p>In reality, the selection of valid combinations is far smaller than 40 trillion. There are resource restrictions like SMEM and registers that remove a lot of config hcombinations. Most cluster shapes are irrelevant for most workloads. There are &quot;soft&quot; prior-knowledge prunings that for example ignore terrible wave quantized configs, or unlikely configs for certain workloads like bounded WGMMA group sizes. In the end we get to about 300&#39;000 realistic good schedules per GEMM.</p>
 <p>One thing that has to be noted is that NVIDIA is using an analytical schedule for their GEMM selection. We can see this when we plot every M and N workload shape for every M and N workload with a slice of K in the image below together with some config/heuristic choices made. We can see that the cuBLAS schedules to the right are very structured. Steps along the shapes flip schedules immediately while we find more diffuse blobs of good schedules through the empirically found schedules.
 <img src="/blog/assets/schedule_comparison_k512.svg" alt="schedule_comparison_k512.svg"></p>
+
+    </section>
+<section id="compiler" class="chapter">
+      <h2 class="chapter-heading">Compiler</h2>
+      <p>So we have all these configs, how does the compiler look like? Let&#39;s take the square GEMM, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mi>N</mi><mo>=</mo><mi>K</mi><mo>=</mo><mn>4096</mn></mrow><annotation encoding="application/x-tex">M=N=K=4096</annotation></semantics></math></span>, in BF16.</p>
+<p>This is roughly what we start with in Ayla. Both inputs are contiguous along K, so in PyTorch this would be <code>c = a @ b.T</code>.</p>
+<pre><code>%a, %b, %c: gmem&lt;4096x4096xbf16&gt;
+%zero: rmem&lt;f32&gt; = constant 0.0
+matmul(%a, %b, %c, %zero) collective=xyz.grid
+</code></pre>
+<p>I&#39;ve simplified the IR a bit below to not overwhelm. If you are interested in-depth, I suggest pulling down the library and looking at the IR after every pass. We keep the same 16×16 grid of 128-thread CTAs throughout. If you follow just one CTA, say <code>bx = by = 0</code>, it computes four 64×256 output tiles starting at rows 0, 1024, 2048 and 3072. That&#39;s the outer <code>m</code> loop in all four snippets.</p>
+<figure class="ir-figure" aria-label="Four stages of lowering a BF16 GEMM in Ayla">
+  <figcaption>
+    <span class="ir-load">Loads</span>
+    <span class="ir-compute">Compute</span>
+    <span class="ir-store">Writeback</span>
+  </figcaption>
+  <div class="ir-grid">
+    <div>
+      <h3>Tiling</h3>
+      <pre><code>for m = 0 to 4:
+  %a_m = tile(%a, m, 0)
+  %a_t = tile(%a_m, bx, 0)
+  %b_t = tile(%b, by, 0)
+  %c_m = tile(%c, m, 0)
+  %c_t = tile(%c_m, bx, by)
+  <span class="ir-compute">matmul(%a_t, %b_t, %c_t, %zero)</span></code></pre>
+    </div>
+    <div>
+      <h3>Buffer promotion</h3>
+      <pre><code>for m = 0 to 4:
+  %a_s: smem&lt;64x64xbf16&gt; = alloc()
+  %b_s: smem&lt;256x64xbf16&gt; = alloc()
+  %acc: wgrmem&lt;64x256xf32&gt; = zero()
+  for t = 0 to 64:
+    <span class="ir-load">move(%a_s, tile(%a_t, 0, t))</span>
+    <span class="ir-load">move(%b_s, tile(%b_t, 0, t))</span>
+    <span class="ir-compute">mma(%acc, %a_s, %b_s)</span>
+  <span class="ir-store">writeback(%c_t, %acc)</span></code></pre>
+    </div>
+    <div>
+      <h3>Loop unrolling</h3>
+      <pre><code>for m = 0 to 4:
+  %a_s[0:2], %b_s[0:2] = alloc()
+  %acc = zero()
+  for t = 0 to 64 step 2:
+    <span class="ir-load">issue load(0, t)</span>
+    await load[0]
+    <span class="ir-compute">issue mma(%acc, 0)</span>
+    await mma
+    <span class="ir-load">issue load(1, t+1)</span>
+    await load[1]
+    <span class="ir-compute">issue mma(%acc, 1)</span>
+    await mma
+  <span class="ir-store">writeback(%c_t, %acc)</span></code></pre>
+    </div>
+    <div>
+      <h3>Pipelining</h3>
+      <pre><code>for m = 0 to 4:
+  %a_s[0:2], %b_s[0:2] = alloc()
+  %acc = zero()
+  <span class="ir-load">issue load(0, 0)
+  issue load(1, 1)</span>
+  for t = 0 to 64 step 2:
+    await load[0]
+    <span class="ir-compute">issue mma(%acc, 0)</span>
+    await mma
+    <span class="ir-load">if t+2 &lt; 64: issue load(0, t+2)</span>
+    await load[1]
+    <span class="ir-compute">issue mma(%acc, 1)</span>
+    await mma
+    <span class="ir-load">if t+3 &lt; 64: issue load(1, t+3)</span>
+  <span class="ir-store">writeback(%c_t, %acc)</span></code></pre>
+    </div>
+  </div>
+</figure>
+<p><strong>Tiling.</strong> <code>TileMatmul</code> first figures out which part of A and B we need for our output tile. At this point <code>tile</code> is just a view. We then tile K in chunks of 64, so we have 64 iterations to accumulate into the same output tile.</p>
+<p><strong>Buffer promotion.</strong> <code>PromoteBuffers</code> puts the FP32 accumulator in the warpgroup&#39;s registers and inserts the two TMA loads into shared memory. For each iteration we need a 64×64 tile of A and a 256×64 tile of B. At 2 bytes per element that&#39;s 40 KiB. Each <code>mma</code> above stands for four K=16 WGMMA instructions but I cant fit it meaningfully on-screen for this example.</p>
+<p><strong>Loop unrolling.</strong> <code>MultiBuffer</code> gives us two slots for each operand and <code>UnrollLoop</code> unrolls the K loop by two. <code>LowerToAsync</code> makes the issues and waits explicit. I&#39;ve abbreviated the two TMA moves into <code>load(slot, t)</code>. If you look at the third snippet we now use 80 KiB of shared memory and still wait for every single load immediately after issuing it.</p>
+<p><strong>Pipelining.</strong> <code>PipelineLoop</code> moves loads across iterations and <code>ScheduleAsync</code> moves them as early as the dependencies allow. Look at what happens to slot 0. As soon as we&#39;re done computing on tile 0 we can start loading tile 2 into that same slot, while we compute on tile 1 in slot 1. This is possible due to the increased operand stages.</p>
+<p>Note that this is the subslice of the passes, in practice we can have partial completions using the wgmma_group flags to overlap granular inner-loop wgmmas with coming loads, etc.</p>
+<details class="blog-dropdown">
+<summary>Print the full Ayla IR for this schedule</summary>
+
+<p>From the root of <a href="https://github.com/frgossen/ayla/tree/33e3344c3cf930cc80b9479e03e89f2422be1336">Ayla</a>, run this in the project&#39;s Python environment.</p>
+<pre><code class="language-python">from ayla.gemm_collection.gemm import (
+    auto_matmul_4096_wgmma256_wg_tma_store_module as build,
+)
+
+module = build(
+    problem_size=4096, dtype=&quot;bf16&quot;,
+    output_m_tile=64, output_n_tile=256,
+    output_m_tiles_per_cta=4,
+    operand_k_tile=64, operand_stages=2,
+)
+print(module)
+</code></pre>
+<p>The <a href="https://github.com/frgossen/ayla/blob/33e3344c3cf930cc80b9479e03e89f2422be1336/ayla/pipelines/tile_matmul_pipeline.py">actual pipeline</a> also peels off the first K iteration, unrolls the outer loop and spells out the writeback. I&#39;ve kept the outer loop and folded the BF16 conversion, staging, TMA store and wait into <code>writeback</code> to make the schedules easier to compare.</p>
+</details>
+
+<p>Now, how do we know if two stages are enough to hide the load latency, or if we&#39;d be better off using the SMEM on a larger tile? Benchmarking.</p>
 
     </section>
 <section id="hill-climbing" class="chapter">
