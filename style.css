@@ -130,9 +130,9 @@ section::before {
   z-index: -1;
   background: linear-gradient(to right, var(--ink) 35%, #080f11ed 77%, transparent);
 }
-body.reading #bg { opacity: .68; }
+body.reading :is(#bg, .waves canvas) { opacity: .68; }
 @media (prefers-reduced-motion: no-preference) {
-  #bg { transition: opacity .55s; }
+  #bg, .waves canvas { transition: opacity .55s; }
 }
 h2 { font-size: clamp(3rem,5vw,7rem); line-height: 1; letter-spacing: -.05em; margin-bottom: .25em; }
 .project-link { color: var(--mint); margin: 1.6rem 0 .6rem; }
@@ -197,4 +197,29 @@ section p { font: 1.08rem/1.65 system-ui, sans-serif; color: var(--muted); }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
+}
+
+.waves {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.waves canvas {
+  position: absolute;
+  width: 100%;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+.waves canvas + canvas {
+  animation: echo 8s ease-in-out infinite alternate;
+}
+.waves.paused canvas { animation-play-state: paused; }
+@keyframes drift {
+  from { transform: translateY(2%) rotate(-6deg); }
+  to { transform: translateY(-2%) rotate(9deg); }
+}
+@keyframes echo {
+  from { transform: translate(-2%, -3%) rotate(11deg); }
+  to { transform: translate(2%, 3%) rotate(-8deg); }
 }

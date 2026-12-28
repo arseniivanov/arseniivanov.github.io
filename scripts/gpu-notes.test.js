@@ -18,7 +18,11 @@ test('notebook builds a complete article with matching navigation and unique anc
   const table = html.match(/<table class="grouped-table">[\s\S]*?<\/table>/)[0];
   assert.equal(table.match(/scope="rowgroup"/g).length, 6);
   assert.equal(table.match(/scope="row"/g).length, 25);
-  assert.match(html, /src="\/blog\/assets\/h100-sm.png"/);
+  for (const name of ['h100-fp16-distribution', 'h100-roofline', 'muse-glimmer-search', 'b200-fp16-distribution']) {
+    const path = `/blog/assets/${name}.png`;
+    assert.ok(html.includes(`<a href="${path}"><img src="${path}"`), path);
+    assert.ok(readFileSync(`public${path}`).length > 0);
+  }
   assert.doesNotMatch(html, /<!-- chapters?(-links)? -->/);
 });
 
@@ -46,6 +50,7 @@ test('a starred note links both ways and stays separate from numbered footnotes'
 test('figure markers leave code alone and reject duplicate controls', () => {
   const markdown = chapterMarkdown([], 'test', new Set());
   assert.match(markdown.parse('`{{gemm-explorer}}`'), /<code>{{gemm-explorer}}<\/code>/);
+  assert.match(markdown.parse('{{h100-sm}}'), /src="\/blog\/assets\/h100-sm.png"/);
   const figure = markdown.parse('{{gemm-explorer}}');
   assert.match(figure, /id="gemm-plot"/);
   assert.match(figure, /id="k-slider"/);

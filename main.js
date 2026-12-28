@@ -1,10 +1,10 @@
 import { Vector3 } from 'three';
-import foldedLight from './folded-light.js';
+import { createWaves } from './waves.js';
 import { createNeuron } from './neuron.js';
 
 // Alternative studies are only included by the development server.
 const study = import.meta.env.DEV && new URLSearchParams(location.search).get('study');
-let renderStudy;
+let renderStudy, waves;
 
 const toggle = document.querySelector('#toggle');
 const nav = document.querySelector('nav');
@@ -160,22 +160,20 @@ const pulseNeuron = createNeuron(document.querySelector('#home > div'));
 // Keep the strand and particle counts fixed for the lifetime of this page.
 const compact = canvas.clientWidth <= 700;
 
-function draw() {
+function draw(force = false) {
   pulseNeuron(chapter?.id === 'home' ? time % 8 : 0);
+  if (waves) {
+    if (!force && bookMix === 0) return;
+    if (force) waves.style.opacity = 1 - bookMix;
+  }
   ctx.resetTransform();
   ctx.drawImage(sky, 0, 0);
   ctx.scale(pixelRatio, pixelRatio);
-  if (bookMix < .995) {
+  if (renderStudy && bookMix < .995) {
     ctx.save();
     ctx.translate(centerX, centerY);
     ctx.scale(scale, scale);
-    if (renderStudy) {
-      renderStudy(ctx, study, time);
-    } else {
-      const pulse = Math.exp(-(((time % 8 - 3.65) / .66) ** 2));
-      ctx.globalCompositeOperation = 'lighter';
-      foldedLight(ctx, time, pulse, compact);
-    }
+    renderStudy(ctx, study, time);
     ctx.restore();
   }
   if (bookMix > .005) {
@@ -202,8 +200,10 @@ function step(now) {
   const dt = Math.min((now - lastFrame) / 1000, .06);
   lastFrame = now;
   time += dt;
+  const previousMix = bookMix;
   bookMix += (targetMix - bookMix) * dt * 4;
-  draw();
+  if (Math.abs(targetMix - bookMix) < .005) bookMix = targetMix;
+  draw(previousMix !== bookMix);
   frame = requestAnimationFrame(step);
 }
 
@@ -215,6 +215,7 @@ function setPaused(value) {
 }
 
 function updatePlayback() {
+  if (waves) waves.classList.toggle('paused', paused || document.hidden);
   cancelAnimationFrame(frame);
   nextFrame = lastFrame = performance.now();
   if (!paused && !document.hidden) frame = requestAnimationFrame(step);
@@ -232,7 +233,7 @@ function onScroll() {
   document.body.classList.toggle('reading', current.id !== 'home');
   if (paused || reduced.matches) {
     bookMix = targetMix;
-    draw();
+    draw(true);
   }
 }
 
@@ -247,10 +248,15 @@ function resize() {
   scale = mobile ? Math.min(width / 750, height / 1170) : Math.min(width / 1300, height / 785);
   centerX = width * (mobile ? .5 : .71);
   centerY = mobile ? Math.max(161, height * .29) : height * .51;
+  if (waves) {
+    waves.style.width = 720 * scale + 'px';
+    waves.style.left = centerX + 'px';
+    waves.style.top = centerY + 'px';
+  }
   paintSky();
   chapter = null;
   onScroll();
-  draw();
+  draw(true);
 }
 
 document.addEventListener('visibilitychange', updatePlayback);
@@ -263,11 +269,12 @@ window.addEventListener('resize', () => {
 });
 window.addEventListener('scroll', onScroll, {passive: true});
 function start() {
+  if (!renderStudy) waves = createWaves(canvas, compact);
   setPaused(reduced.matches);
   resize();
 }
 
-if (study && study !== 'manifold') {
+if (study) {
   const studiesPath = './drafts/studies.js';
   import(/* @vite-ignore */ studiesPath).then(module => {
     if (Object.hasOwn(module.studies, study)) {
