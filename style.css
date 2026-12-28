@@ -49,7 +49,7 @@ nav {
 .home { color: var(--mint); margin-right: 4vw; }
 .home svg { width: 43px; stroke-width: 1.2; }
 #links { flex: 1; justify-content: space-between; column-gap: 1rem; }
-.pages, .sections { gap: clamp(.75rem, 8vw - 4rem, 3rem); }
+.pages, .sections { gap: clamp(.75rem, 8vw - 5rem, 3rem); }
 #links a { white-space: nowrap; gap: .5rem; padding: .85rem 0; }
 .pages svg { width: 19px; color: var(--mint); }
 #toggle, .play, .paused .pause { display: none; }
@@ -145,7 +145,7 @@ section p { font: 1.08rem/1.65 system-ui, sans-serif; color: var(--muted); }
 @media (min-width: 701px) and (max-width: 1100px) {
   header { background: linear-gradient(90deg, var(--ink) 20%, transparent 56%); }
 }
-@media (max-width: 950px) {
+@media (max-width: 72rem) {
   :root { --bar: 4.5rem; }
   nav { justify-content: space-between; }
   #toggle { display: block; min-height: 44px; }
@@ -164,6 +164,10 @@ section p { font: 1.08rem/1.65 system-ui, sans-serif; color: var(--muted); }
     border-bottom: 1px solid #284340;
   }
   .pages, .sections { display: block; }
+  #links a { white-space: normal; }
+  .pages svg { flex-shrink: 0; }
+}
+@media (max-width: 950px) {
   header, section { padding-left: var(--margin); }
   section { width: 62%; }
 }

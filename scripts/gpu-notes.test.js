@@ -9,7 +9,8 @@ test('notebook builds a complete article with matching navigation and unique anc
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length);
   const chapters = [...html.matchAll(/<section id="([^"]+)" class="chapter/g)].map(match => match[1]);
-  const links = [...html.match(/<nav[^>]*>([\s\S]*?)<\/nav>/)[1].matchAll(/href="#([^"]+)"/g)];
+  const links = [...html.match(/<nav aria-labelledby="contents-title">([\s\S]*?)<\/nav>/)[1].matchAll(/href="#([^"]+)"/g)];
+  assert.match(html, /<header[^>]*>[\s\S]*?href="\/blog.html">Blog<\/a>/);
   assert.deepEqual(links.map(match => match[1]), chapters);
   assert.equal(chapters[0], 'intro');
   assert.equal(chapters[chapters.indexOf('gemm') + 1], 'compiler');

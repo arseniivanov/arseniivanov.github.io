@@ -11,6 +11,7 @@ html { scroll-padding-top: 2rem; }
 .reading-progress { position: fixed; inset: 0 0 auto; z-index: 2; }
 #progress { display: block; height: 2px; background: var(--accent-color); }
 
+.worklog-links { display: flex; gap: 1.5rem; }
 .contents {
   position: sticky;
   top: 2rem;

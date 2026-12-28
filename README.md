@@ -8,7 +8,7 @@ https://arseniivanov.github.io/
 ## Local development
 
 Run `npm run dev`, then open `/gpu-notes.html` for the interactive GPU notebook
-(or follow **GPU field notes** from the blog archive).
+(or follow **Research Internship Worklog** under **Big pieces** in the blog archive).
 
 ### Editing the internship notebook
 
