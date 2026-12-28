@@ -94,7 +94,7 @@ export function renderNotebook(html) {
 
   for (const file of files) {
     const source = readFileSync(`${directory}/${file}`, 'utf8').replaceAll('\r\n', '\n');
-    const filename = /^\d+-([a-z0-9-]+)\.md$/.exec(file);
+    const filename = /^\d+[a-z]?-([a-z0-9-]+)\.md$/.exec(file);
     const heading = /^(#{1,2}) +([^\n]+)\n/.exec(source);
     if (!filename || !heading) throw new Error(`Expected NN-slug.md and a chapter heading in ${file}`);
     const [, id] = filename;

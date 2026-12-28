@@ -12,6 +12,10 @@ test('notebook builds a complete article with matching navigation and unique anc
   const links = [...html.match(/<nav[^>]*>([\s\S]*?)<\/nav>/)[1].matchAll(/href="#([^"]+)"/g)];
   assert.deepEqual(links.map(match => match[1]), chapters);
   assert.equal(chapters[0], 'intro');
+  assert.equal(chapters[chapters.indexOf('gemm') + 1], 'compiler');
+  assert.match(html, /href="#compiler">Compiler<\/a>/);
+  assert.match(html, /class="ir-grid"/);
+  assert.doesNotMatch(html, /{{gemm-lowering}}/);
   assert.match(html, /<a href="#target">Target<\/a>/);
   assert.match(html, /<h2 class="chapter-heading">Target<\/h2>/);
   assert.doesNotMatch(html, /chapter-number|The objective/);

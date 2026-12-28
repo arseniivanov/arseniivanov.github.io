@@ -224,3 +224,51 @@ caption { text-align: left; }
   .color-key { font-size: .7rem; }
   .plot-inspector dl { gap: .6rem; }
 }
+
+/* Keep the IR readable when the article column is narrower than two panels. */
+.ir-figure {
+  container-type: inline-size;
+  margin: 2rem 0;
+  --load: #155e9b;
+  --compute: #ac3443;
+  --store: #874900;
+}
+[data-theme="dark"] .ir-figure {
+  --load: #8bc7ff;
+  --compute: #ff9a9e;
+  --store: #ffca80;
+}
+.ir-figure figcaption {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 0 0 1rem;
+}
+.ir-figure figcaption span { margin: 0; }
+.ir-load { color: var(--load); }
+.ir-compute { color: var(--compute); }
+.ir-store { color: var(--store); }
+.ir-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.ir-grid > div {
+  padding: .8rem;
+  background: var(--code-bg-color);
+  border-top: 1px solid var(--border-color-strong);
+}
+.ir-grid h3 { margin: 0 0 .75rem; font: 1.2rem Georgia, serif; }
+.ir-grid pre {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  font-size: .85rem;
+  line-height: 1.55;
+}
+.ir-grid code { color: var(--text-color); font-size: inherit; }
+@container (max-width: 41rem) {
+  .ir-grid { grid-template-columns: minmax(0, 1fr); }
+  .ir-grid pre { font-size: clamp(.75rem, 4cqi, .9rem); }
+}

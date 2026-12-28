@@ -20,7 +20,8 @@ Files are sorted by name. Use two digits and a stable slug such as
 `04-gemm.md`. The number only controls the order and the slug gives the chapter
 its link, such as `/gpu-notes.html#gemm`. Keep `00-intro.md` first with the
 article's `#` title. Start every other chapter with a `##` heading. The
-navigation uses that heading automatically.
+navigation uses that heading automatically. To insert a chapter between
+existing numbers, append a letter as in `04a-compiler.md`.
 
 ```md
 ## GEMM
@@ -52,7 +53,7 @@ with `![[filename.png]]` or `![Description](/blog/assets/filename.png)`.
 Put a figure marker on its own line with a blank line on each side.
 Each marker inserts the matching HTML file in [gpu-figures](gpu-figures)
 and can be used once per article. The current markers are `{{muse-glimmer-timeline}}`, `{{gh100-full}}`, `{{h100-sm}}`,
-`{{hardware-flow}}`, `{{gemm-explorer}}`, and `{{experiment-strip}}`.
+`{{hardware-flow}}`, `{{gemm-lowering}}`, `{{gemm-explorer}}`, and `{{experiment-strip}}`.
 
 The GEMM explorer uses synthetic data. To show measurements, replace
 `sample(m, n, k)` in `gpu-notes.js` and update the scales, units and labels.

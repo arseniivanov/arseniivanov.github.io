@@ -1,0 +1,65 @@
+<figure class="ir-figure" aria-label="Four stages of lowering a BF16 GEMM in Ayla">
+  <figcaption>
+    <span class="ir-load">Loads</span>
+    <span class="ir-compute">Compute</span>
+    <span class="ir-store">Writeback</span>
+  </figcaption>
+  <div class="ir-grid">
+    <div>
+      <h3>Tiling</h3>
+      <pre><code>for m = 0 to 4:
+  %a_m = tile(%a, m, 0)
+  %a_t = tile(%a_m, bx, 0)
+  %b_t = tile(%b, by, 0)
+  %c_m = tile(%c, m, 0)
+  %c_t = tile(%c_m, bx, by)
+  <span class="ir-compute">matmul(%a_t, %b_t, %c_t, %zero)</span></code></pre>
+    </div>
+    <div>
+      <h3>Buffer promotion</h3>
+      <pre><code>for m = 0 to 4:
+  %a_s: smem&lt;64x64xbf16&gt; = alloc()
+  %b_s: smem&lt;256x64xbf16&gt; = alloc()
+  %acc: wgrmem&lt;64x256xf32&gt; = zero()
+  for t = 0 to 64:
+    <span class="ir-load">move(%a_s, tile(%a_t, 0, t))</span>
+    <span class="ir-load">move(%b_s, tile(%b_t, 0, t))</span>
+    <span class="ir-compute">mma(%acc, %a_s, %b_s)</span>
+  <span class="ir-store">writeback(%c_t, %acc)</span></code></pre>
+    </div>
+    <div>
+      <h3>Loop unrolling</h3>
+      <pre><code>for m = 0 to 4:
+  %a_s[0:2], %b_s[0:2] = alloc()
+  %acc = zero()
+  for t = 0 to 64 step 2:
+    <span class="ir-load">issue load(0, t)</span>
+    await load[0]
+    <span class="ir-compute">issue mma(%acc, 0)</span>
+    await mma
+    <span class="ir-load">issue load(1, t+1)</span>
+    await load[1]
+    <span class="ir-compute">issue mma(%acc, 1)</span>
+    await mma
+  <span class="ir-store">writeback(%c_t, %acc)</span></code></pre>
+    </div>
+    <div>
+      <h3>Pipelining</h3>
+      <pre><code>for m = 0 to 4:
+  %a_s[0:2], %b_s[0:2] = alloc()
+  %acc = zero()
+  <span class="ir-load">issue load(0, 0)
+  issue load(1, 1)</span>
+  for t = 0 to 64 step 2:
+    await load[0]
+    <span class="ir-compute">issue mma(%acc, 0)</span>
+    await mma
+    <span class="ir-load">if t+2 &lt; 64: issue load(0, t+2)</span>
+    await load[1]
+    <span class="ir-compute">issue mma(%acc, 1)</span>
+    await mma
+    <span class="ir-load">if t+3 &lt; 64: issue load(1, t+3)</span>
+  <span class="ir-store">writeback(%c_t, %acc)</span></code></pre>
+    </div>
+  </div>
+</figure>
