@@ -10,6 +10,7 @@ To look at why we target GEMMs, we look at a compute-bound prefill pass with M=2
 {{muse-glimmer-timeline}}
 
 Analysis shows that we are reach about 96% of peak SM perf on this kernel, there is very little opportunity and gain from fusing operation.
+However Roofline analysis shows that we are not yet on peak possible perf, and specific kernel TC utilization is not running on max. 
 We can see that GEMMs make up 90\% of the end-to-end runtime. By [Amdahl's law](https://en.wikipedia.org/wiki/Amdahl%27s_law), it makes sense to target the GEMMs if we want to improve the performance.
 
 The two big blue blocks are the MLP GEMMs on either side of SwiGLU. Together they account for 73.2% of the kernel time in this trace. Attention takes 3.2%. So if you could make the GEMMs 10% faster, you would gain more in end-to-end speedup than by fusing every single other operation. When we hillclimb the compiled inductor-code for 1 hour to improve it, the LLMs manage to find another fusion of about 2%, but it cannot make better improvements as the GEMM schedules are locked in.
