@@ -33,162 +33,6 @@
   ],
   "completed": [
     {
-      "id": 5678,
-      "title": "The Elder Scrolls IV: Oblivion",
-      "slug": "the-elder-scrolls-iv-oblivion",
-      "image": "https://media.rawg.io/media/games/615/61503312a95d451198d80d9bae275f79.jpg",
-      "released": "2006-03-20",
-      "user_rating": 5,
-      "global_rating": 4.34,
-      "metacritic": 94,
-      "genres": [
-        "Action",
-        "RPG"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 22509,
-      "title": "Minecraft",
-      "slug": "minecraft",
-      "image": "https://media.rawg.io/media/games/b4e/b4e4c73d5aa4ec66bbf75375c4847a2b.jpg",
-      "released": "2009-05-10",
-      "user_rating": 4,
-      "global_rating": 4.44,
-      "metacritic": 83,
-      "genres": [
-        "Action",
-        "Simulation",
-        "Arcade",
-        "Massively Multiplayer",
-        "Indie"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 41494,
-      "title": "Cyberpunk 2077",
-      "slug": "cyberpunk-2077",
-      "image": "https://media.rawg.io/media/games/26d/26d4437715bee60138dab4a7c8c59c92.jpg",
-      "released": "2020-12-10",
-      "user_rating": 5,
-      "global_rating": 4.24,
-      "metacritic": 73,
-      "genres": [
-        "Action",
-        "Shooter",
-        "RPG"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 422,
-      "title": "Terraria",
-      "slug": "terraria",
-      "image": "https://media.rawg.io/media/games/f46/f466571d536f2e3ea9e815ad17177501.jpg",
-      "released": "2011-05-16",
-      "user_rating": 4,
-      "global_rating": 4.08,
-      "metacritic": 81,
-      "genres": [
-        "Action",
-        "Indie",
-        "Platformer"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 1682,
-      "title": "The Wolf Among Us",
-      "slug": "the-wolf-among-us",
-      "image": "https://media.rawg.io/media/games/be0/be084b850302abe81675bc4ffc08a0d0.jpg",
-      "released": "2013-10-10",
-      "user_rating": 5,
-      "global_rating": 4.39,
-      "metacritic": 82,
-      "genres": [
-        "Adventure"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 5679,
-      "title": "The Elder Scrolls V: Skyrim",
-      "slug": "the-elder-scrolls-v-skyrim",
-      "image": "https://media.rawg.io/media/games/7cf/7cfc9220b401b7a300e409e539c9afd5.jpg",
-      "released": "2011-11-11",
-      "user_rating": 5,
-      "global_rating": 4.42,
-      "metacritic": 94,
-      "genres": [
-        "Action",
-        "RPG"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 545015,
-      "title": "Disco Elysium: Final Cut",
-      "slug": "disco-elysium-final-cut",
-      "image": "https://media.rawg.io/media/games/0af/0afe9e8ace196123d8c7cf22172cec63.jpg",
-      "released": "2021-03-30",
-      "user_rating": 5,
-      "global_rating": 4.66,
-      "metacritic": 90,
-      "genres": [
-        "Adventure",
-        "RPG"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 2819,
-      "title": "Firewatch",
-      "slug": "firewatch",
-      "image": "https://media.rawg.io/media/games/0be/0bea0a08a4d954337305391b778a7f37.jpg",
-      "released": "2016-02-08",
-      "user_rating": 5,
-      "global_rating": 4.3,
-      "metacritic": 81,
-      "genres": [
-        "Adventure",
-        "Indie"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 58764,
-      "title": "Outer Wilds",
-      "slug": "outer-wilds",
-      "image": "https://media.rawg.io/media/games/9f4/9f418898f5415668ca47b5f4ab1ecfeb.jpg",
-      "released": "2019-05-29",
-      "user_rating": 5,
-      "global_rating": 4.36,
-      "metacritic": 84,
-      "genres": [
-        "Adventure",
-        "Indie",
-        "Puzzle"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 28172,
-      "title": "Kingdom Come: Deliverance",
-      "slug": "kingdom-come-deliverance",
-      "image": "https://media.rawg.io/media/games/d8f/d8f3b28fc747ed6f92943cdd33fb91b5.jpeg",
-      "released": "2018-02-13",
-      "user_rating": 4,
-      "global_rating": 4.05,
-      "metacritic": 71,
-      "genres": [
-        "Action",
-        "Adventure",
-        "RPG"
-      ],
-      "status": "beaten"
-    },
-    {
       "id": 997679,
       "title": "Urban Myth Dissolution Center",
       "slug": "urban-myth-dissolution-center",
@@ -301,6 +145,22 @@
       "status": "beaten"
     },
     {
+      "id": 41494,
+      "title": "Cyberpunk 2077",
+      "slug": "cyberpunk-2077",
+      "image": "https://media.rawg.io/media/games/26d/26d4437715bee60138dab4a7c8c59c92.jpg",
+      "released": "2020-12-10",
+      "user_rating": 5,
+      "global_rating": 4.24,
+      "metacritic": 73,
+      "genres": [
+        "Action",
+        "Shooter",
+        "RPG"
+      ],
+      "status": "beaten"
+    },
+    {
       "id": 977316,
       "title": "Balatro",
       "slug": "balatro",
@@ -333,6 +193,24 @@
       "status": "beaten"
     },
     {
+      "id": 22509,
+      "title": "Minecraft",
+      "slug": "minecraft",
+      "image": "https://media.rawg.io/media/games/b4e/b4e4c73d5aa4ec66bbf75375c4847a2b.jpg",
+      "released": "2009-05-10",
+      "user_rating": 4,
+      "global_rating": 4.44,
+      "metacritic": 83,
+      "genres": [
+        "Action",
+        "Simulation",
+        "Arcade",
+        "Massively Multiplayer",
+        "Indie"
+      ],
+      "status": "beaten"
+    },
+    {
       "id": 248521,
       "title": "Valheim",
       "slug": "valheim",
@@ -349,6 +227,51 @@
       "status": "beaten"
     },
     {
+      "id": 5679,
+      "title": "The Elder Scrolls V: Skyrim",
+      "slug": "the-elder-scrolls-v-skyrim",
+      "image": "https://media.rawg.io/media/games/7cf/7cfc9220b401b7a300e409e539c9afd5.jpg",
+      "released": "2011-11-11",
+      "user_rating": 5,
+      "global_rating": 4.42,
+      "metacritic": 94,
+      "genres": [
+        "Action",
+        "RPG"
+      ],
+      "status": "beaten"
+    },
+    {
+      "id": 58764,
+      "title": "Outer Wilds",
+      "slug": "outer-wilds",
+      "image": "https://media.rawg.io/media/games/9f4/9f418898f5415668ca47b5f4ab1ecfeb.jpg",
+      "released": "2019-05-29",
+      "user_rating": 5,
+      "global_rating": 4.36,
+      "metacritic": 84,
+      "genres": [
+        "Adventure",
+        "Indie",
+        "Puzzle"
+      ],
+      "status": "beaten"
+    },
+    {
+      "id": 1682,
+      "title": "The Wolf Among Us",
+      "slug": "the-wolf-among-us",
+      "image": "https://media.rawg.io/media/games/be0/be084b850302abe81675bc4ffc08a0d0.jpg",
+      "released": "2013-10-10",
+      "user_rating": 5,
+      "global_rating": 4.39,
+      "metacritic": 82,
+      "genres": [
+        "Adventure"
+      ],
+      "status": "beaten"
+    },
+    {
       "id": 947315,
       "title": "The Coffin of Andy and Leyley",
       "slug": "the-coffin-of-andy-and-leyley",
@@ -358,6 +281,52 @@
       "global_rating": 4.04,
       "metacritic": null,
       "genres": [
+        "Adventure",
+        "RPG"
+      ],
+      "status": "beaten"
+    },
+    {
+      "id": 2819,
+      "title": "Firewatch",
+      "slug": "firewatch",
+      "image": "https://media.rawg.io/media/games/0be/0bea0a08a4d954337305391b778a7f37.jpg",
+      "released": "2016-02-08",
+      "user_rating": 5,
+      "global_rating": 4.3,
+      "metacritic": 81,
+      "genres": [
+        "Adventure",
+        "Indie"
+      ],
+      "status": "beaten"
+    },
+    {
+      "id": 5678,
+      "title": "The Elder Scrolls IV: Oblivion",
+      "slug": "the-elder-scrolls-iv-oblivion",
+      "image": "https://media.rawg.io/media/games/615/61503312a95d451198d80d9bae275f79.jpg",
+      "released": "2006-03-20",
+      "user_rating": 5,
+      "global_rating": 4.33,
+      "metacritic": 94,
+      "genres": [
+        "Action",
+        "RPG"
+      ],
+      "status": "beaten"
+    },
+    {
+      "id": 28172,
+      "title": "Kingdom Come: Deliverance",
+      "slug": "kingdom-come-deliverance",
+      "image": "https://media.rawg.io/media/games/d8f/d8f3b28fc747ed6f92943cdd33fb91b5.jpeg",
+      "released": "2018-02-13",
+      "user_rating": 4,
+      "global_rating": 4.05,
+      "metacritic": 71,
+      "genres": [
+        "Action",
         "Adventure",
         "RPG"
       ],
@@ -461,6 +430,21 @@
       "status": "beaten"
     },
     {
+      "id": 545015,
+      "title": "Disco Elysium: Final Cut",
+      "slug": "disco-elysium-final-cut",
+      "image": "https://media.rawg.io/media/games/0af/0afe9e8ace196123d8c7cf22172cec63.jpg",
+      "released": "2021-03-30",
+      "user_rating": 5,
+      "global_rating": 4.66,
+      "metacritic": 90,
+      "genres": [
+        "Adventure",
+        "RPG"
+      ],
+      "status": "beaten"
+    },
+    {
       "id": 842402,
       "title": "Dredge",
       "slug": "dredge",
@@ -489,6 +473,22 @@
         "RPG",
         "Strategy",
         "Indie"
+      ],
+      "status": "beaten"
+    },
+    {
+      "id": 422,
+      "title": "Terraria",
+      "slug": "terraria",
+      "image": "https://media.rawg.io/media/games/f46/f466571d536f2e3ea9e815ad17177501.jpg",
+      "released": "2011-05-16",
+      "user_rating": 4,
+      "global_rating": 4.08,
+      "metacritic": 81,
+      "genres": [
+        "Action",
+        "Indie",
+        "Platformer"
       ],
       "status": "beaten"
     },
@@ -773,65 +773,6 @@
   ],
   "backlog": [
     {
-      "id": 29177,
-      "title": "Detroit: Become Human",
-      "slug": "detroit-become-human",
-      "image": "https://media.rawg.io/media/games/951/951572a3dd1e42544bd39a5d5b42d234.jpg",
-      "released": "2018-05-25",
-      "user_rating": 0,
-      "global_rating": 4.34,
-      "metacritic": 79,
-      "genres": [
-        "Action",
-        "Adventure"
-      ],
-      "status": "yet"
-    },
-    {
-      "id": 801122,
-      "title": "The Alters",
-      "slug": "the-alters",
-      "image": "https://media.rawg.io/media/games/18f/18fba094d4ba0dda019131ea9b585446.jpg",
-      "released": "2025-06-13",
-      "user_rating": 0,
-      "global_rating": 4.29,
-      "metacritic": null,
-      "genres": [
-        "Adventure"
-      ],
-      "status": "yet"
-    },
-    {
-      "id": 139102,
-      "title": "Cairn",
-      "slug": "cairn",
-      "image": "https://media.rawg.io/media/games/e13/e1395f34907fdcc9da63e72e24d868f8.jpg",
-      "released": "2026-01-28",
-      "user_rating": 0,
-      "global_rating": 4.09,
-      "metacritic": null,
-      "genres": [
-        "Adventure"
-      ],
-      "status": "yet"
-    },
-    {
-      "id": 479694,
-      "title": "Inscryption",
-      "slug": "inscryption",
-      "image": "https://media.rawg.io/media/games/73e/73efc5c0ac6f354271dae610276f617c.jpg",
-      "released": "2021-10-19",
-      "user_rating": 0,
-      "global_rating": 4.37,
-      "metacritic": 86,
-      "genres": [
-        "Adventure",
-        "Strategy",
-        "Indie"
-      ],
-      "status": "yet"
-    },
-    {
       "id": 667649,
       "title": "Indika",
       "slug": "indika",
@@ -853,6 +794,20 @@
       "released": "2026-02-12",
       "user_rating": 0,
       "global_rating": 4.25,
+      "metacritic": null,
+      "genres": [
+        "Adventure"
+      ],
+      "status": "yet"
+    },
+    {
+      "id": 139102,
+      "title": "Cairn",
+      "slug": "cairn",
+      "image": "https://media.rawg.io/media/games/e13/e1395f34907fdcc9da63e72e24d868f8.jpg",
+      "released": "2026-01-28",
+      "user_rating": 0,
+      "global_rating": 4.09,
       "metacritic": null,
       "genres": [
         "Adventure"
@@ -892,6 +847,21 @@
       "status": "yet"
     },
     {
+      "id": 29177,
+      "title": "Detroit: Become Human",
+      "slug": "detroit-become-human",
+      "image": "https://media.rawg.io/media/games/951/951572a3dd1e42544bd39a5d5b42d234.jpg",
+      "released": "2018-05-25",
+      "user_rating": 0,
+      "global_rating": 4.34,
+      "metacritic": 79,
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "status": "yet"
+    },
+    {
       "id": 424978,
       "title": "Signalis",
       "slug": "signalis",
@@ -919,6 +889,20 @@
       "genres": [
         "Adventure",
         "Indie"
+      ],
+      "status": "yet"
+    },
+    {
+      "id": 801122,
+      "title": "The Alters",
+      "slug": "the-alters",
+      "image": "https://media.rawg.io/media/games/18f/18fba094d4ba0dda019131ea9b585446.jpg",
+      "released": "2025-06-13",
+      "user_rating": 0,
+      "global_rating": 4.29,
+      "metacritic": null,
+      "genres": [
+        "Adventure"
       ],
       "status": "yet"
     },
@@ -1010,6 +994,22 @@
       "genres": [
         "Adventure",
         "Casual"
+      ],
+      "status": "yet"
+    },
+    {
+      "id": 479694,
+      "title": "Inscryption",
+      "slug": "inscryption",
+      "image": "https://media.rawg.io/media/games/73e/73efc5c0ac6f354271dae610276f617c.jpg",
+      "released": "2021-10-19",
+      "user_rating": 0,
+      "global_rating": 4.37,
+      "metacritic": 86,
+      "genres": [
+        "Adventure",
+        "Strategy",
+        "Indie"
       ],
       "status": "yet"
     },
@@ -1432,22 +1432,6 @@
   ],
   "dropped": [
     {
-      "id": 455597,
-      "title": "It Takes Two",
-      "slug": "it-takes-two-2",
-      "image": "https://media.rawg.io/media/games/d47/d479582ed0a46496ad34f65c7099d7e5.jpg",
-      "released": "2021-03-26",
-      "user_rating": 0,
-      "global_rating": 4.45,
-      "metacritic": 88,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Platformer"
-      ],
-      "status": "dropped"
-    },
-    {
       "id": 2093,
       "title": "No Man's Sky",
       "slug": "no-mans-sky",
@@ -1467,23 +1451,6 @@
       "status": "dropped"
     },
     {
-      "id": 12569,
-      "title": "Starbound",
-      "slug": "starbound",
-      "image": "https://media.rawg.io/media/games/6d9/6d92d50affeebf2eb3894d178eb1117e.jpg",
-      "released": "2016-07-22",
-      "user_rating": 0,
-      "global_rating": 3.82,
-      "metacritic": 81,
-      "genres": [
-        "Action",
-        "RPG",
-        "Casual",
-        "Indie"
-      ],
-      "status": "dropped"
-    },
-    {
       "id": 28,
       "title": "Red Dead Redemption 2",
       "slug": "red-dead-redemption-2",
@@ -1498,46 +1465,18 @@
       "status": "dropped"
     },
     {
-      "id": 42,
-      "title": "What Remains of Edith Finch",
-      "slug": "what-remains-of-edith-finch",
-      "image": "https://media.rawg.io/media/games/34e/34e100b1f648de99f32d477065f04653.jpg",
-      "released": "2017-04-23",
+      "id": 455597,
+      "title": "It Takes Two",
+      "slug": "it-takes-two-2",
+      "image": "https://media.rawg.io/media/games/d47/d479582ed0a46496ad34f65c7099d7e5.jpg",
+      "released": "2021-03-26",
       "user_rating": 0,
-      "global_rating": 4.38,
-      "metacritic": 89,
+      "global_rating": 4.46,
+      "metacritic": 88,
       "genres": [
+        "Action",
         "Adventure",
-        "Indie"
-      ],
-      "status": "dropped"
-    },
-    {
-      "id": 3439,
-      "title": "Life is Strange",
-      "slug": "life-is-strange-episode-1-2",
-      "image": "https://media.rawg.io/media/games/562/562553814dd54e001a541e4ee83a591c.jpg",
-      "released": "2015-01-29",
-      "user_rating": 0,
-      "global_rating": 4.12,
-      "metacritic": 83,
-      "genres": [
-        "Adventure"
-      ],
-      "status": "dropped"
-    },
-    {
-      "id": 10419,
-      "title": "Subnautica",
-      "slug": "subnautica",
-      "image": "https://media.rawg.io/media/games/739/73990e3ec9f43a9e8ecafe207fa4f368.jpg",
-      "released": "2018-01-23",
-      "user_rating": 0,
-      "global_rating": 4.24,
-      "metacritic": 83,
-      "genres": [
-        "Adventure",
-        "Indie"
+        "Platformer"
       ],
       "status": "dropped"
     },
@@ -1605,6 +1544,38 @@
       "status": "dropped"
     },
     {
+      "id": 12569,
+      "title": "Starbound",
+      "slug": "starbound",
+      "image": "https://media.rawg.io/media/games/6d9/6d92d50affeebf2eb3894d178eb1117e.jpg",
+      "released": "2016-07-22",
+      "user_rating": 0,
+      "global_rating": 3.82,
+      "metacritic": 81,
+      "genres": [
+        "Action",
+        "RPG",
+        "Casual",
+        "Indie"
+      ],
+      "status": "dropped"
+    },
+    {
+      "id": 42,
+      "title": "What Remains of Edith Finch",
+      "slug": "what-remains-of-edith-finch",
+      "image": "https://media.rawg.io/media/games/34e/34e100b1f648de99f32d477065f04653.jpg",
+      "released": "2017-04-23",
+      "user_rating": 0,
+      "global_rating": 4.38,
+      "metacritic": 89,
+      "genres": [
+        "Adventure",
+        "Indie"
+      ],
+      "status": "dropped"
+    },
+    {
       "id": 13627,
       "title": "Undertale",
       "slug": "undertale",
@@ -1616,6 +1587,35 @@
       "genres": [
         "RPG",
         "Indie"
+      ],
+      "status": "dropped"
+    },
+    {
+      "id": 10419,
+      "title": "Subnautica",
+      "slug": "subnautica",
+      "image": "https://media.rawg.io/media/games/739/73990e3ec9f43a9e8ecafe207fa4f368.jpg",
+      "released": "2018-01-23",
+      "user_rating": 0,
+      "global_rating": 4.24,
+      "metacritic": 83,
+      "genres": [
+        "Adventure",
+        "Indie"
+      ],
+      "status": "dropped"
+    },
+    {
+      "id": 3439,
+      "title": "Life is Strange",
+      "slug": "life-is-strange-episode-1-2",
+      "image": "https://media.rawg.io/media/games/562/562553814dd54e001a541e4ee83a591c.jpg",
+      "released": "2015-01-29",
+      "user_rating": 0,
+      "global_rating": 4.12,
+      "metacritic": 83,
+      "genres": [
+        "Adventure"
       ],
       "status": "dropped"
     },
