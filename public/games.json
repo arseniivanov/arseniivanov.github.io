@@ -33,21 +33,6 @@
   ],
   "completed": [
     {
-      "id": 5678,
-      "title": "The Elder Scrolls IV: Oblivion",
-      "slug": "the-elder-scrolls-iv-oblivion",
-      "image": "https://media.rawg.io/media/games/615/61503312a95d451198d80d9bae275f79.jpg",
-      "released": "2006-03-20",
-      "user_rating": 5,
-      "global_rating": 4.34,
-      "metacritic": 94,
-      "genres": [
-        "Action",
-        "RPG"
-      ],
-      "status": "beaten"
-    },
-    {
       "id": 22509,
       "title": "Minecraft",
       "slug": "minecraft",
@@ -62,6 +47,37 @@
         "Arcade",
         "Massively Multiplayer",
         "Indie"
+      ],
+      "status": "beaten"
+    },
+    {
+      "id": 654,
+      "title": "Stardew Valley",
+      "slug": "stardew-valley",
+      "image": "https://media.rawg.io/media/games/713/713269608dc8f2f40f5a670a14b2de94.jpg",
+      "released": "2016-02-25",
+      "user_rating": 5,
+      "global_rating": 4.39,
+      "metacritic": 89,
+      "genres": [
+        "RPG",
+        "Simulation",
+        "Indie"
+      ],
+      "status": "beaten"
+    },
+    {
+      "id": 5678,
+      "title": "The Elder Scrolls IV: Oblivion",
+      "slug": "the-elder-scrolls-iv-oblivion",
+      "image": "https://media.rawg.io/media/games/615/61503312a95d451198d80d9bae275f79.jpg",
+      "released": "2006-03-20",
+      "user_rating": 5,
+      "global_rating": 4.34,
+      "metacritic": 94,
+      "genres": [
+        "Action",
+        "RPG"
       ],
       "status": "beaten"
     },
@@ -312,22 +328,6 @@
       "genres": [
         "Strategy",
         "Casual",
-        "Indie"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 654,
-      "title": "Stardew Valley",
-      "slug": "stardew-valley",
-      "image": "https://media.rawg.io/media/games/713/713269608dc8f2f40f5a670a14b2de94.jpg",
-      "released": "2016-02-25",
-      "user_rating": 5,
-      "global_rating": 4.39,
-      "metacritic": 89,
-      "genres": [
-        "RPG",
-        "Simulation",
         "Indie"
       ],
       "status": "beaten"
@@ -1432,6 +1432,22 @@
   ],
   "dropped": [
     {
+      "id": 783856,
+      "title": "Animal Well",
+      "slug": "animal-well",
+      "image": "https://media.rawg.io/media/games/f0a/f0ae5322f985cda91e871adcfcb91f6f.jpg",
+      "released": "2024-05-09",
+      "user_rating": 0,
+      "global_rating": 4.24,
+      "metacritic": null,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Indie"
+      ],
+      "status": "dropped"
+    },
+    {
       "id": 455597,
       "title": "It Takes Two",
       "slug": "it-takes-two-2",
@@ -1662,22 +1678,6 @@
       "genres": [
         "Adventure",
         "Simulation"
-      ],
-      "status": "dropped"
-    },
-    {
-      "id": 783856,
-      "title": "Animal Well",
-      "slug": "animal-well",
-      "image": "https://media.rawg.io/media/games/f0a/f0ae5322f985cda91e871adcfcb91f6f.jpg",
-      "released": "2024-05-09",
-      "user_rating": 0,
-      "global_rating": 4.24,
-      "metacritic": null,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Indie"
       ],
       "status": "dropped"
     },
