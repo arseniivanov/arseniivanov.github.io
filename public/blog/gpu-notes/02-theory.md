@@ -19,7 +19,7 @@ As [Rohan's blog](https://rohany.github.io/blog/warp-specialization/) explains, 
 
 > 1\) GPU hardware may become easier to program and need warp specialization in fewer cases (unlikely),
 
-We don't see the hardware getting simpler, but we see that a compiler and search loop can absorbing the scheduling complexity so we don't have to pay the compile and runtime overheads of warp specialization.
+We don't see the hardware getting simpler, but we see that a compiler and search loop can absorb the scheduling complexity so we don't have to pay the compile and runtime overheads of warp specialization.
 
 We choose PTX as our targeted lowering as this is the lowest level hardware-agnostic complete language that will be able to lower to different NVIDIA GPUs. If we stop higher up, we will leave a lot of performance in the hands of the NVIDIA compiler engineers, who had different, probably more general goals than we do. We also had an ablation that lowered directly to SASS, which was useful sometimes, but not enough to justify the complexity at our workloads. \
 We also found that a lot of the current deficiencies in perf from kernel schedule search approaches like Twill, Tawa, Helion, TLX, stem from that they use Triton as the lowering target abstraction. When we sweep the GEMM shapes, we can see that often the winning schedule is choosing a non-power-of-2 schedule that wave-quantizes well. For example for a shape like 2048x2304 we can run a single wave of 128x144 while Triton has to either run 2 waves at 128x128, or one at 128x256, which leaves 40% of SMs with no work. When running 128x256 and hinting with masking to Triton about which rows to use to land in a single wave, it still is not able to compile to non-power-of-2 shapes.
