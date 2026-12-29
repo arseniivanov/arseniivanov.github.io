@@ -1,0 +1,18 @@
+{
+  "_notes": "ML / AI-R&D refusal percentages (0-100) for models with active runtime refusal/fallback blocks or training-time nerfs on ML/LLM R&D (tokenizers, pretraining, architectures, optimizers). Edit or add any canonical model ID here to adjust the proportional refusal penalty switch.",
+  "default_fallback_refusal_pct": 35.0,
+  "models": {
+    "claude-opus-5.6": {
+      "ml_refusal_pct": 50.0,
+      "reason": "Vals RSI Index measured 2/4 core AI-R&D tasks refused (Compression & LM Training/tokenizers -> fallback to Opus 5.5; unassisted score drops 43.4% -> 18.5%)."
+    },
+    "claude-sonnet-5.6": {
+      "ml_refusal_pct": 35.0,
+      "reason": "Subject to Anthropic Dec 2026 AI-R&D safeguard / Default Fallback classifier on ML/LLM R&D and adjacent technical tasks."
+    },
+    "claude-fable-5.2": {
+      "ml_refusal_pct": 30.0,
+      "reason": "Flagged Default Fallback + Anthropic training-time LLM R&D nerf (drops to #7 on PreTrainBench behind older Opus 5.5)."
+    }
+  }
+}

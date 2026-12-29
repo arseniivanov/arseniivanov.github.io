@@ -1,0 +1,31 @@
+name: Update LLM Benchmarks
+
+on:
+  schedule:
+    # Runs at 00:30 UTC every Sunday, before the weekly GitHub Pages deploy
+    - cron: '30 0 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-benchmarks:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Benchmark Aggregator Script
+        run: python3 scripts/fetch-benchmarks.py
+
+      - name: Commit and Push changes
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: "🤖 Auto-update benchmarks.json"
+          file_pattern: "public/benchmarks.json public/benchmarks.csv"
