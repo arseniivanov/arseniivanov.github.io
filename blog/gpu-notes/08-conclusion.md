@@ -6,7 +6,7 @@ The [main branch](https://github.com/frgossen/ayla) contains ONLY human verified
 The [feature/consolidated branch](https://github.com/frgossen/ayla/tree/feature/consolidated) contains the library version used for all the GEMM plots. It has more features, but they are merged by me without deep back-and-forth clean integration. \
 The [gemm-chains-fp8 branch](https://github.com/frgossen/ayla/tree/gemm-chains-fp8) contains a vibe-coded library version necessary for megakernels and FP8 GEMM support. \
 The [b200_port branch](https://github.com/frgossen/ayla/tree/b200_port) contains the vibe-coded B200 port. \
-The [sass_loweing branch](https://github.com/frgossen/ayla/tree/sass-lowering) contains the vibe-coded SASS lowering support.
+The [sass_lowering branch](https://github.com/frgossen/ayla/tree/sass-lowering) contains the vibe-coded SASS lowering support.
 
 I wish I could consolidate this meaningfully, but since many of these branches were vibe-coded ablations, it is a big mess. Maybe some future LLM model will be able to clean this up meaningfully, The task is a bit too large for the current ones given the discrepancy in hardware and task.
 

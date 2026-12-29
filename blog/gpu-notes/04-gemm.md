@@ -4,7 +4,7 @@ A GEMM or a General Matrix Multiplication, is simply the matrix multiplication f
 Both H100 blogs referenced earlier explain this in good detail. 
 In Python, this simple operation can be expressed as: `C = A @ B`. However when we get down to GPU programming level, we will see that we can choose this in many different ways depending on our hardware.
 
-With out library, we can write the same GEMM computation in 40 trillion ways because of the combinations of configs and their ranges that we can set. For example, if you profile a cuBLAS GEMM on an H100, you might see a kernel name like `nvjet_sm90_tst_128x16_64x11_4x1_v_bz_TNT`. It chooses a heuristic/config which has tst, which means we compute in bf16, accumulate in fp32 and output in bf16. It chooses 128x16 which means very tall but skinny tiles. It has 64x11, which means it loads K=64 values at once into 11 operand SMEM stages. It has a 4x1 clustering scheme which is utilizing multicasting, v is presumably vertical tile traversal order for L2 cache optimization, bz is a flag signaling to not load the output C, and TNT means that we are computing the transposed version of the workload(since both A and B are K-contiguous, we can trivially change the order of computations to C^T = B^T @ A as long as the writeback is transposed, which NVIDIA natively supports with STMATRIX). This last one is super-useful, as we get 8-element-step tile granularity in either M or N-dimension.
+With our library, we can write the same GEMM computation in 40 trillion ways because of the combinations of configs and their ranges that we can set. For example, if you profile a cuBLAS GEMM on an H100, you might see a kernel name like `nvjet_sm90_tst_128x16_64x11_4x1_v_bz_TNT`. It chooses a heuristic/config which has tst, which means we compute in bf16, accumulate in fp32 and output in bf16. It chooses 128x16 which means very tall but skinny tiles. It has 64x11, which means it loads K=64 values at once into 11 operand SMEM stages. It has a 4x1 clustering scheme which is utilizing multicasting, v is presumably vertical tile traversal order for L2 cache optimization, bz is a flag signaling to not load the output C, and TNT means that we are computing the transposed version of the workload(since both A and B are K-contiguous, we can trivially change the order of computations to C^T = B^T @ A as long as the writeback is transposed, which NVIDIA natively supports with STMATRIX). This last one is super-useful, as we get 8-element-step tile granularity in either M or N-dimension.
 
 This is just 7 choices, and probably a non-exhaustive list of heuristics that NVIDIA uses, but we do not have insight into the rest of them. There might also be some implicit heuristics, for example, it can be that NVIDIA found that one config choice often implies another config choice, and baked that into their compiler.
 
@@ -18,7 +18,7 @@ Even if we only vary the tile shape, we have 4 choices for $M$, 45 for $N$ due t
 | --- | --- |
 | **Whole-GEMM geometry** | |
 | Product orientation | `TNN`, `TNT` |
-| CTA cluster dimensions $(c_m, c_n)$ | 1–8 along each axis |
+| CTA cluster dimensions $(c_m, c_n)$ | 1–8 along each axis with max product of 8 |
 | Operand multicast | Off, on |
 | **Operand tiles** | |
 | $M$ tile extent | 64, 128, 192, 256 |
