@@ -1432,6 +1432,23 @@
   ],
   "dropped": [
     {
+      "id": 12569,
+      "title": "Starbound",
+      "slug": "starbound",
+      "image": "https://media.rawg.io/media/games/6d9/6d92d50affeebf2eb3894d178eb1117e.jpg",
+      "released": "2016-07-22",
+      "user_rating": 0,
+      "global_rating": 3.82,
+      "metacritic": 81,
+      "genres": [
+        "Action",
+        "RPG",
+        "Casual",
+        "Indie"
+      ],
+      "status": "dropped"
+    },
+    {
       "id": 783856,
       "title": "Animal Well",
       "slug": "animal-well",
@@ -1478,23 +1495,6 @@
         "RPG",
         "Simulation",
         "Massively Multiplayer",
-        "Indie"
-      ],
-      "status": "dropped"
-    },
-    {
-      "id": 12569,
-      "title": "Starbound",
-      "slug": "starbound",
-      "image": "https://media.rawg.io/media/games/6d9/6d92d50affeebf2eb3894d178eb1117e.jpg",
-      "released": "2016-07-22",
-      "user_rating": 0,
-      "global_rating": 3.82,
-      "metacritic": 81,
-      "genres": [
-        "Action",
-        "RPG",
-        "Casual",
         "Indie"
       ],
       "status": "dropped"
