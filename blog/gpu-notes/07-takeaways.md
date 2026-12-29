@@ -4,9 +4,10 @@ So is our solution a silver bullet for GEMMs and the best library every made to 
 
 Warp-specialization has a good role when there are register-level imbalances. Since any `setmaxnreg` requires a full sync and register invalidation, it does not make sense to change this on the fly. So whenever you have a register imbalance, which the inference space is shifting towards with FP4 operands + FP32 accumulators + softmax, you will probably benefit from some warp-specialization.
 
-If I wanted you to take away one thing from this, it's that the GPU systems optimization space is **humongous**. We looked at single GEMM computation, but imagine if we had an MoE model, or if we had some memory handling requirements like KV-cache. LLMs are great for optimizing and searching, but they are slow and costly. [Together Compiler](https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference) understands this well, it's more worth to search quick and adjust to your new workloads than it is to try to capture it all in some monolith.
+If I wanted you to take away one thing from this, it's that the GPU systems optimization space is **humongous**, and that telling LLMs to just make the best solution scratches a tiny bit of it. We looked at single GEMM computation, but imagine if we had an MoE model, or if we had some memory handling requirements like KV-cache, all of this interacts. LLMs are easy to use for optimizing and searching, but they are slow and costly. The value we can provide is to somehow give them the ability to reduce this search space, or increase the speed at which we can search for example by using partial benchmarks to get signal as we do in this work. \
+[Together Compiler](https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference) understands this well, it's more worth to search quick and adjust to your new workloads than it is to try to capture it all in some monolith library.
 
-I also actually believe that warp-specialization is a good feature on top of this library. I have been thinking of some Frankenstein fusion where you get the best of both worlds with a fast GEMM config search, port to CuteDSL and register-optimized TMA/epilogue.
+I also actually believe that warp-specialization is a good feature on top of this library. I have been thinking of some Frankenstein fusion where you get the best of both worlds with a fast GEMM config search, port to CuteDSL and register-optimize the TMA/epilogue.
 
 Other small fun findings during this project were:
 
