@@ -5,7 +5,7 @@
 On the H100 we won on **724 out of 749** FP16 shapes from the PyTorch OSS benchmark, tied on one and lost on 24. With a cold cache we got an **11.35% geomean speedup**, note that we weigh all GEMMs equally rather than based on their runtime.
 
 [![H100 FP16 speedups over cuBLAS. The dashed line marks parity and the dotted line marks the geometric mean of 1.113×.](/blog/assets/h100-fp16-distribution.png)](/blog/assets/h100-fp16-distribution.png)
-On the 433 BF16 shapes from BetterBenchmark, with hot activations and cold weights, we got **7.71%**. Across the captured graphs of 18 inference models we got **4.7%** when replacing the cuBLAS routing with Ayla GEMMs, the BF16 GEMMS take up 31.7% of the GPU time on average in those baseline, so the gain is even more than proportional to the slice that we capture.
+On the 433 BF16 shapes from BetterBenchmark, with hot activations and cold weights, we got **7.71%**. Across the captured graphs of 18 open-source inference models in BetterBenchmark we got **4.7%** when replacing the cuBLAS routing with Ayla GEMMs; the BF16 GEMMs take up 31.7% of the GPU time on average in that baseline, so the gain is even more than proportional to the slice we capture.
 
 We also plot the FP16 and BF16 against the H100 roofline below. The red dots are the initial GEMMs, and the green triangles are the new schedules. The red dots are connected by their respective improvements with a small line. We can learn 2 things: A lot of shapes are underoptimized even after our search. And that end-to-end workloads tend to pick better hardware-aligned shapes than OSS users.
 
