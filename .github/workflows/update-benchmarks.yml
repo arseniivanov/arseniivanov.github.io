@@ -2,8 +2,8 @@ name: Update LLM Benchmarks
 
 on:
   schedule:
-    # Runs at 00:30 UTC every Sunday, before the weekly GitHub Pages deploy
-    - cron: '30 0 * * 0'
+    # Sundays and Wednesdays at 00:30 UTC, 30 minutes before the Pages deploy
+    - cron: '30 0 * * 0,3'
   workflow_dispatch:
 
 permissions:

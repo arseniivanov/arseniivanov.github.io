@@ -2,8 +2,8 @@ name: Deploy Website
 
 on:
   schedule:
-    # Runs at 01:00 UTC every Sunday, after the daily books and games syncs
-    - cron: '0 1 * * 0'
+    # Sundays and Wednesdays at 01:00 UTC, after the benchmark, books and games syncs
+    - cron: '0 1 * * 0,3'
   workflow_dispatch: # Allows you to click a button to run it manually
 
 permissions:
