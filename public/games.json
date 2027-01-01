@@ -33,6 +33,54 @@
   ],
   "completed": [
     {
+      "id": 452638,
+      "title": "Stray",
+      "slug": "stray-2",
+      "image": "https://media.rawg.io/media/games/cd3/cd3c9c7d3e95cb1608fd6250f1b90b7a.jpg",
+      "released": "2022-07-19",
+      "user_rating": 5,
+      "global_rating": 4.14,
+      "metacritic": 82,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Indie",
+        "Puzzle",
+        "Platformer"
+      ],
+      "status": "beaten"
+    },
+    {
+      "id": 19397,
+      "title": "Vampire: The Masquerade - Bloodlines",
+      "slug": "vampire-the-masquerade-bloodlines",
+      "image": "https://media.rawg.io/media/games/6f0/6f0a69db053bce957d8328a7253fbb29.jpg",
+      "released": "2004-11-15",
+      "user_rating": 5,
+      "global_rating": 4.36,
+      "metacritic": 80,
+      "genres": [
+        "Action",
+        "RPG"
+      ],
+      "status": "beaten"
+    },
+    {
+      "id": 5679,
+      "title": "The Elder Scrolls V: Skyrim",
+      "slug": "the-elder-scrolls-v-skyrim",
+      "image": "https://media.rawg.io/media/games/7cf/7cfc9220b401b7a300e409e539c9afd5.jpg",
+      "released": "2011-11-11",
+      "user_rating": 5,
+      "global_rating": 4.42,
+      "metacritic": 94,
+      "genres": [
+        "Action",
+        "RPG"
+      ],
+      "status": "beaten"
+    },
+    {
       "id": 11312,
       "title": "The Long Dark",
       "slug": "the-long-dark",
@@ -141,21 +189,6 @@
       "metacritic": 82,
       "genres": [
         "Adventure"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 5679,
-      "title": "The Elder Scrolls V: Skyrim",
-      "slug": "the-elder-scrolls-v-skyrim",
-      "image": "https://media.rawg.io/media/games/7cf/7cfc9220b401b7a300e409e539c9afd5.jpg",
-      "released": "2011-11-11",
-      "user_rating": 5,
-      "global_rating": 4.42,
-      "metacritic": 94,
-      "genres": [
-        "Action",
-        "RPG"
       ],
       "status": "beaten"
     },
@@ -376,39 +409,6 @@
       "metacritic": null,
       "genres": [
         "Adventure",
-        "RPG"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 452638,
-      "title": "Stray",
-      "slug": "stray-2",
-      "image": "https://media.rawg.io/media/games/cd3/cd3c9c7d3e95cb1608fd6250f1b90b7a.jpg",
-      "released": "2022-07-19",
-      "user_rating": 5,
-      "global_rating": 4.14,
-      "metacritic": 82,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Indie",
-        "Puzzle",
-        "Platformer"
-      ],
-      "status": "beaten"
-    },
-    {
-      "id": 19397,
-      "title": "Vampire: The Masquerade - Bloodlines",
-      "slug": "vampire-the-masquerade-bloodlines",
-      "image": "https://media.rawg.io/media/games/6f0/6f0a69db053bce957d8328a7253fbb29.jpg",
-      "released": "2004-11-15",
-      "user_rating": 5,
-      "global_rating": 4.36,
-      "metacritic": 80,
-      "genres": [
-        "Action",
         "RPG"
       ],
       "status": "beaten"
@@ -1432,6 +1432,66 @@
   ],
   "dropped": [
     {
+      "id": 3439,
+      "title": "Life is Strange",
+      "slug": "life-is-strange-episode-1-2",
+      "image": "https://media.rawg.io/media/games/562/562553814dd54e001a541e4ee83a591c.jpg",
+      "released": "2015-01-29",
+      "user_rating": 0,
+      "global_rating": 4.12,
+      "metacritic": 83,
+      "genres": [
+        "Adventure"
+      ],
+      "status": "dropped"
+    },
+    {
+      "id": 980502,
+      "title": "Kingdom Come: Deliverance II",
+      "slug": "kingdom-come-deliverance-ii",
+      "image": "https://media.rawg.io/media/games/d84/d842fec4ae7bbd782d330f678c980f7f.jpg",
+      "released": "2025-02-03",
+      "user_rating": 0,
+      "global_rating": 4.35,
+      "metacritic": null,
+      "genres": [
+        "Action",
+        "Adventure",
+        "RPG"
+      ],
+      "status": "dropped"
+    },
+    {
+      "id": 455597,
+      "title": "It Takes Two",
+      "slug": "it-takes-two-2",
+      "image": "https://media.rawg.io/media/games/d47/d479582ed0a46496ad34f65c7099d7e5.jpg",
+      "released": "2021-03-26",
+      "user_rating": 0,
+      "global_rating": 4.46,
+      "metacritic": 88,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Platformer"
+      ],
+      "status": "dropped"
+    },
+    {
+      "id": 28,
+      "title": "Red Dead Redemption 2",
+      "slug": "red-dead-redemption-2",
+      "image": "https://media.rawg.io/media/games/511/5118aff5091cb3efec399c808f8c598f.jpg",
+      "released": "2018-10-26",
+      "user_rating": 0,
+      "global_rating": 4.59,
+      "metacritic": 96,
+      "genres": [
+        "Action"
+      ],
+      "status": "dropped"
+    },
+    {
       "id": 2093,
       "title": "No Man's Sky",
       "slug": "no-mans-sky",
@@ -1447,20 +1507,6 @@
         "Simulation",
         "Massively Multiplayer",
         "Indie"
-      ],
-      "status": "dropped"
-    },
-    {
-      "id": 28,
-      "title": "Red Dead Redemption 2",
-      "slug": "red-dead-redemption-2",
-      "image": "https://media.rawg.io/media/games/511/5118aff5091cb3efec399c808f8c598f.jpg",
-      "released": "2018-10-26",
-      "user_rating": 0,
-      "global_rating": 4.59,
-      "metacritic": 96,
-      "genres": [
-        "Action"
       ],
       "status": "dropped"
     },
@@ -1498,22 +1544,6 @@
       "status": "dropped"
     },
     {
-      "id": 455597,
-      "title": "It Takes Two",
-      "slug": "it-takes-two-2",
-      "image": "https://media.rawg.io/media/games/d47/d479582ed0a46496ad34f65c7099d7e5.jpg",
-      "released": "2021-03-26",
-      "user_rating": 0,
-      "global_rating": 4.45,
-      "metacritic": 88,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Platformer"
-      ],
-      "status": "dropped"
-    },
-    {
       "id": 42,
       "title": "What Remains of Edith Finch",
       "slug": "what-remains-of-edith-finch",
@@ -1529,20 +1559,6 @@
       "status": "dropped"
     },
     {
-      "id": 3439,
-      "title": "Life is Strange",
-      "slug": "life-is-strange-episode-1-2",
-      "image": "https://media.rawg.io/media/games/562/562553814dd54e001a541e4ee83a591c.jpg",
-      "released": "2015-01-29",
-      "user_rating": 0,
-      "global_rating": 4.12,
-      "metacritic": 83,
-      "genres": [
-        "Adventure"
-      ],
-      "status": "dropped"
-    },
-    {
       "id": 10419,
       "title": "Subnautica",
       "slug": "subnautica",
@@ -1554,22 +1570,6 @@
       "genres": [
         "Adventure",
         "Indie"
-      ],
-      "status": "dropped"
-    },
-    {
-      "id": 980502,
-      "title": "Kingdom Come: Deliverance II",
-      "slug": "kingdom-come-deliverance-ii",
-      "image": "https://media.rawg.io/media/games/d84/d842fec4ae7bbd782d330f678c980f7f.jpg",
-      "released": "2025-02-03",
-      "user_rating": 0,
-      "global_rating": 4.35,
-      "metacritic": null,
-      "genres": [
-        "Action",
-        "Adventure",
-        "RPG"
       ],
       "status": "dropped"
     },
