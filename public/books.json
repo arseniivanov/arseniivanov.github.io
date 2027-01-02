@@ -144,6 +144,15 @@
     "dateAdded": 1764979200000
   },
   {
+    "title": "These Memories Do Not Belong to Us",
+    "link": "https://hardcover.app/books/these-memories-do-not-belong-to-us",
+    "author": "Yiming Ma",
+    "rating": 3,
+    "coverUrl": "https://assets.hardcover.app/edition/31966194/8bb24760-8be0-4d1f-b0af-8bb858a0ff47.jpg",
+    "dateRead": 1798761600000,
+    "dateAdded": 1764979200000
+  },
+  {
     "title": "Stories of Your Life and Others",
     "link": "https://hardcover.app/books/stories-of-your-life-and-others",
     "author": "Ted Chiang",
@@ -196,6 +205,15 @@
     "coverUrl": "https://assets.hardcover.app/edition/30546509/2412775-L.jpg",
     "dateRead": 0,
     "dateAdded": 1753315200000
+  },
+  {
+    "title": "The Nerd Reich: Silicon Valley Fascism and the War on Democracy",
+    "link": "https://hardcover.app/books/the-nerd-reich",
+    "author": "Gil Duran",
+    "rating": 4.5,
+    "coverUrl": "https://assets.hardcover.app/edition/32403514/21f85e67-eafb-4fe1-9a97-74b8fbb9e793.jpg",
+    "dateRead": 1798761600000,
+    "dateAdded": 1790121600000
   },
   {
     "title": "The Age of Surveillance Capitalism",
@@ -355,16 +373,16 @@
     "link": "https://hardcover.app/books/four-thousand-weeks-time-and-how-to-use-it-2021",
     "author": "Oliver Burkeman",
     "rating": 4,
-    "coverUrl": "https://assets.hardcover.app/edition/30455079/b336540f0267efbbd708b24934817f227d660666.jpeg",
+    "coverUrl": "https://assets.hardcover.app/edition/30455079/1429d7d1-ad05-45fd-9abf-9ebd38d8dfd8.jpg",
     "dateRead": 0,
     "dateAdded": 1783987200000
   },
   {
     "title": "Atlas of the Heart: Mapping Meaningful Connection and the Language of Human Experience",
     "link": "https://hardcover.app/books/atlas-of-the-heart",
-    "author": "Gavin Aung Than, Brené Brown",
+    "author": "Brené Brown",
     "rating": 5,
-    "coverUrl": "https://assets.hardcover.app/external_data/3002986/3d3975de8c01fbc80c6c2b180d71d89386677c47.jpeg",
+    "coverUrl": "https://assets.hardcover.app/edition/30544874/e32259a48d0a7afebd2deda89b3502c460d53283.jpeg",
     "dateRead": 1709942400000,
     "dateAdded": 1703203200000
   },
